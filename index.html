@@ -28,7 +28,7 @@
     padding: 10px 16px; font-weight: bold; font-size: 1rem; cursor: pointer;
   }
   nav button.actief { background: #d62828; color: white; }
-  main { max-width: 700px; margin: 18px auto; padding: 0 14px; }
+  main { max-width: 900px; margin: 18px auto; padding: 0 14px; }
   .pagina { display: none; }
   .pagina.zichtbaar { display: block; }
   .kaart {
@@ -44,9 +44,36 @@
     background: #0b3d91; color: white; border: none; border-radius: 10px;
     padding: 12px 18px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%;
   }
-  .goedkoopste { color: #1b8a3a; font-weight: bold; }
+  .winkelknoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+  .winkelknoppen button {
+    width: auto; flex: 1 1 140px; padding: 10px 12px;
+    background: #1e90c8;
+  }
+  .winkelknoppen button.gekozen { background: #d62828; }
+
+  /* Het raster: 2 kolommen op telefoon, 3 op tablet, 4 op groot scherm */
+  .raster {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 600px) { .raster { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 850px) { .raster { grid-template-columns: repeat(4, 1fr); } }
+
+  .product {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 14px; padding: 14px 8px; text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+  }
+  .product .plaatje { font-size: 3rem; line-height: 1.1; }
+  .product .pnaam { font-weight: bold; margin: 6px 0 2px; }
+  .product .pprijs { color: #1b8a3a; font-weight: bold; }
+  .product .leeg { color: #888; font-size: 0.9rem; }
+  .product .details { display: none; text-align: left; margin-top: 8px; font-size: 0.9rem; }
+  .product.open .details { display: block; }
+  .product ul { padding-left: 18px; margin: 4px 0; }
   small { color: #555; }
-  ul { padding-left: 20px; margin: 6px 0; }
 </style>
 </head>
 <body>
@@ -64,21 +91,17 @@
 
   <section id="pagina-supermarkten" class="pagina zichtbaar">
     <div class="kaart">
-      <h2>Zoek een product</h2>
-      <input id="zoek" placeholder="Bijv. melk, rijst, eieren...">
+      <input id="zoek" placeholder="🔍 Zoek een product...">
+      <div class="winkelknoppen" id="winkels"></div>
     </div>
-    <div class="kaart">
-      <h2>Supermarkten</h2>
-      <div id="winkels"></div>
-    </div>
-    <div id="lijst"></div>
+    <div class="raster" id="raster"></div>
   </section>
 
   <section id="pagina-toevoegen" class="pagina">
     <div class="kaart">
       <h2>Prijs toevoegen</h2>
       <label>Product</label>
-      <input id="naam" placeholder="Bijv. Melk 1L">
+      <select id="naam"></select>
       <label>Supermarkt</label>
       <select id="winkel"></select>
       <label>Prijs in dollars</label>
@@ -101,14 +124,42 @@
 </main>
 
 <script>
-  // Pas deze lijst aan met de supermarkten die jij wilt tonen
+  // Pas deze lijsten aan naar wat jij wilt
   const supermarkten = ["Van den Tweel", "Kooyman", "Super Food", "Warehouse", "Jumbo"];
 
-  let producten = JSON.parse(localStorage.getItem("producten") || "[]");
+  const standaardProducten = [
+    { naam: "Melk", emoji: "🥛" },
+    { naam: "Brood", emoji: "🍞" },
+    { naam: "Eieren", emoji: "🥚" },
+    { naam: "Rijst", emoji: "🍚" },
+    { naam: "Kip", emoji: "🍗" },
+    { naam: "Rundvlees", emoji: "🥩" },
+    { naam: "Vis", emoji: "🐟" },
+    { naam: "Kaas", emoji: "🧀" },
+    { naam: "Boter", emoji: "🧈" },
+    { naam: "Bananen", emoji: "🍌" },
+    { naam: "Appels", emoji: "🍎" },
+    { naam: "Sinaasappels", emoji: "🍊" },
+    { naam: "Tomaten", emoji: "🍅" },
+    { naam: "Aardappelen", emoji: "🥔" },
+    { naam: "Uien", emoji: "🧅" },
+    { naam: "Wortels", emoji: "🥕" },
+    { naam: "Pasta", emoji: "🍝" },
+    { naam: "Water", emoji: "💧" },
+    { naam: "Frisdrank", emoji: "🥤" },
+    { naam: "Bier", emoji: "🍺" },
+    { naam: "Koffie", emoji: "☕" },
+    { naam: "Suiker", emoji: "🍬" },
+    { naam: "Olie", emoji: "🫒" },
+    { naam: "Toiletpapier", emoji: "🧻" }
+  ];
+
+  // Prijzen per product, bewaard op dit apparaat
+  let prijzen = JSON.parse(localStorage.getItem("prijzen") || "{}");
   let gekozenWinkel = null;
 
   function bewaar() {
-    localStorage.setItem("producten", JSON.stringify(producten));
+    localStorage.setItem("prijzen", JSON.stringify(prijzen));
   }
 
   function toonPagina(naam) {
@@ -119,44 +170,67 @@
     document.getElementById(knoppen[naam]).classList.add("actief");
   }
 
-  function toonWinkels() {
+  function maakWinkelknoppen() {
     const div = document.getElementById("winkels");
     div.innerHTML = "";
-    const alle = document.createElement("button");
-    alle.textContent = "Alle";
-    alle.className = "groot";
-    alle.style.marginBottom = "8px";
-    alle.onclick = () => { gekozenWinkel = null; toon(); };
-    div.appendChild(alle);
-    supermarkten.forEach(w => {
+    const namen = ["Alle", ...supermarkten];
+    namen.forEach(w => {
       const b = document.createElement("button");
       b.textContent = w;
       b.className = "groot";
-      b.style.marginBottom = "8px";
-      b.onclick = () => { gekozenWinkel = w; toon(); };
+      if ((w === "Alle" && !gekozenWinkel) || w === gekozenWinkel) b.classList.add("gekozen");
+      b.onclick = () => {
+        gekozenWinkel = w === "Alle" ? null : w;
+        maakWinkelknoppen();
+        toonRaster();
+      };
       div.appendChild(b);
     });
-    const keuze = document.getElementById("winkel");
-    keuze.innerHTML = supermarkten.map(w => `<option>${w}</option>`).join("");
   }
 
-  function toon() {
+  function maakKeuzelijsten() {
+    document.getElementById("winkel").innerHTML =
+      supermarkten.map(w => `<option>${w}</option>`).join("");
+    document.getElementById("naam").innerHTML =
+      standaardProducten.map(p => `<option value="${p.naam}">${p.emoji} ${p.naam}</option>`).join("");
+  }
+
+  function toonRaster() {
     const filter = document.getElementById("zoek").value.toLowerCase();
-    const lijst = document.getElementById("lijst");
-    lijst.innerHTML = "";
-    producten
+    const raster = document.getElementById("raster");
+    raster.innerHTML = "";
+
+    standaardProducten
       .filter(p => p.naam.toLowerCase().includes(filter))
-      .filter(p => !gekozenWinkel || p.prijzen[gekozenWinkel] !== undefined)
       .forEach(p => {
-        const gesorteerd = Object.entries(p.prijzen).sort((a, b) => a[1] - b[1]);
-        const rijen = gesorteerd.map(([winkel, prijs], i) =>
-          `<li class="${i === 0 ? "goedkoopste" : ""}">${winkel}: $${prijs.toFixed(2)}${i === 0 ? " (goedkoopst)" : ""}</li>`
-        ).join("");
-        lijst.innerHTML += `<div class="kaart"><h3>${p.naam}</h3><ul>${rijen}</ul><small>Bijgewerkt: ${p.datum}</small></div>`;
+        let perWinkel = prijzen[p.naam] || {};
+        if (gekozenWinkel) {
+          perWinkel = perWinkel[gekozenWinkel] !== undefined
+            ? { [gekozenWinkel]: perWinkel[gekozenWinkel] }
+            : {};
+        }
+        const gesorteerd = Object.entries(perWinkel).sort((a, b) => a[1].prijs - b[1].prijs);
+
+        let prijsTekst, details = "";
+        if (gesorteerd.length === 0) {
+          prijsTekst = `<div class="leeg">Nog geen prijs</div>`;
+        } else {
+          prijsTekst = `<div class="pprijs">vanaf $${gesorteerd[0][1].prijs.toFixed(2)}</div>`;
+          const rijen = gesorteerd.map(([w, d]) =>
+            `<li>${w}: $${d.prijs.toFixed(2)}<br><small>${d.datum}</small></li>`).join("");
+          details = `<ul>${rijen}</ul>`;
+        }
+
+        const kaart = document.createElement("div");
+        kaart.className = "product";
+        kaart.innerHTML = `
+          <div class="plaatje">${p.emoji}</div>
+          <div class="pnaam">${p.naam}</div>
+          ${prijsTekst}
+          <div class="details">${details}</div>`;
+        kaart.onclick = () => kaart.classList.toggle("open");
+        raster.appendChild(kaart);
       });
-    if (gekozenWinkel) {
-      lijst.innerHTML = `<div class="kaart"><b>Gefilterd op: ${gekozenWinkel}</b></div>` + lijst.innerHTML;
-    }
   }
 
   document.getElementById("foto").addEventListener("change", e => {
@@ -169,30 +243,26 @@
   });
 
   document.getElementById("voegtoe").addEventListener("click", () => {
-    const naam = document.getElementById("naam").value.trim();
+    const naam = document.getElementById("naam").value;
     const winkel = document.getElementById("winkel").value;
     const prijs = parseFloat(document.getElementById("prijs").value);
-    if (!naam || isNaN(prijs)) return alert("Vul product en prijs in.");
-    let p = producten.find(x => x.naam.toLowerCase() === naam.toLowerCase());
-    if (!p) {
-      p = { naam, prijzen: {}, datum: "" };
-      producten.push(p);
-    }
-    p.prijzen[winkel] = prijs;
-    p.datum = new Date().toISOString().slice(0, 10);
+    if (isNaN(prijs)) return alert("Vul een prijs in.");
+    if (!prijzen[naam]) prijzen[naam] = {};
+    prijzen[naam][winkel] = { prijs, datum: new Date().toISOString().slice(0, 10) };
     bewaar();
-    document.getElementById("naam").value = "";
     document.getElementById("prijs").value = "";
     document.getElementById("foto").value = "";
     document.getElementById("voorbeeld").style.display = "none";
-    toon();
+    toonRaster();
     toonPagina("supermarkten");
   });
 
-  document.getElementById("zoek").addEventListener("input", toon);
+  document.getElementById("zoek").addEventListener("input", toonRaster);
 
-  toonWinkels();
-  toon();
+  maakKeuzelijsten();
+  maakWinkelknoppen();
+  toonRaster();
 </script>
 </body>
+</html>
 </html>
