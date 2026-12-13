@@ -51,7 +51,6 @@
   }
   .winkelknoppen button.gekozen { background: #d62828; }
 
-  /* Het raster: 2 kolommen op telefoon, 3 op tablet, 4 op groot scherm */
   .raster {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -74,6 +73,7 @@
   .product.open .details { display: block; }
   .product ul { padding-left: 18px; margin: 4px 0; }
   small { color: #555; }
+  #status { text-align: center; color: #0b2a4a; font-size: 0.9rem; margin-bottom: 10px; }
 </style>
 </head>
 <body>
@@ -81,13 +81,14 @@
 <header>
   <h1>🇧🇶 Bonaire Prijzen</h1>
   <nav>
-    <button id="knop-supermarkten" class="actief" onclick="toonPagina('supermarkten')">Supermarkten</button>
-    <button id="knop-toevoegen" onclick="toonPagina('toevoegen')">Prijs toevoegen</button>
-    <button id="knop-info" onclick="toonPagina('info')">Informatie</button>
+    <button id="knop-supermarkten" class="actief">Supermarkten</button>
+    <button id="knop-toevoegen">Prijs toevoegen</button>
+    <button id="knop-info">Informatie</button>
   </nav>
 </header>
 
 <main>
+  <div id="status">Verbinden met de database...</div>
 
   <section id="pagina-supermarkten" class="pagina zichtbaar">
     <div class="kaart">
@@ -116,15 +117,29 @@
   <section id="pagina-info" class="pagina">
     <div class="kaart">
       <h2>Informatie</h2>
-      <p>Deze app vergelijkt supermarktprijzen op Bonaire. Alle prijzen worden door gebruikers ingevoerd, dus kijk altijd naar de datum van de laatste update.</p>
-      <p>Prijzen worden bewaard op dit apparaat. Het automatisch uitlezen van bonnetjes en een receptenboek komen later.</p>
+      <p>Deze app vergelijkt supermarktprijzen op Bonaire. Alle prijzen worden door gebruikers ingevoerd en zijn voor iedereen zichtbaar, dus kijk altijd naar de datum van de laatste update.</p>
+      <p>Het automatisch uitlezen van bonnetjes en een receptenboek komen later.</p>
     </div>
   </section>
-
 </main>
 
-<script>
-  // Pas deze lijsten aan naar wat jij wilt
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc, onSnapshot }
+    from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDPaZfuNLhDpFhrFhPuAKoVRW9i9F4DOQg",
+    authDomain: "bonaire-prijzen.firebaseapp.com",
+    projectId: "bonaire-prijzen",
+    storageBucket: "bonaire-prijzen.firebasestorage.app",
+    messagingSenderId: "87648767937",
+    appId: "1:87648767937:web:2ace9ef71970d8b5a9e940"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
   const supermarkten = ["Van den Tweel", "Kooyman", "Super Food", "Warehouse", "Jumbo"];
 
   const standaardProducten = [
@@ -154,27 +169,24 @@
     { naam: "Toiletpapier", emoji: "🧻" }
   ];
 
-  // Prijzen per product, bewaard op dit apparaat
-  let prijzen = JSON.parse(localStorage.getItem("prijzen") || "{}");
+  // prijzen[product][winkel] = { prijs, datum } -- komt live uit Firestore
+  let prijzen = {};
   let gekozenWinkel = null;
-
-  function bewaar() {
-    localStorage.setItem("prijzen", JSON.stringify(prijzen));
-  }
 
   function toonPagina(naam) {
     document.querySelectorAll(".pagina").forEach(p => p.classList.remove("zichtbaar"));
     document.getElementById("pagina-" + naam).classList.add("zichtbaar");
     document.querySelectorAll("nav button").forEach(b => b.classList.remove("actief"));
-    const knoppen = { supermarkten: "knop-supermarkten", toevoegen: "knop-toevoegen", info: "knop-info" };
-    document.getElementById(knoppen[naam]).classList.add("actief");
+    document.getElementById("knop-" + naam).classList.add("actief");
   }
+  document.getElementById("knop-supermarkten").onclick = () => toonPagina("supermarkten");
+  document.getElementById("knop-toevoegen").onclick = () => toonPagina("toevoegen");
+  document.getElementById("knop-info").onclick = () => toonPagina("info");
 
   function maakWinkelknoppen() {
     const div = document.getElementById("winkels");
     div.innerHTML = "";
-    const namen = ["Alle", ...supermarkten];
-    namen.forEach(w => {
+    ["Alle", ...supermarkten].forEach(w => {
       const b = document.createElement("button");
       b.textContent = w;
       b.className = "groot";
@@ -200,6 +212,7 @@
     const raster = document.getElementById("raster");
     raster.innerHTML = "";
 
+    // Welke kaartjes openstonden, zodat ze niet dichtklappen bij een update
     standaardProducten
       .filter(p => p.naam.toLowerCase().includes(filter))
       .forEach(p => {
@@ -233,6 +246,22 @@
       });
   }
 
+  // Live meeluisteren naar de database
+  onSnapshot(collection(db, "prijzen"), snapshot => {
+    const nieuw = {};
+    snapshot.forEach(d => {
+      const x = d.data();
+      if (!nieuw[x.product]) nieuw[x.product] = {};
+      nieuw[x.product][x.winkel] = { prijs: x.prijs, datum: x.datum };
+    });
+    prijzen = nieuw;
+    document.getElementById("status").textContent = "✅ Verbonden, prijzen zijn live";
+    toonRaster();
+  }, fout => {
+    console.error(fout);
+    document.getElementById("status").textContent = "⚠️ Geen verbinding met de database";
+  });
+
   document.getElementById("foto").addEventListener("change", e => {
     const bestand = e.target.files[0];
     const img = document.getElementById("voorbeeld");
@@ -242,19 +271,22 @@
     }
   });
 
-  document.getElementById("voegtoe").addEventListener("click", () => {
-    const naam = document.getElementById("naam").value;
+  document.getElementById("voegtoe").addEventListener("click", async () => {
+    const product = document.getElementById("naam").value;
     const winkel = document.getElementById("winkel").value;
     const prijs = parseFloat(document.getElementById("prijs").value);
     if (isNaN(prijs)) return alert("Vul een prijs in.");
-    if (!prijzen[naam]) prijzen[naam] = {};
-    prijzen[naam][winkel] = { prijs, datum: new Date().toISOString().slice(0, 10) };
-    bewaar();
-    document.getElementById("prijs").value = "";
-    document.getElementById("foto").value = "";
-    document.getElementById("voorbeeld").style.display = "none";
-    toonRaster();
-    toonPagina("supermarkten");
+    const datum = new Date().toISOString().slice(0, 10);
+    try {
+      await setDoc(doc(db, "prijzen", product + "_" + winkel), { product, winkel, prijs, datum });
+      document.getElementById("prijs").value = "";
+      document.getElementById("foto").value = "";
+      document.getElementById("voorbeeld").style.display = "none";
+      toonPagina("supermarkten");
+    } catch (fout) {
+      console.error(fout);
+      alert("Opslaan is niet gelukt. Controleer je internetverbinding.");
+    }
   });
 
   document.getElementById("zoek").addEventListener("input", toonRaster);
@@ -264,5 +296,4 @@
   toonRaster();
 </script>
 </body>
-</html>
 </html>
