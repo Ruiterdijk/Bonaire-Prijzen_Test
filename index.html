@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonaire Prijzen</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Helvetica, Arial, sans-serif;
+    color: #0b2a4a;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #7fd3f0 0%, #1e90c8 45%, #f6e7b4 100%);
+    background-attachment: fixed;
+  }
+  header {
+    background: #0b3d91;
+    border-bottom: 5px solid #f9d71c;
+    text-align: center;
+    padding: 14px 10px 0;
+    color: white;
+  }
+  header h1 { margin: 0 0 10px; font-size: 1.5rem; }
+  nav { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding-bottom: 10px; }
+  nav button {
+    background: #f9d71c; color: #0b3d91; border: none; border-radius: 20px;
+    padding: 10px 16px; font-weight: bold; font-size: 1rem; cursor: pointer;
+  }
+  nav button.actief { background: #d62828; color: white; }
+  main { max-width: 700px; margin: 18px auto; padding: 0 14px; }
+  .pagina { display: none; }
+  .pagina.zichtbaar { display: block; }
+  .kaart {
+    background: rgba(255, 255, 255, 0.93);
+    border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  }
+  input, select {
+    width: 100%; padding: 11px; margin: 5px 0 10px;
+    border: 2px solid #1e90c8; border-radius: 8px; font-size: 1rem;
+  }
+  .groot {
+    background: #0b3d91; color: white; border: none; border-radius: 10px;
+    padding: 12px 18px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%;
+  }
+  .goedkoopste { color: #1b8a3a; font-weight: bold; }
+  small { color: #555; }
+  ul { padding-left: 20px; margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇧🇶 Bonaire Prijzen</h1>
+  <nav>
+    <button id="knop-supermarkten" class="actief" onclick="toonPagina('supermarkten')">Supermarkten</button>
+    <button id="knop-toevoegen" onclick="toonPagina('toevoegen')">Prijs toevoegen</button>
+    <button id="knop-info" onclick="toonPagina('info')">Informatie</button>
+  </nav>
+</header>
+
+<main>
+
+  <section id="pagina-supermarkten" class="pagina zichtbaar">
+    <div class="kaart">
+      <h2>Zoek een product</h2>
+      <input id="zoek" placeholder="Bijv. melk, rijst, eieren...">
+    </div>
+    <div class="kaart">
+      <h2>Supermarkten</h2>
+      <div id="winkels"></div>
+    </div>
+    <div id="lijst"></div>
+  </section>
+
+  <section id="pagina-toevoegen" class="pagina">
+    <div class="kaart">
+      <h2>Prijs toevoegen</h2>
+      <label>Product</label>
+      <input id="naam" placeholder="Bijv. Melk 1L">
+      <label>Supermarkt</label>
+      <select id="winkel"></select>
+      <label>Prijs in dollars</label>
+      <input id="prijs" type="number" step="0.01" placeholder="3.50">
+      <label>Foto van product of bonnetje (optioneel)</label>
+      <input id="foto" type="file" accept="image/*" capture="environment">
+      <img id="voorbeeld" style="max-width:100%; display:none; border-radius:8px; margin-bottom:10px;">
+      <button class="groot" id="voegtoe">Opslaan</button>
+    </div>
+  </section>
+
+  <section id="pagina-info" class="pagina">
+    <div class="kaart">
+      <h2>Informatie</h2>
+      <p>Deze app vergelijkt supermarktprijzen op Bonaire. Alle prijzen worden door gebruikers ingevoerd, dus kijk altijd naar de datum van de laatste update.</p>
+      <p>Prijzen worden bewaard op dit apparaat. Het automatisch uitlezen van bonnetjes en een receptenboek komen later.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Pas deze lijst aan met de supermarkten die jij wilt tonen
+  const supermarkten = ["Van den Tweel", "Kooyman", "Super Food", "Warehouse", "Jumbo"];
+
+  let producten = JSON.parse(localStorage.getItem("producten") || "[]");
+  let gekozenWinkel = null;
+
+  function bewaar() {
+    localStorage.setItem("producten", JSON.stringify(producten));
+  }
+
+  function toonPagina(naam) {
+    document.querySelectorAll(".pagina").forEach(p => p.classList.remove("zichtbaar"));
+    document.getElementById("pagina-" + naam).classList.add("zichtbaar");
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("actief"));
+    const knoppen = { supermarkten: "knop-supermarkten", toevoegen: "knop-toevoegen", info: "knop-info" };
+    document.getElementById(knoppen[naam]).classList.add("actief");
+  }
+
+  function toonWinkels() {
+    const div = document.getElementById("winkels");
+    div.innerHTML = "";
+    const alle = document.createElement("button");
+    alle.textContent = "Alle";
+    alle.className = "groot";
+    alle.style.marginBottom = "8px";
+    alle.onclick = () => { gekozenWinkel = null; toon(); };
+    div.appendChild(alle);
+    supermarkten.forEach(w => {
+      const b = document.createElement("button");
+      b.textContent = w;
+      b.className = "groot";
+      b.style.marginBottom = "8px";
+      b.onclick = () => { gekozenWinkel = w; toon(); };
+      div.appendChild(b);
+    });
+    const keuze = document.getElementById("winkel");
+    keuze.innerHTML = supermarkten.map(w => `<option>${w}</option>`).join("");
+  }
+
+  function toon() {
+    const filter = document.getElementById("zoek").value.toLowerCase();
+    const lijst = document.getElementById("lijst");
+    lijst.innerHTML = "";
+    producten
+      .filter(p => p.naam.toLowerCase().includes(filter))
+      .filter(p => !gekozenWinkel || p.prijzen[gekozenWinkel] !== undefined)
+      .forEach(p => {
+        const gesorteerd = Object.entries(p.prijzen).sort((a, b) => a[1] - b[1]);
+        const rijen = gesorteerd.map(([winkel, prijs], i) =>
+          `<li class="${i === 0 ? "goedkoopste" : ""}">${winkel}: $${prijs.toFixed(2)}${i === 0 ? " (goedkoopst)" : ""}</li>`
+        ).join("");
+        lijst.innerHTML += `<div class="kaart"><h3>${p.naam}</h3><ul>${rijen}</ul><small>Bijgewerkt: ${p.datum}</small></div>`;
+      });
+    if (gekozenWinkel) {
+      lijst.innerHTML = `<div class="kaart"><b>Gefilterd op: ${gekozenWinkel}</b></div>` + lijst.innerHTML;
+    }
+  }
+
+  document.getElementById("foto").addEventListener("change", e => {
+    const bestand = e.target.files[0];
+    const img = document.getElementById("voorbeeld");
+    if (bestand) {
+      img.src = URL.createObjectURL(bestand);
+      img.style.display = "block";
+    }
+  });
+
+  document.getElementById("voegtoe").addEventListener("click", () => {
+    const naam = document.getElementById("naam").value.trim();
+    const winkel = document.getElementById("winkel").value;
+    const prijs = parseFloat(document.getElementById("prijs").value);
+    if (!naam || isNaN(prijs)) return alert("Vul product en prijs in.");
+    let p = producten.find(x => x.naam.toLowerCase() === naam.toLowerCase());
+    if (!p) {
+      p = { naam, prijzen: {}, datum: "" };
+      producten.push(p);
+    }
+    p.prijzen[winkel] = prijs;
+    p.datum = new Date().toISOString().slice(0, 10);
+    bewaar();
+    document.getElementById("naam").value = "";
+    document.getElementById("prijs").value = "";
+    document.getElementById("foto").value = "";
+    document.getElementById("voorbeeld").style.display = "none";
+    toon();
+    toonPagina("supermarkten");
+  });
+
+  document.getElementById("zoek").addEventListener("input", toon);
+
+  toonWinkels();
+  toon();
+</script>
+</body>
+</html>
