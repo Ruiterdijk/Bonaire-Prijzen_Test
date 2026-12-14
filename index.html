@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bonaire Weekplanner</title>
+<title>Bonaire Prijschecker</title>
+<!-- Google AdSense: zodra je site is goedgekeurd, plak hier de AdSense-code (het script uit je AdSense-account). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -67,12 +68,26 @@ small{color:#456}
 .pkaart.open .det{display:block}
 input[type=number],select{width:100%;font:inherit;padding:12px;margin:6px 0 12px;border:2px solid var(--zee);border-radius:12px}
 #status{text-align:center;font-size:.85rem;margin-bottom:8px}
+header h1{cursor:pointer}
+header h1:focus-visible{outline:3px solid var(--zon);outline-offset:4px;border-radius:8px}
+input[type=email],input[type=password]{width:100%;font:inherit;padding:12px;margin:6px 0 12px;border:2px solid var(--zee);border-radius:12px}
+.ad{background:repeating-linear-gradient(45deg,#fff,#fff 10px,#f6fbfb 10px,#f6fbfb 20px);border:2px dashed var(--lijn);border-radius:16px;padding:12px;margin-bottom:14px;text-align:center;font-size:.95rem}
+.ad small{display:block;margin-bottom:4px}
+.ad a{color:var(--navy);font-weight:600}
+footer{text-align:center;padding:0 14px 30px;font-size:.85rem;color:#456}
+footer button{font:inherit;background:none;border:0;color:#456;text-decoration:underline;cursor:pointer}
+.info h3{margin:18px 0 4px}
+.info p{margin:0 0 6px}
+.rij{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--lijn)}
+.rij button{font:inherit;border:0;border-radius:10px;padding:6px 10px;cursor:pointer;background:var(--lijn)}
+.rij .ok{background:#bdeccb}.rij .nee{background:#ffd0d6}
+.klein{font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){.pagina.zichtbaar{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
 </style>
 </head>
 <body>
 <header>
-<h1>🦩 Bonaire Weekplanner</h1>
+<h1 id="titel" role="button" tabindex="0" title="Naar de startpagina">🦩 Bonaire Prijschecker</h1>
 <nav>
 <button id="knop-planner" class="actief" onclick="toonPagina('planner')">Weekplanner</button>
 <div class="drop">
@@ -85,27 +100,50 @@ input[type=number],select{width:100%;font:inherit;padding:12px;margin:6px 0 12px
 </header>
 <main>
 <div id="status">Verbinden met database...</div>
-<section id="pagina-planner" class="pagina zichtbaar"><div id="wizard"></div></section>
+<section id="pagina-planner" class="pagina zichtbaar"><div id="wizard"></div><div id="ad1"></div></section>
 
-<section id="pagina-prijzen" class="pagina">
+<section id="pagina-prijzen" class="pagina"><div id="ad2"></div>
 <div class="kaart"><h2>Prijzen</h2><p class="sub">Tik op een product om alle winkels te zien. Zo zie je wat het goedkoopst is en wanneer de prijs voor het laatst is bijgewerkt.</p>
 <div class="prijsraster" id="prijsraster"></div></div>
-<div class="kaart"><h2>Prijs doorgeven</h2><p class="sub">Zag je een prijs in de winkel? Voer hem in, dan wordt de planner slimmer.</p>
+<div class="kaart"><h2>Prijs doorgeven</h2><p class="sub">Zag je een prijs in de winkel? Geef hem door. Na controle verschijnt hij in de app.</p>
 <label>Product</label><select id="naam"></select>
 <label>Supermarkt</label><select id="winkel"></select>
-<label>Prijs in dollars</label><input id="prijs" type="number" step="0.01" placeholder="3.50">
-<button class="knop hoofd" style="width:100%" id="voegtoe">Opslaan</button></div>
+<label>Prijs in dollars</label><input id="prijs" type="number" step="0.01" min="0.1" max="500" placeholder="3.50">
+<button class="knop hoofd" style="width:100%" id="voegtoe">Doorgeven</button></div>
 </section>
 
-<section id="pagina-info" class="pagina"><div class="kaart"><h2>Informatie</h2>
-<p>Deze app maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt op Bonaire je boodschappen het goedkoopst zijn.</p>
-<p>De prijzen komen van gebruikers. Waar nog geen prijs is, gebruikt de app een standaardprijs, dus het blijft een schatting. Controleer het in de winkel.</p>
-<p>Let op bij allergieën: de app kent alleen de producten uit zijn eigen lijst. Lees altijd de verpakking.</p></div></section>
+<section id="pagina-admin" class="pagina">
+<div class="kaart" id="inlog"><h2>Beheer</h2><p class="sub">Alleen voor de beheerder.</p>
+<label>E-mailadres</label><input id="amail" type="email" autocomplete="username">
+<label>Wachtwoord</label><input id="awacht" type="password" autocomplete="current-password">
+<button class="knop hoofd" style="width:100%" id="inloggen">Inloggen</button><p id="inlogfout" class="klein"></p></div>
+<div id="beheer" style="display:none">
+<div class="kaart"><div class="rij"><span id="wieben"></span><button id="uitloggen">Uitloggen</button></div></div>
+<div class="kaart"><h2>Doorgegeven prijzen</h2><p class="sub">Controleer en keur goed (✔) of weiger (✖).</p><div id="voorstellen"></div></div>
+<div class="kaart"><h2>Prijs aanpassen</h2>
+<label>Product</label><select id="anaam"></select>
+<label>Supermarkt</label><select id="awinkel"></select>
+<label>Prijs in dollars</label><input id="aprijs" type="number" step="0.01" min="0.1" max="500">
+<div class="knoppen"><button class="knop hoofd" id="aopslaan">Opslaan</button><button class="knop zacht" id="averwijder">Verwijderen</button></div></div>
+<div class="kaart"><h2>Alle prijzen</h2><p class="sub">✏️ vult het formulier hierboven, 🗑️ verwijdert de prijs.</p><div id="allePrijzen"></div></div>
+</div>
+</section>
+
+<section id="pagina-info" class="pagina"><div class="kaart info"><h2>Informatie</h2>
+<h3>Over deze app</h3><p>Bonaire Prijschecker vergelijkt supermarktprijzen op Bonaire, maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt je boodschappen het goedkoopst zijn.</p>
+<h3>Prijzen</h3><p>De prijzen komen van gebruikers en worden gecontroleerd door de beheerder voordat ze verschijnen. Prijzen kunnen veranderen of fout zijn, en waar nog geen prijs is gebruikt de app een standaardprijs. Zie het dus als een schatting en controleer het in de winkel. Aan de getoonde prijzen en berekeningen kunnen geen rechten worden ontleend.</p>
+<h3>Recepten en allergieën</h3><p>De recepten zijn algemene suggesties en de hoeveelheden zijn bij benadering. De app kent alleen de producten uit zijn eigen lijst. Lees bij een allergie altijd de verpakking en vraag bij een medisch dieet advies aan je arts of diëtist.</p>
+<h3>Auteursrecht en handelsnamen</h3><p>De namen van supermarkten zijn handelsnamen van hun eigenaren. Ze worden alleen genoemd om aan te geven waar een prijs geldt. Deze app heeft geen band met die supermarkten en wordt niet door hen gesponsord of goedgekeurd. De teksten, het ontwerp en de code van deze app zijn van de maker. Kopiëren of hergebruiken kan alleen met toestemming. Logo's, foto's of teksten van anderen worden alleen gebruikt met toestemming van de eigenaar.</p>
+<h3>Privacy</h3><p>Je hebt geen account nodig. Als je een prijs doorgeeft, slaan we alleen product, winkel, bedrag en datum op, in de database van Firebase (Google). Je keuzes in de planner worden niet opgeslagen. Bij het laden van de app, het lettertype en de database kan Google technische gegevens zoals je IP-adres ontvangen. We vragen geen naam of e-mailadres.</p>
+<h3>Advertenties</h3><p>In de app staan advertenties, die altijd als "Advertentie" zijn gemarkeerd. Ze beïnvloeden de prijsvergelijking niet: de app kiest altijd de goedkoopste winkel op basis van de prijzen. Komen er advertenties van derden (zoals Google AdSense), dan kunnen die cookies gebruiken en passen we deze tekst aan.</p>
+<h3>Contact</h3><p id="contacttekst"></p></div></section>
 </main>
+<footer>© 2026 Bonaire Prijschecker · <button onclick="toonPagina('info')">Informatie en voorwaarden</button> · <button onclick="toonPagina('admin')">Beheer</button></footer>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import{getFirestore,collection,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getFirestore,collection,doc,setDoc,addDoc,deleteDoc,updateDoc,deleteField,FieldPath,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyDPaZfuNLhDpFhrFhPuAKoVRW9i9F4DOQg",
@@ -115,8 +153,26 @@ storageBucket:"bonaire-prijzen.firebasestorage.app",
 messagingSenderId:"87648767937",
 appId:"1:87648767937:web:2ace9ef71970d8b5a9e940"
 };
-const db=getFirestore(initializeApp(firebaseConfig));
+const fbApp=initializeApp(firebaseConfig);
+const db=getFirestore(fbApp);
+const auth=getAuth(fbApp);
 const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Contact voor vragen en adverteerders. Vul je eigen e-mailadres in tussen de aanhalingstekens.
+const contactMail="";
+// Lokale adverteerders: voeg per adverteerder een regel toe, bijvoorbeeld
+// {naam:"Restaurant X",tekst:"10% korting voor gebruikers van deze app",link:"https://voorbeeld.com"}
+const sponsors=[];
+// Zodra Google AdSense is goedgekeurd: vervang de placeholder hieronder door je <ins class="adsbygoogle"> blok.
+function adHtml(){
+if(sponsors.length){
+const s=sponsors[Math.floor(Math.random()*sponsors.length)];
+return`<div class="ad"><small>Advertentie</small><b>${s.naam}</b><br>${s.tekst}${s.link?` <a href="${s.link}" target="_blank" rel="noopener sponsored">Meer info</a>`:""}</div>`;
+}
+const c=contactMail?` <a href="mailto:${contactMail}">Neem contact op</a>`:"";
+return`<div class="ad"><small>Advertentie</small>Hier kan jouw advertentie staan.${c}</div>`;
+}
 
 // Supermarkten. Echte foto of logo? Zet het plaatje in je GitHub-repository
 // (bijv. "warehouse.jpg") en vul de bestandsnaam bij img in. Zonder img zie je een emoji.
@@ -345,7 +401,7 @@ const stp=x.r.st.map(s=>`<li>${s}</li>`).join("");
 h+=`<details class="dag"${i==0?" open":""}><summary>Dag ${i+1}: ${x.r.emoji} ${x.r.naam} <small>· $${x.t.toFixed(2)}</small></summary><h4>Ingrediënten</h4><ul>${ing}</ul><h4>Bereiding</h4><ol>${stp}</ol></details>`;
 });
 h+="</div>";
-h+=`<div class="kaart"><h2>🛒 Boodschappen bij ${res.w}</h2><ul>`+res.items.map(i=>i.huis?`<li>${i.n}: al in huis ✅</li>`:`<li>${i.v}× ${i.n}: ${i.g?"(":""}$${i.k.toFixed(2)}${i.g?")":""}</li>`).join("")+`</ul><div class="kosten">Totaal: $${res.tot.toFixed(2)} van je $${S.budget}${res.gesch?" (deels geschat)":""}</div>`;
+h+=adHtml();h+=`<div class="kaart"><h2>🛒 Boodschappen bij ${res.w}</h2><ul>`+res.items.map(i=>i.huis?`<li>${i.n}: al in huis ✅</li>`:`<li>${i.v}× ${i.n}: ${i.g?"(":""}$${i.k.toFixed(2)}${i.g?")":""}</li>`).join("")+`</ul><div class="kosten">Totaal: $${res.tot.toFixed(2)} van je $${S.budget}${res.gesch?" (deels geschat)":""}</div>`;
 if(res.tot>S.budget)h+='<div class="waarschuwing" style="margin-top:10px">Met hele verpakkingen kom je boven je budget uit. Verhoog het budget een beetje of kies meer spullen die je al in huis hebt.</div>';
 h+="</div>";
 if(!S.winkel&&vergelijk.length>1)h+='<div class="kaart"><h2>Vergelijking</h2><ul>'+vergelijk.map(v=>`<li>${v.w}: $${v.tot.toFixed(2)}${v.gesch?" (deels geschat)":""}</li>`).join("")+"</ul></div>";
@@ -377,11 +433,11 @@ $("winkel").innerHTML=winkels.map(w=>`<option>${w.n}</option>`).join("");
 
 $("voegtoe").onclick=async()=>{
 const n=$("naam").value,w=$("winkel").value,p=parseFloat($("prijs").value);
-if(isNaN(p))return alert("Vul een prijs in.");
-const huidig=prijzen[n]||{};
-huidig[w]={prijs:p,datum:new Date().toISOString().slice(0,10)};
-try{await setDoc(doc(db,"prijzen",n),{winkels:huidig});$("prijs").value="";alert("Bedankt, de prijs is opgeslagen!")}
-catch(e){alert("Opslaan mislukt: "+e.message)}
+if(isNaN(p)||p<=0||p>500)return alert("Vul een prijs in tussen 0 en 500.");
+try{
+await addDoc(collection(db,"voorstellen"),{product:n,winkel:w,prijs:Math.round(p*100)/100,datum:new Date().toISOString().slice(0,10)});
+$("prijs").value="";alert("Bedankt! Je prijs wordt gecontroleerd en verschijnt daarna in de app.");
+}catch(e){alert("Doorgeven mislukt: "+e.message)}
 };
 
 onSnapshot(collection(db,"prijzen"),s=>{
@@ -391,8 +447,90 @@ const o={};
 Object.entries(d.data().winkels||{}).forEach(([w,v])=>{if(winkels.some(x=>x.n==w))o[w]=v});
 prijzen[d.id]=o;
 });
-$("status").textContent="Verbonden ✅";toonPrijzen();
+$("status").textContent="Verbonden ✅";toonPrijzen();toonAllePrijzen();
 },e=>{$("status").textContent="Geen verbinding met database: "+e.message});
+
+// ---------- Titel, advertenties, contact ----------
+const naarHome=()=>{stap=0;toonStap();toonPagina("planner");window.scrollTo(0,0)};
+$("titel").onclick=naarHome;
+$("titel").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();naarHome()}};
+$("ad1").innerHTML=adHtml();$("ad2").innerHTML=adHtml();
+$("contacttekst").innerHTML=contactMail?`Vragen, een foute prijs of wil je adverteren? Mail naar <a href="mailto:${esc(contactMail)}">${esc(contactMail)}</a>.`:"Vragen, een foute prijs of wil je adverteren? Neem contact op met de beheerder van deze app.";
+
+// ---------- Beheer ----------
+$("anaam").innerHTML=$("naam").innerHTML;
+$("awinkel").innerHTML=$("winkel").innerHTML;
+let stopVoorstellen=null;
+
+$("inloggen").onclick=async()=>{
+$("inlogfout").textContent="";
+try{await signInWithEmailAndPassword(auth,$("amail").value.trim(),$("awacht").value);$("awacht").value=""}
+catch(e){$("inlogfout").textContent="Inloggen mislukt. Controleer je e-mailadres en wachtwoord."}
+};
+$("uitloggen").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,u=>{
+$("inlog").style.display=u?"none":"block";
+$("beheer").style.display=u?"block":"none";
+if(stopVoorstellen){stopVoorstellen();stopVoorstellen=null}
+if(u){
+$("wieben").textContent="Ingelogd als "+u.email;
+stopVoorstellen=onSnapshot(collection(db,"voorstellen"),snap=>{
+const lijst=[];snap.forEach(d=>lijst.push({id:d.id,...d.data()}));
+toonVoorstellen(lijst);
+},e=>{$("voorstellen").textContent="Geen toegang: "+e.message});
+}else{$("voorstellen").innerHTML=""}
+});
+
+function toonVoorstellen(lijst){
+const el=$("voorstellen");
+if(!lijst.length){el.innerHTML='<p class="klein">Geen nieuwe prijzen om te controleren.</p>';return}
+lijst.sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));
+el.innerHTML=lijst.map((v,i)=>{
+const pr=P.find(x=>x.naam==v.product);
+const nu=(prijzen[v.product]||{})[v.winkel];
+return`<div class="rij"><span>${pr?pr.emoji:""} ${esc(v.product)} · ${esc(v.winkel)}<br><b>$${Number(v.prijs).toFixed(2)}</b> <small>${esc(v.datum)}${nu?" · nu $"+nu.prijs.toFixed(2):""}</small></span><span><button class="ok" data-i="${i}" data-a="ja">✔</button> <button class="nee" data-i="${i}" data-a="nee">✖</button></span></div>`;
+}).join("");
+el.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+const v=lijst[+b.dataset.i];
+try{
+if(b.dataset.a=="ja"){
+if(!P.some(x=>x.naam==v.product)||!winkels.some(x=>x.n==v.winkel)||!(v.prijs>0))return alert("Onbekend product of winkel. Weiger deze prijs.");
+await setDoc(doc(db,"prijzen",v.product),{winkels:{[v.winkel]:{prijs:Number(v.prijs),datum:String(v.datum).slice(0,10)}}},{merge:true});
+}
+await deleteDoc(doc(db,"voorstellen",v.id));
+}catch(e){alert("Mislukt: "+e.message)}
+});
+}
+
+$("aopslaan").onclick=async()=>{
+const n=$("anaam").value,w=$("awinkel").value,p=parseFloat($("aprijs").value);
+if(isNaN(p)||p<=0||p>500)return alert("Vul een prijs in tussen 0 en 500.");
+try{
+await setDoc(doc(db,"prijzen",n),{winkels:{[w]:{prijs:Math.round(p*100)/100,datum:new Date().toISOString().slice(0,10)}}},{merge:true});
+$("aprijs").value="";
+}catch(e){alert("Opslaan mislukt: "+e.message)}
+};
+$("averwijder").onclick=()=>verwijderPrijs($("anaam").value,$("awinkel").value);
+
+async function verwijderPrijs(n,w){
+if(!confirm("Prijs van "+n+" bij "+w+" verwijderen?"))return;
+try{await updateDoc(doc(db,"prijzen",n),new FieldPath("winkels",w),deleteField())}
+catch(e){alert("Verwijderen mislukt: "+e.message)}
+}
+
+function toonAllePrijzen(){
+const el=$("allePrijzen");let h="";
+P.forEach(p=>Object.entries(prijzen[p.naam]||{}).forEach(([w,d])=>{
+h+=`<div class="rij"><span>${p.emoji} ${p.naam} · ${esc(w)}<br><b>$${d.prijs.toFixed(2)}</b> <small>${esc(d.datum)}</small></span><span><button data-n="${p.naam}" data-w="${esc(w)}" data-a="edit">✏️</button> <button data-n="${p.naam}" data-w="${esc(w)}" data-a="del">🗑️</button></span></div>`;
+}));
+el.innerHTML=h||'<p class="klein">Nog geen prijzen.</p>';
+el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+const n=b.dataset.n,w=b.dataset.w;
+if(b.dataset.a=="edit"){$("anaam").value=n;$("awinkel").value=w;$("aprijs").value=prijzen[n][w].prijs;$("aprijs").focus()}
+else verwijderPrijs(n,w);
+});
+}
 
 toonStap();toonPrijzen();
 </script>
