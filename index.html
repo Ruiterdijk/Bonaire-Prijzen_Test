@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bonaire Prijzen</title>
+<title>Bonaire Weekplanner</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#0b2a4a;min-height:100vh;background:linear-gradient(180deg,#7fd3f0,#1e90c8 45%,#f6e7b4);background-attachment:fixed}
@@ -17,16 +17,7 @@ main{max-width:900px;margin:18px auto;padding:0 14px}
 .kaart{background:rgba(255,255,255,.93);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
 input,select{width:100%;padding:11px;margin:5px 0 10px;border:2px solid #1e90c8;border-radius:8px;font-size:1rem}
 .groot{background:#0b3d91;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:bold;cursor:pointer;width:100%}
-.winkelknoppen{display:flex;flex-wrap:wrap;gap:8px}
-.winkelknoppen button{width:auto;flex:1 1 140px;padding:10px;background:#1e90c8}
-.winkelknoppen button.gekozen{background:#d62828}
-.raster{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:600px){.raster{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:850px){.raster{grid-template-columns:repeat(4,1fr)}}
-.product{background:rgba(255,255,255,.95);border-radius:14px;padding:14px 8px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer}
-.plaatje{font-size:3rem}.pnaam{font-weight:bold;margin:6px 0 2px}.pprijs,.kosten{color:#1b8a3a;font-weight:bold}
-.leeg{color:#888;font-size:.9rem}
-.details{display:none;text-align:left;margin-top:8px;font-size:.9rem}.product.open .details{display:block}
+.kosten{color:#1b8a3a;font-weight:bold}
 ul{padding-left:18px;margin:4px 0}
 .apparaat{background:#f9d71c;border-radius:10px;padding:2px 8px;font-size:.8rem;margin-right:4px}
 .vinkels{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
@@ -34,16 +25,16 @@ ul{padding-left:18px;margin:4px 0}
 .vinkels input{width:auto;margin:0 6px 0 0}
 .dag{border-left:5px solid #d62828;padding-left:10px;margin-bottom:10px}
 .waarschuwing{background:#fff3cd;border-radius:10px;padding:10px;margin-bottom:10px}
+.winkelkeuze{background:#d9f2e0;border-radius:10px;padding:12px;margin-bottom:12px;font-size:1.1rem}
 small{color:#555}#status{text-align:center;font-size:.85rem}
 </style>
 </head>
 <body>
 <header>
-<h1>🇧🇶 Bonaire Prijzen</h1>
+<h1>🇧🇶 Bonaire Weekplanner</h1>
 <nav>
-<button id="knop-supermarkten" class="actief" onclick="toonPagina('supermarkten')">Supermarkten</button>
+<button id="knop-planner" class="actief" onclick="toonPagina('planner')">Weekplanner</button>
 <button id="knop-recepten" onclick="toonPagina('recepten')">Recepten</button>
-<button id="knop-planner" onclick="toonPagina('planner')">Weekplanner</button>
 <button id="knop-toevoegen" onclick="toonPagina('toevoegen')">Prijs toevoegen</button>
 <button id="knop-info" onclick="toonPagina('info')">Informatie</button>
 </nav>
@@ -51,19 +42,8 @@ small{color:#555}#status{text-align:center;font-size:.85rem}
 <main>
 <div id="status">Verbinden met database...</div>
 
-<section id="pagina-supermarkten" class="pagina zichtbaar">
-<div class="kaart"><input id="zoek" placeholder="🔍 Zoek een product..."><div class="winkelknoppen" id="winkels"></div></div>
-<div class="raster" id="raster"></div>
-</section>
-
-<section id="pagina-recepten" class="pagina">
-<div class="kaart"><h2>Receptenboek</h2><label>Kosten berekenen voor</label><select id="receptWinkel"></select>
-<small>Kosten voor 2 personen. Tussen haakjes = geschatte prijs.</small></div>
-<div id="receptenlijst"></div>
-</section>
-
-<section id="pagina-planner" class="pagina">
-<div class="kaart"><h2>Weekplanner</h2>
+<section id="pagina-planner" class="pagina zichtbaar">
+<div class="kaart"><h2>Maak je weekplan</h2>
 <label>Budget in dollars</label><input id="budget" type="number" value="50">
 <label>Aantal personen</label><input id="personen" type="number" min="1" max="12" value="2">
 <label>Aantal dagen</label><input id="dagen" type="number" min="1" max="14" value="7">
@@ -81,8 +61,15 @@ small{color:#555}#status{text-align:center;font-size:.85rem}
 <div id="planresultaat"></div>
 </section>
 
+<section id="pagina-recepten" class="pagina">
+<div class="kaart"><h2>Receptenboek</h2><label>Kosten berekenen voor</label><select id="receptWinkel"></select>
+<small>Kosten voor 2 personen. Tussen haakjes = geschatte prijs.</small></div>
+<div id="receptenlijst"></div>
+</section>
+
 <section id="pagina-toevoegen" class="pagina">
 <div class="kaart"><h2>Prijs toevoegen</h2>
+<p>Help mee: voer de prijs in die je in de winkel zag. Zo wordt de planner steeds slimmer.</p>
 <label>Product</label><select id="naam"></select>
 <label>Supermarkt</label><select id="winkel"></select>
 <label>Prijs in dollars</label><input id="prijs" type="number" step="0.01" placeholder="3.50">
@@ -93,8 +80,8 @@ small{color:#555}#status{text-align:center;font-size:.85rem}
 
 <section id="pagina-info" class="pagina">
 <div class="kaart"><h2>Informatie</h2>
-<p>Deze app vergelijkt supermarktprijzen op Bonaire. Prijzen worden door gebruikers ingevoerd en gedeeld, dus kijk naar de datum.</p>
-<p>Recepten en weekplan zijn een schatting. Waar nog geen prijs is, wordt een standaardprijs gebruikt.</p></div>
+<p>Deze app maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt op Bonaire je boodschappen het goedkoopst zijn.</p>
+<p>De prijzen komen van gebruikers. Waar nog geen prijs is, wordt een standaardprijs gebruikt, dus het blijft een schatting. Controleer in de winkel.</p></div>
 </section>
 </main>
 
@@ -103,7 +90,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-ap
 import{getFirestore,collection,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyDPaZfuNLhDpFhrFhPuAKoVRW9i9F4DOQg",
+apiKey:"PLAK_HIER_JE_API_KEY",
 authDomain:"bonaire-prijzen.firebaseapp.com",
 projectId:"bonaire-prijzen",
 storageBucket:"bonaire-prijzen.firebasestorage.app",
@@ -129,174 +116,4 @@ const P=[
 const allergieLijst=[["gluten","Gluten"],["lactose","Zuivel"],["ei","Ei"],["vis","Vis"],["vlees","Vegetarisch"]];
 
 const R=[
-{naam:"Kip met rijst en bonen",emoji:"🍗",app:["gas"],ingr:[["Kip",.5],["Rijst",.3],["Bonen",1],["Uien",.3],["Olie",.05]],stappen:"Bak kip en ui in olie, voeg rijst, bonen en water toe en laat afgedekt gaar worden."},
-{naam:"Keshi yena",emoji:"🧀",app:["oven"],ingr:[["Kaas",1],["Kip",.5],["Uien",.3],["Tomaten",.3]],stappen:"Hol de kaas uit, vul met gestoofde kip, ui en tomaat en bak tot de kaas smelt."},
-{naam:"Pastechi",emoji:"🥟",app:["gas","airfryer","oven"],ingr:[["Meel",.3],["Kaas",.5],["Eieren",.2],["Olie",.1]],stappen:"Maak deeg van meel, ei en water, vul met kaas, vouw dicht en bak goudbruin."},
-{naam:"Pasta met tomatensaus",emoji:"🍝",app:["gas"],ingr:[["Pasta",1],["Tomaten",.4],["Uien",.2],["Olie",.05]],stappen:"Kook de pasta, bak ui en tomaat tot saus en meng."},
-{naam:"Omelet met brood",emoji:"🍳",app:["gas","magnetron"],ingr:[["Eieren",.4],["Brood",.3],["Uien",.1],["Boter",.1]],stappen:"Klop de eieren, bak met ui in boter, eet met brood."},
-{naam:"Vis met aardappelen",emoji:"🐟",app:["gas","airfryer","oven"],ingr:[["Vis",.5],["Aardappelen",.5],["Olie",.05]],stappen:"Kruid de vis, bak of airfry en serveer met aardappelen."},
-{naam:"Rijst met bonen en groenten",emoji:"🫘",app:["gas"],ingr:[["Rijst",.3],["Bonen",1],["Wortels",.3],["Uien",.3],["Olie",.05]],stappen:"Kook de rijst, stoof bonen met ui en wortel en serveer samen."},
-{naam:"Ovenaardappelen met kaas",emoji:"🥔",app:["oven","airfryer"],ingr:[["Aardappelen",.6],["Kaas",.3],["Boter",.1]],stappen:"Bak de aardappelen gaar en smelt er kaas en boter overheen."},
-{naam:"Kippensoep",emoji:"🍲",app:["gas"],ingr:[["Kip",.4],["Wortels",.4],["Uien",.3],["Aardappelen",.3],["Rijst",.1]],stappen:"Laat kip met groenten en rijst een uur zachtjes trekken in water."},
-{naam:"Roerbak met rundvlees",emoji:"🥩",app:["gas"],ingr:[["Rundvlees",.4],["Rijst",.3],["Wortels",.3],["Uien",.3],["Olie",.05]],stappen:"Roerbak vlees met groenten en serveer met rijst."},
-{naam:"Magnetron-aardappel met bonen",emoji:"🥔",app:["magnetron"],ingr:[["Aardappelen",.6],["Bonen",1],["Kaas",.2]],stappen:"Gaar de aardappelen in de magnetron, vul met warme bonen en kaas."},
-{naam:"Brood met banaan",emoji:"🍌",app:[],ingr:[["Bananen",.5],["Brood",.3],["Boter",.1]],stappen:"Brood met boter en banaan, geen apparaat nodig."}
-];
-
-let prijzen={},gekozen=null;
-const $=id=>document.getElementById(id);
-
-window.toonPagina=n=>{
-document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("zichtbaar"));
-$("pagina-"+n).classList.add("zichtbaar");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("actief"));
-$("knop-"+n).classList.add("actief");
-};
-
-function prijsVan(naam,w){
-const pw=prijzen[naam]||{};
-if(w&&pw[w])return{prijs:pw[w].prijs,geschat:false};
-const alle=Object.values(pw).map(d=>d.prijs);
-if(!w&&alle.length)return{prijs:Math.min(...alle),geschat:false};
-const s=P.find(p=>p.naam===naam);
-return{prijs:s?s.schat:3,geschat:true};
-}
-
-function maakLijsten(){
-const o=winkels.map(w=>`<option>${w}</option>`).join("");
-$("winkel").innerHTML=o;
-$("receptWinkel").innerHTML='<option value="">Beste prijs overal</option>'+o;
-$("plannerWinkel").innerHTML='<option value="">Beste prijs overal</option>'+o;
-$("naam").innerHTML=P.map(p=>`<option value="${p.naam}">${p.emoji} ${p.naam}</option>`).join("");
-$("receptWinkel").onchange=toonRecepten;
-$("allergieen").innerHTML=allergieLijst.map(a=>`<label><input type="checkbox" value="${a[0]}">${a[1]}</label>`).join("");
-$("inhuis").innerHTML=P.filter(p=>p.naam!="Toiletpapier"&&p.naam!="Water").map(p=>`<label><input type="checkbox" value="${p.naam}">${p.emoji} ${p.naam}</label>`).join("");
-}
-
-function maakWinkelknoppen(){
-const d=$("winkels");d.innerHTML="";
-["Alle",...winkels].forEach(w=>{
-const b=document.createElement("button");
-b.textContent=w;b.className="groot";
-if((w=="Alle"&&!gekozen)||w==gekozen)b.classList.add("gekozen");
-b.onclick=()=>{gekozen=w=="Alle"?null:w;maakWinkelknoppen();toonRaster()};
-d.appendChild(b);
-});
-}
-
-function toonRaster(){
-const f=$("zoek").value.toLowerCase(),r=$("raster");r.innerHTML="";
-P.filter(p=>p.naam.toLowerCase().includes(f)).forEach(p=>{
-let pw=prijzen[p.naam]||{};
-if(gekozen)pw=pw[gekozen]!==undefined?{[gekozen]:pw[gekozen]}:{};
-const g=Object.entries(pw).sort((a,b)=>a[1].prijs-b[1].prijs);
-let t,det="";
-if(!g.length)t='<div class="leeg">Nog geen prijs</div>';
-else{
-t=`<div class="pprijs">vanaf $${g[0][1].prijs.toFixed(2)}</div>`;
-det="<ul>"+g.map(([w,d])=>`<li>${w}: $${d.prijs.toFixed(2)}<br><small>${d.datum}</small></li>`).join("")+"</ul>";
-}
-const k=document.createElement("div");
-k.className="product";
-k.innerHTML=`<div class="plaatje">${p.emoji}</div><div class="pnaam">${p.naam}</div>${t}<div class="details">${det}</div>`;
-k.onclick=()=>k.classList.toggle("open");
-r.appendChild(k);
-});
-}
-
-function toonRecepten(){
-const w=$("receptWinkel").value,l=$("receptenlijst");l.innerHTML="";
-R.forEach(r=>{
-let tot=0,gesch=false;
-const rijen=r.ingr.map(([n,d])=>{
-const p=prijsVan(n,w),k=p.prijs*d;tot+=k;if(p.geschat)gesch=true;
-return`<li>${n}: ${p.geschat?"(":""}$${k.toFixed(2)}${p.geschat?")":""}</li>`;
-}).join("");
-const a=r.app.length?r.app.map(x=>`<span class="apparaat">${x}</span>`).join(""):'<span class="apparaat">geen apparaat</span>';
-const k=document.createElement("div");
-k.className="kaart";
-k.innerHTML=`<h3>${r.emoji} ${r.naam}</h3><div class="kosten">$${tot.toFixed(2)} voor 2 personen${gesch?" (deels geschat)":""}</div><div>${a}</div><ul>${rijen}</ul><small>${r.stappen}</small>`;
-l.appendChild(k);
-});
-}
-
-const gevinkt=id=>[...document.querySelectorAll(`#${id} input:checked`)].map(i=>i.value);
-
-function toegestaan(r,app,all){
-if(r.app.length&&!r.app.some(a=>app.includes(a)))return false;
-for(const[n]of r.ingr){
-const p=P.find(x=>x.naam===n);
-if(p&&p.tags.some(t=>all.includes(t)))return false;
-}
-return true;
-}
-
-function kosten(r,pers,w,huis){
-let tot=0;
-r.ingr.forEach(([n,d])=>{if(!huis.includes(n))tot+=prijsVan(n,w).prijs*d*(pers/2)});
-return tot;
-}
-
-function maakPlan(){
-const budget=parseFloat($("budget").value),pers=parseInt($("personen").value)||1,dagen=parseInt($("dagen").value)||7;
-const w=$("plannerWinkel").value,app=gevinkt("apparaten"),all=gevinkt("allergieen"),huis=gevinkt("inhuis");
-const uit=$("planresultaat");
-if(isNaN(budget)||budget<=0){uit.innerHTML='<div class="kaart">Vul een budget in.</div>';return}
-const opties=R.filter(r=>toegestaan(r,app,all)).map(r=>({r,t:kosten(r,pers,w,huis)}));
-if(!opties.length){uit.innerHTML='<div class="kaart waarschuwing">Geen recepten die passen bij je apparaten en allergieën.</div>';return}
-const plan=[],gebruikt={};let uitg=0;
-for(let d=0;d<dagen;d++){
-const kand=opties.filter(o=>uitg+o.t<=budget).sort((a,b)=>((gebruikt[a.r.naam]||0)-(gebruikt[b.r.naam]||0))||(a.t-b.t));
-if(!kand.length)break;
-const k=kand[0];gebruikt[k.r.naam]=(gebruikt[k.r.naam]||0)+1;uitg+=k.t;plan.push(k);
-}
-let h="";
-if(plan.length<dagen)h+=`<div class="kaart waarschuwing">Met $${budget.toFixed(2)} lukt het voor ${plan.length} van de ${dagen} dagen. Verhoog je budget of vink meer aan bij "Al in huis".</div>`;
-h+='<div class="kaart"><h2>Jouw weekmenu</h2>';
-plan.forEach((o,i)=>{h+=`<div class="dag"><b>Dag ${i+1}: ${o.r.emoji} ${o.r.naam}</b><br><small>$${o.t.toFixed(2)} · ${o.r.stappen}</small></div>`});
-h+="</div>";
-const nodig={};
-plan.forEach(o=>o.r.ingr.forEach(([n,d])=>{nodig[n]=(nodig[n]||0)+d*(pers/2)}));
-let tot=0,gesch=false,lh="<ul>";
-Object.entries(nodig).forEach(([n,hv])=>{
-if(huis.includes(n)){lh+=`<li>${n}: al in huis ✅</li>`;return}
-const v=Math.ceil(hv-.001),p=prijsVan(n,w),k=v*p.prijs;
-tot+=k;if(p.geschat)gesch=true;
-lh+=`<li>${v}× ${n}: ${p.geschat?"(":""}$${k.toFixed(2)}${p.geschat?")":""}</li>`;
-});
-lh+="</ul>";
-h+=`<div class="kaart"><h2>🛒 Boodschappenlijst</h2>${lh}<div class="kosten">Totaal: $${tot.toFixed(2)} van je $${budget.toFixed(2)}${gesch?" (deels geschat)":""}</div>${tot>budget?'<div class="waarschuwing">Let op: met hele verpakkingen kom je boven je budget uit. Verhoog het budget een beetje of vink meer aan bij "Al in huis".</div>':""}<small>Schatting. Tussen haakjes staan standaardprijzen. Controleer in de winkel.</small></div>`;
-uit.innerHTML=h;
-}
-$("maakPlan").onclick=maakPlan;
-
-$("foto").onchange=e=>{
-const f=e.target.files[0],i=$("voorbeeld");
-if(f){i.src=URL.createObjectURL(f);i.style.display="block"}
-};
-
-$("voegtoe").onclick=async()=>{
-const n=$("naam").value,w=$("winkel").value,p=parseFloat($("prijs").value);
-if(isNaN(p))return alert("Vul een prijs in.");
-const huidig=prijzen[n]||{};
-huidig[w]={prijs:p,datum:new Date().toISOString().slice(0,10)};
-try{
-await setDoc(doc(db,"prijzen",n),{winkels:huidig});
-$("prijs").value="";$("foto").value="";$("voorbeeld").style.display="none";
-toonPagina("supermarkten");
-}catch(e){alert("Opslaan mislukt: "+e.message)}
-};
-
-$("zoek").oninput=toonRaster;
-
-onSnapshot(collection(db,"prijzen"),s=>{
-prijzen={};
-s.forEach(d=>{prijzen[d.id]=d.data().winkels||{}});
-$("status").textContent="Verbonden: prijzen worden live gedeeld ✅";
-toonRaster();toonRecepten();
-},e=>{$("status").textContent="Geen verbinding met database: "+e.message});
-
-maakLijsten();maakWinkelknoppen();toonRaster();toonRecepten();
-</script>
-</body>
-</html>
+{naam:"Kip met rijst en bonen",emoji:"🍗",app:["gas"],ing
