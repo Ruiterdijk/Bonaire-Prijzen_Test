@@ -5,92 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonaire Weekplanner</title>
 <style>
+:root{--navy:#0a2540;--zee:#12b5b0;--flamingo:#ff6f91;--zon:#ffc857;--zout:#f4fbfb;--lijn:#cfe9ea}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#0b2a4a;min-height:100vh;background:linear-gradient(180deg,#7fd3f0,#1e90c8 45%,#f6e7b4);background-attachment:fixed}
-header{background:#0b3d91;border-bottom:5px solid #f9d71c;text-align:center;padding:14px 10px 0;color:#fff}
-header h1{margin:0 0 10px;font-size:1.5rem}
-nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding-bottom:10px}
-nav button{background:#f9d71c;color:#0b3d91;border:0;border-radius:20px;padding:10px 14px;font-weight:bold;cursor:pointer}
-nav button.actief{background:#d62828;color:#fff}
-main{max-width:900px;margin:18px auto;padding:0 14px}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--navy);min-height:100vh;background:linear-gradient(180deg,#bff0ee 0,#e9fbfa 45%,#fff4d6 100%) fixed}
+header{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:5}
+header h1{margin:0;font-size:1.25rem}
+nav{display:flex;gap:6px;align-items:center}
+nav button,.menu button{font:inherit;border:0;cursor:pointer}
+nav>button,.drop>button{background:transparent;color:#fff;padding:9px 12px;border-radius:20px;font-weight:bold}
+nav>button.actief,.drop>button.actief{background:var(--flamingo)}
+.drop{position:relative}
+.menu{display:none;position:absolute;right:0;top:110%;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden;min-width:150px}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;padding:12px 16px;background:#fff;color:var(--navy);font-weight:bold}
+.menu button:hover{background:var(--zout)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
 .pagina{display:none}.pagina.zichtbaar{display:block}
-.kaart{background:rgba(255,255,255,.93);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
-input,select{width:100%;padding:11px;margin:5px 0 10px;border:2px solid #1e90c8;border-radius:8px;font-size:1rem}
-.groot{background:#0b3d91;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:bold;cursor:pointer;width:100%}
-.kosten{color:#1b8a3a;font-weight:bold}
-ul{padding-left:18px;margin:4px 0}
-.apparaat{background:#f9d71c;border-radius:10px;padding:2px 8px;font-size:.8rem;margin-right:4px}
-.vinkels{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.vinkels label{background:#e8f4fb;border:2px solid #1e90c8;border-radius:20px;padding:6px 12px;cursor:pointer}
-.vinkels input{width:auto;margin:0 6px 0 0}
-.dag{border-left:5px solid #d62828;padding-left:10px;margin-bottom:10px}
-.waarschuwing{background:#fff3cd;border-radius:10px;padding:10px;margin-bottom:10px}
-.winkelkeuze{background:#d9f2e0;border-radius:10px;padding:12px;margin-bottom:12px;font-size:1.1rem}
-small{color:#555}#status{text-align:center;font-size:.85rem}
+.kaart{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 6px 18px rgba(10,37,64,.12)}
+.voortgang{display:flex;gap:6px;margin-bottom:16px}
+.voortgang i{flex:1;height:8px;border-radius:8px;background:var(--lijn)}
+.voortgang i.klaar{background:var(--zee)}
+.voortgang i.nu{background:var(--flamingo)}
+h2{margin:0 0 6px;font-size:1.6rem}
+.sub{color:#456;margin:0 0 18px}
+.groot-getal{font-size:3.4rem;font-weight:bold;text-align:center;margin:18px 0 6px}
+.emojirij{font-size:2rem;text-align:center;min-height:2.6rem;letter-spacing:2px}
+input[type=range]{width:100%;height:36px;accent-color:var(--flamingo)}
+.tegels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.tegels{grid-template-columns:repeat(3,1fr)}}
+.tegel{font:inherit;color:var(--navy);background:var(--zout);border:3px solid var(--lijn);border-radius:18px;padding:0;cursor:pointer;overflow:hidden;text-align:center}
+.tegel .plaat{height:72px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:var(--lijn)}
+.tegel .plaat img{width:100%;height:100%;object-fit:cover}
+.tegel .naam{padding:10px 6px;font-weight:bold;font-size:.95rem}
+.tegel.aan{border-color:var(--flamingo);background:#fff0f4;box-shadow:0 0 0 3px #ffd0dc}
+.tegel.aan .naam::after{content:" ✓"}
+.knoppen{display:flex;gap:10px;margin-top:20px}
+.knop{font:inherit;font-weight:bold;font-size:1.05rem;border:0;border-radius:16px;padding:14px 18px;cursor:pointer;flex:1}
+.knop.hoofd{background:var(--flamingo);color:#fff}
+.knop.zacht{background:var(--lijn);color:var(--navy);flex:0 0 auto}
+.knop:focus-visible,.tegel:focus-visible,nav button:focus-visible{outline:3px solid var(--zon);outline-offset:2px}
+.winkelkeuze{background:var(--zon);border-radius:16px;padding:14px;font-size:1.1rem;margin-bottom:14px}
+.dag{border-left:6px solid var(--flamingo);padding:2px 0 2px 12px;margin-bottom:12px}
+.kosten{color:#0d7d79;font-weight:bold}
+.waarschuwing{background:#fff3cd;border-radius:14px;padding:12px;margin-bottom:12px}
+ul{padding-left:20px;margin:6px 0}
+small{color:#456}
+.prijsraster{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.prijsraster{grid-template-columns:repeat(3,1fr)}}
+.pkaart{background:var(--zout);border-radius:18px;padding:14px 8px;text-align:center;cursor:pointer;border:2px solid var(--lijn)}
+.pkaart .e{font-size:2.6rem}.pkaart b{display:block;margin:4px 0}
+.pkaart .p{color:#0d7d79;font-weight:bold}.pkaart .leeg{color:#789}
+.pkaart .det{display:none;text-align:left;font-size:.85rem;margin-top:8px}
+.pkaart.open .det{display:block}
+input[type=number],select{width:100%;font:inherit;padding:12px;margin:6px 0 12px;border:2px solid var(--zee);border-radius:12px}
+#status{text-align:center;font-size:.85rem;margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.pagina.zichtbaar{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
 </style>
 </head>
 <body>
 <header>
-<h1>🇧🇶 Bonaire Weekplanner</h1>
+<h1>🦩 Bonaire Weekplanner</h1>
 <nav>
 <button id="knop-planner" class="actief" onclick="toonPagina('planner')">Weekplanner</button>
-<button id="knop-recepten" onclick="toonPagina('recepten')">Recepten</button>
-<button id="knop-toevoegen" onclick="toonPagina('toevoegen')">Prijs toevoegen</button>
-<button id="knop-info" onclick="toonPagina('info')">Informatie</button>
+<div class="drop">
+<button id="knop-drop" onclick="document.getElementById('menu').classList.toggle('open')">Informatie ▾</button>
+<div class="menu" id="menu">
+<button onclick="toonPagina('info')">ℹ️ Informatie</button>
+<button onclick="toonPagina('prijzen')">🏷️ Prijzen</button>
+</div></div>
 </nav>
 </header>
 <main>
 <div id="status">Verbinden met database...</div>
+<section id="pagina-planner" class="pagina zichtbaar"><div id="wizard"></div></section>
 
-<section id="pagina-planner" class="pagina zichtbaar">
-<div class="kaart"><h2>Maak je weekplan</h2>
-<label>Budget in dollars</label><input id="budget" type="number" value="50">
-<label>Aantal personen</label><input id="personen" type="number" min="1" max="12" value="2">
-<label>Aantal dagen</label><input id="dagen" type="number" min="1" max="14" value="7">
-<label>Supermarkt</label><select id="plannerWinkel"></select>
-<label>Kookapparaten</label>
-<div class="vinkels" id="apparaten">
-<label><input type="checkbox" value="gas" checked>🔥 Gas</label>
-<label><input type="checkbox" value="oven">♨️ Oven</label>
-<label><input type="checkbox" value="magnetron">📡 Magnetron</label>
-<label><input type="checkbox" value="airfryer">🍟 Airfryer</label>
-</div>
-<label>Allergieën of dieet</label><div class="vinkels" id="allergieen"></div>
-<label>Al in huis</label><div class="vinkels" id="inhuis"></div>
-<button class="groot" id="maakPlan">Maak mijn weekplan</button></div>
-<div id="planresultaat"></div>
-</section>
-
-<section id="pagina-recepten" class="pagina">
-<div class="kaart"><h2>Receptenboek</h2><label>Kosten berekenen voor</label><select id="receptWinkel"></select>
-<small>Kosten voor 2 personen. Tussen haakjes = geschatte prijs.</small></div>
-<div id="receptenlijst"></div>
-</section>
-
-<section id="pagina-toevoegen" class="pagina">
-<div class="kaart"><h2>Prijs toevoegen</h2>
-<p>Help mee: voer de prijs in die je in de winkel zag. Zo wordt de planner steeds slimmer.</p>
+<section id="pagina-prijzen" class="pagina">
+<div class="kaart"><h2>Prijzen</h2><p class="sub">Tik op een product om alle winkels te zien. Zo zie je wat het goedkoopst is en wanneer de prijs voor het laatst is bijgewerkt.</p>
+<div class="prijsraster" id="prijsraster"></div></div>
+<div class="kaart"><h2>Prijs doorgeven</h2><p class="sub">Zag je een prijs in de winkel? Voer hem in, dan wordt de planner slimmer.</p>
 <label>Product</label><select id="naam"></select>
 <label>Supermarkt</label><select id="winkel"></select>
 <label>Prijs in dollars</label><input id="prijs" type="number" step="0.01" placeholder="3.50">
-<label>Foto (optioneel)</label><input id="foto" type="file" accept="image/*" capture="environment">
-<img id="voorbeeld" style="max-width:100%;display:none;border-radius:8px;margin-bottom:10px">
-<button class="groot" id="voegtoe">Opslaan</button></div>
+<button class="knop hoofd" style="width:100%" id="voegtoe">Opslaan</button></div>
 </section>
 
-<section id="pagina-info" class="pagina">
-<div class="kaart"><h2>Informatie</h2>
+<section id="pagina-info" class="pagina"><div class="kaart"><h2>Informatie</h2>
 <p>Deze app maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt op Bonaire je boodschappen het goedkoopst zijn.</p>
-<p>De prijzen komen van gebruikers. Waar nog geen prijs is, wordt een standaardprijs gebruikt, dus het blijft een schatting. Controleer in de winkel.</p></div>
-</section>
+<p>De prijzen komen van gebruikers. Waar nog geen prijs is, gebruikt de app een standaardprijs, dus het blijft een schatting. Controleer het in de winkel.</p></div></section>
 </main>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getFirestore,collection,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+// Kopieer hier je eigen volledige firebaseConfig uit je huidige index.html
 const firebaseConfig={
-apiKey:"PLAK_HIER_JE_API_KEY",
+apiKey:"AIzaSyDPaZfuNLhDpFhrFhPuAKoVRW9i9F4DOQg",
 authDomain:"bonaire-prijzen.firebaseapp.com",
 projectId:"bonaire-prijzen",
 storageBucket:"bonaire-prijzen.firebasestorage.app",
@@ -98,8 +108,17 @@ messagingSenderId:"87648767937",
 appId:"1:87648767937:web:2ace9ef71970d8b5a9e940"
 };
 const db=getFirestore(initializeApp(firebaseConfig));
+const $=id=>document.getElementById(id);
 
-const winkels=["Van den Tweel","Kooyman","Super Food","Warehouse","Jumbo"];
+// Supermarkten. Wil je een echte foto of logo? Zet het plaatje in je GitHub-repository
+// (bijv. "van-den-tweel.jpg") en vul de naam bij img in. Zonder img zie je een emoji.
+const winkels=[
+{n:"Van den Tweel",e:"🛒",kleur:"#d9f2e0",img:""},
+{n:"Kooyman",e:"🏬",kleur:"#dbe9ff",img:""},
+{n:"Super Food",e:"🥬",kleur:"#ffe3c4",img:""},
+{n:"Warehouse",e:"📦",kleur:"#e6dcff",img:""},
+{n:"Jumbo",e:"🛍️",kleur:"#fff1b8",img:""}
+];
 
 const P=[
 ["Melk","🥛",3.5,["lactose"]],["Brood","🍞",3.5,["gluten"]],["Eieren","🥚",5,["ei"]],
@@ -113,7 +132,184 @@ const P=[
 ["Meel","🌾",3,["gluten"]],["Toiletpapier","🧻",6,[]]
 ].map(x=>({naam:x[0],emoji:x[1],schat:x[2],tags:x[3]}));
 
-const allergieLijst=[["gluten","Gluten"],["lactose","Zuivel"],["ei","Ei"],["vis","Vis"],["vlees","Vegetarisch"]];
-
 const R=[
-{naam:"Kip met rijst en bonen",emoji:"🍗",app:["gas"],ing
+{naam:"Kip met rijst en bonen",emoji:"🍗",app:["gas"],ingr:[["Kip",.5],["Rijst",.3],["Bonen",1],["Uien",.3],["Olie",.05]],stappen:"Bak kip en ui in olie, voeg rijst, bonen en water toe en laat afgedekt gaar worden."},
+{naam:"Keshi yena",emoji:"🧀",app:["oven"],ingr:[["Kaas",1],["Kip",.5],["Uien",.3],["Tomaten",.3]],stappen:"Hol de kaas uit, vul met gestoofde kip, ui en tomaat en bak tot de kaas smelt."},
+{naam:"Pastechi",emoji:"🥟",app:["gas","airfryer","oven"],ingr:[["Meel",.3],["Kaas",.5],["Eieren",.2],["Olie",.1]],stappen:"Maak deeg van meel, ei en water, vul met kaas, vouw dicht en bak goudbruin."},
+{naam:"Pasta met tomatensaus",emoji:"🍝",app:["gas"],ingr:[["Pasta",1],["Tomaten",.4],["Uien",.2],["Olie",.05]],stappen:"Kook de pasta, bak ui en tomaat tot saus en meng."},
+{naam:"Omelet met brood",emoji:"🍳",app:["gas","magnetron"],ingr:[["Eieren",.4],["Brood",.3],["Uien",.1],["Boter",.1]],stappen:"Klop de eieren, bak met ui in boter, eet met brood."},
+{naam:"Vis met aardappelen",emoji:"🐟",app:["gas","airfryer","oven"],ingr:[["Vis",.5],["Aardappelen",.5],["Olie",.05]],stappen:"Kruid de vis, bak of airfry en serveer met aardappelen."},
+{naam:"Rijst met bonen en groenten",emoji:"🫘",app:["gas"],ingr:[["Rijst",.3],["Bonen",1],["Wortels",.3],["Uien",.3],["Olie",.05]],stappen:"Kook de rijst, stoof bonen met ui en wortel en serveer samen."},
+{naam:"Ovenaardappelen met kaas",emoji:"🥔",app:["oven","airfryer"],ingr:[["Aardappelen",.6],["Kaas",.3],["Boter",.1]],stappen:"Bak de aardappelen gaar en smelt er kaas en boter overheen."},
+{naam:"Kippensoep",emoji:"🍲",app:["gas"],ingr:[["Kip",.4],["Wortels",.4],["Uien",.3],["Aardappelen",.3],["Rijst",.1]],stappen:"Laat kip met groenten en rijst een uur zachtjes trekken in water."},
+{naam:"Roerbak met rundvlees",emoji:"🥩",app:["gas"],ingr:[["Rundvlees",.4],["Rijst",.3],["Wortels",.3],["Uien",.3],["Olie",.05]],stappen:"Roerbak vlees met groenten en serveer met rijst."},
+{naam:"Magnetron-aardappel met bonen",emoji:"🥔",app:["magnetron"],ingr:[["Aardappelen",.6],["Bonen",1],["Kaas",.2]],stappen:"Gaar de aardappelen in de magnetron, vul met warme bonen en kaas."},
+{naam:"Brood met banaan",emoji:"🍌",app:[],ingr:[["Bananen",.5],["Brood",.3],["Boter",.1]],stappen:"Brood met boter en banaan, geen apparaat nodig."}
+];
+
+let prijzen={};
+const S={budget:50,pers:2,dagen:7,winkel:"",app:["gas"],all:[],huis:[]};
+let stap=0;
+
+const stappen=[
+{t:"Wat is je budget?",s:"Hoeveel dollar heb je voor de boodschappen?",type:"slider",k:"budget",min:10,max:300,step:5,fmt:v=>"$"+v,em:v=>v<40?"🪙":v<100?"💵":"💰"},
+{t:"Voor hoeveel personen?",s:"Samen aan tafel.",type:"slider",k:"pers",min:1,max:10,step:1,fmt:v=>v+(v==1?" persoon":" personen"),em:v=>"🧑".repeat(v)},
+{t:"Hoeveel dagen?",s:"Voor hoeveel dagen wil je een warme maaltijd?",type:"slider",k:"dagen",min:1,max:14,step:1,fmt:v=>v+(v==1?" dag":" dagen"),em:v=>"🌞".repeat(Math.min(v,7))},
+{t:"Waar ben je nu?",s:"Kies je supermarkt, of laat de app de goedkoopste uitzoeken.",type:"een",k:"winkel",
+ items:[["","🏆","Goedkoopste kiezen","#ffd9e2",""],...winkels.map(w=>[w.n,w.e,w.n,w.kleur,w.img])]},
+{t:"Welke kookapparaten gebruik je deze week?",s:"Tik alles aan wat je gaat gebruiken.",type:"meer",k:"app",
+ items:[["gas","🔥","Gas of kookplaat"],["oven","♨️","Oven"],["magnetron","📡","Magnetron"],["airfryer","🍟","Airfryer"]]},
+{t:"Allergieën of dieet?",s:"Recepten met deze dingen vallen af. Niets aan te tikken? Ga gewoon verder.",type:"meer",k:"all",
+ items:[["gluten","🌾","Gluten"],["lactose","🥛","Zuivel"],["ei","🥚","Ei"],["vis","🐟","Vis"],["vlees","🥦","Vegetarisch"]]},
+{t:"Wat heb je al in huis?",s:"Dat hoef je niet te kopen en telt niet mee voor je budget.",type:"meer",k:"huis",
+ items:P.filter(p=>p.naam!="Water"&&p.naam!="Toiletpapier").map(p=>[p.naam,p.emoji,p.naam])}
+];
+
+window.toonPagina=n=>{
+document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("zichtbaar"));
+$("pagina-"+n).classList.add("zichtbaar");
+$("menu").classList.remove("open");
+$("knop-planner").classList.toggle("actief",n=="planner");
+$("knop-drop").classList.toggle("actief",n=="info"||n=="prijzen");
+};
+
+function tegel(i,aan){
+const [w,e,naam,kleur,img]=i;
+const plaat=img?`<img src="${img}" alt="${naam}">`:e;
+return`<button class="tegel${aan?" aan":""}" data-w="${w}"><div class="plaat" style="${kleur?"background:"+kleur:""}">${plaat}</div><div class="naam">${naam}</div></button>`;
+}
+
+function toonStap(){
+const st=stappen[stap],w=$("wizard");
+const bal=stappen.map((_,i)=>`<i class="${i<stap?"klaar":i==stap?"nu":""}"></i>`).join("");
+let body="";
+if(st.type=="slider"){
+body=`<div class="emojirij" id="em"></div><div class="groot-getal" id="gt"></div>
+<input type="range" id="sl" min="${st.min}" max="${st.max}" step="${st.step}" value="${S[st.k]}" aria-label="${st.t}">`;
+}else{
+body='<div class="tegels">'+st.items.map(i=>{
+const aan=st.type=="een"?S[st.k]==i[0]:S[st.k].includes(i[0]);
+return tegel(i,aan);
+}).join("")+"</div>";
+}
+const laatste=stap==stappen.length-1;
+w.innerHTML=`<div class="kaart"><div class="voortgang">${bal}</div><h2>${st.t}</h2><p class="sub">${st.s}</p>${body}
+<div class="knoppen">${stap>0?'<button class="knop zacht" id="terug">Terug</button>':""}<button class="knop hoofd" id="verder">${laatste?"Maak mijn weekplan 🚀":"Volgende"}</button></div></div>`;
+if(st.type=="slider"){
+const upd=()=>{S[st.k]=+$("sl").value;$("gt").textContent=st.fmt(S[st.k]);$("em").textContent=st.em(S[st.k])};
+$("sl").oninput=upd;upd();
+}else{
+w.querySelectorAll(".tegel").forEach(b=>b.onclick=()=>{
+const v=b.dataset.w;
+if(st.type=="een"){S[st.k]=v;w.querySelectorAll(".tegel").forEach(x=>x.classList.toggle("aan",x==b))}
+else{const a=S[st.k],ix=a.indexOf(v);ix<0?a.push(v):a.splice(ix,1);b.classList.toggle("aan")}
+});
+}
+if($("terug"))$("terug").onclick=()=>{stap--;toonStap()};
+$("verder").onclick=()=>{if(laatste)toonPlan();else{stap++;toonStap()}};
+}
+
+function prijsVan(naam,w){
+const pw=prijzen[naam]||{};
+if(w&&pw[w])return{prijs:pw[w].prijs,geschat:false};
+const alle=Object.values(pw).map(d=>d.prijs);
+if(!w&&alle.length)return{prijs:Math.min(...alle),geschat:false};
+const s=P.find(p=>p.naam===naam);
+return{prijs:s?s.schat:3,geschat:true};
+}
+
+function toegestaan(r){
+if(r.app.length&&!r.app.some(a=>S.app.includes(a)))return false;
+for(const[n]of r.ingr){const p=P.find(x=>x.naam===n);if(p&&p.tags.some(t=>S.all.includes(t)))return false}
+return true;
+}
+
+function bouw(w){
+const opties=R.filter(toegestaan).map(r=>{
+let t=0;r.ingr.forEach(([n,d])=>{if(!S.huis.includes(n))t+=prijsVan(n,w).prijs*d*(S.pers/2)});
+return{r,t};
+});
+if(!opties.length)return null;
+const plan=[],gebruikt={};let uitg=0;
+for(let d=0;d<S.dagen;d++){
+const kand=opties.filter(x=>uitg+x.t<=S.budget).sort((a,b)=>((gebruikt[a.r.naam]||0)-(gebruikt[b.r.naam]||0))||(a.t-b.t));
+if(!kand.length)break;
+const k=kand[0];gebruikt[k.r.naam]=(gebruikt[k.r.naam]||0)+1;uitg+=k.t;plan.push(k);
+}
+const nodig={};
+plan.forEach(x=>x.r.ingr.forEach(([n,d])=>{nodig[n]=(nodig[n]||0)+d*(S.pers/2)}));
+let tot=0,gesch=false;const items=[];
+Object.entries(nodig).forEach(([n,hv])=>{
+if(S.huis.includes(n)){items.push({n,huis:1});return}
+const v=Math.ceil(hv-.001),p=prijsVan(n,w),k=v*p.prijs;
+tot+=k;if(p.geschat)gesch=true;items.push({n,v,k,g:p.geschat});
+});
+return{plan,items,tot,gesch,w};
+}
+
+function toonPlan(){
+let res,vergelijk=[];
+if(S.winkel){res=bouw(S.winkel);if(res)vergelijk=[res]}
+else{
+vergelijk=winkels.map(x=>bouw(x.n)).filter(Boolean);
+vergelijk.sort((a,b)=>(b.plan.length-a.plan.length)||(a.tot-b.tot));
+res=vergelijk[0]||null;
+}
+const opnieuw='<div class="knoppen"><button class="knop hoofd" id="opnieuw">Opnieuw beginnen</button></div>';
+let h="";
+if(!res)h='<div class="kaart"><div class="waarschuwing">Geen recepten die passen bij je apparaten en allergieën. Ga terug en kies een ander apparaat.</div>'+opnieuw+'</div>';
+else if(!res.plan.length)h=`<div class="kaart"><div class="waarschuwing">Met $${S.budget} lukt geen enkele maaltijd. Verhoog je budget of vink meer aan bij "Al in huis".</div>${opnieuw}</div>`;
+else{
+if(!S.winkel)h+=`<div class="winkelkeuze">🏆 Goedkoopste supermarkt voor jou: <b>${res.w}</b></div>`;
+if(res.plan.length<S.dagen)h+=`<div class="waarschuwing">Met $${S.budget} lukt het voor ${res.plan.length} van de ${S.dagen} dagen. Verhoog je budget of kies meer spullen die je al in huis hebt.</div>`;
+h+='<div class="kaart"><h2>Jouw weekmenu</h2>';
+res.plan.forEach((x,i)=>{h+=`<div class="dag"><b>Dag ${i+1}: ${x.r.emoji} ${x.r.naam}</b><br><small>$${x.t.toFixed(2)} · ${x.r.stappen}</small></div>`});
+h+="</div>";
+h+=`<div class="kaart"><h2>🛒 Boodschappen bij ${res.w}</h2><ul>`+res.items.map(i=>i.huis?`<li>${i.n}: al in huis ✅</li>`:`<li>${i.v}× ${i.n}: ${i.g?"(":""}$${i.k.toFixed(2)}${i.g?")":""}</li>`).join("")+`</ul><div class="kosten">Totaal: $${res.tot.toFixed(2)} van je $${S.budget}${res.gesch?" (deels geschat)":""}</div>`;
+if(res.tot>S.budget)h+='<div class="waarschuwing" style="margin-top:10px">Met hele verpakkingen kom je boven je budget uit. Verhoog het budget een beetje of kies meer spullen die je al in huis hebt.</div>';
+h+="</div>";
+if(!S.winkel&&vergelijk.length>1)h+='<div class="kaart"><h2>Vergelijking</h2><ul>'+vergelijk.map(v=>`<li>${v.w}: $${v.tot.toFixed(2)}${v.gesch?" (deels geschat)":""}</li>`).join("")+"</ul></div>";
+h+='<div class="kaart"><small>Dit is een schatting. Tussen haakjes staan standaardprijzen, omdat er nog geen echte prijs is ingevoerd. Hoe meer prijzen er zijn ingevoerd, hoe betrouwbaarder de vergelijking.</small>'+opnieuw+"</div>";
+}
+$("wizard").innerHTML=h;
+$("opnieuw").onclick=()=>{stap=0;toonStap()};
+window.scrollTo(0,0);
+}
+
+function toonPrijzen(){
+$("prijsraster").innerHTML="";
+P.forEach(p=>{
+const pw=Object.entries(prijzen[p.naam]||{}).sort((a,b)=>a[1].prijs-b[1].prijs);
+const k=document.createElement("div");k.className="pkaart";
+let t='<div class="leeg">Nog geen prijs</div>',det="";
+if(pw.length){
+t=`<div class="p">$${pw[0][1].prijs.toFixed(2)}</div><small>${pw[0][0]} · ${pw[0][1].datum}</small>`;
+det="<ul>"+pw.map(([w,d])=>`<li>${w}: $${d.prijs.toFixed(2)}<br><small>bijgewerkt ${d.datum}</small></li>`).join("")+"</ul>";
+}
+k.innerHTML=`<div class="e">${p.emoji}</div><b>${p.naam}</b>${t}<div class="det">${det}</div>`;
+k.onclick=()=>k.classList.toggle("open");
+$("prijsraster").appendChild(k);
+});
+}
+
+$("naam").innerHTML=P.map(p=>`<option value="${p.naam}">${p.emoji} ${p.naam}</option>`).join("");
+$("winkel").innerHTML=winkels.map(w=>`<option>${w.n}</option>`).join("");
+
+$("voegtoe").onclick=async()=>{
+const n=$("naam").value,w=$("winkel").value,p=parseFloat($("prijs").value);
+if(isNaN(p))return alert("Vul een prijs in.");
+const huidig=prijzen[n]||{};
+huidig[w]={prijs:p,datum:new Date().toISOString().slice(0,10)};
+try{await setDoc(doc(db,"prijzen",n),{winkels:huidig});$("prijs").value="";alert("Bedankt, de prijs is opgeslagen!")}
+catch(e){alert("Opslaan mislukt: "+e.message)}
+};
+
+onSnapshot(collection(db,"prijzen"),s=>{
+prijzen={};s.forEach(d=>{prijzen[d.id]=d.data().winkels||{}});
+$("status").textContent="Verbonden ✅";toonPrijzen();
+},e=>{$("status").textContent="Geen verbinding met database: "+e.message});
+
+toonStap();toonPrijzen();
+</script>
+</body>
+</html>
