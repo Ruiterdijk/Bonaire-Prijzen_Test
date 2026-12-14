@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonaire Weekplanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0a2540;--zee:#12b5b0;--flamingo:#ff6f91;--zon:#ffc857;--zout:#f4fbfb;--lijn:#cfe9ea}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--navy);min-height:100vh;background:linear-gradient(180deg,#bff0ee 0,#e9fbfa 45%,#fff4d6 100%) fixed}
-header{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:5}
-header h1{margin:0;font-size:1.25rem}
-nav{display:flex;gap:6px;align-items:center}
+body{margin:0;font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif;color:var(--navy);min-height:100vh;background:linear-gradient(180deg,#bff0ee 0,#e9fbfa 45%,#fff4d6 100%) fixed}
+header{background:var(--navy);color:#fff;padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;z-index:5}
+header h1{margin:0;font-size:2rem;font-weight:700;letter-spacing:.5px}
+nav{display:flex;gap:6px;align-items:center;justify-content:center}
 nav button,.menu button{font:inherit;border:0;cursor:pointer}
-nav>button,.drop>button{background:transparent;color:#fff;padding:9px 12px;border-radius:20px;font-weight:bold}
+nav>button,.drop>button{background:transparent;color:#fff;padding:9px 14px;border-radius:20px;font-weight:600;font-size:1rem}
 nav>button.actief,.drop>button.actief{background:var(--flamingo)}
 .drop{position:relative}
-.menu{display:none;position:absolute;right:0;top:110%;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden;min-width:150px}
+.menu{display:none;position:absolute;left:50%;transform:translateX(-50%);top:110%;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden;min-width:160px}
 .menu.open{display:block}
-.menu button{display:block;width:100%;text-align:left;padding:12px 16px;background:#fff;color:var(--navy);font-weight:bold}
+.menu button{display:block;width:100%;text-align:left;padding:12px 16px;background:#fff;color:var(--navy);font-weight:600;font-size:1rem}
 .menu button:hover{background:var(--zout)}
 main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
 .pagina{display:none}.pagina.zichtbaar{display:block}
@@ -26,27 +29,32 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
 .voortgang i{flex:1;height:8px;border-radius:8px;background:var(--lijn)}
 .voortgang i.klaar{background:var(--zee)}
 .voortgang i.nu{background:var(--flamingo)}
-h2{margin:0 0 6px;font-size:1.6rem}
+h2{margin:0 0 6px;font-size:1.7rem;font-weight:700}
 .sub{color:#456;margin:0 0 18px}
-.groot-getal{font-size:3.4rem;font-weight:bold;text-align:center;margin:18px 0 6px}
-.emojirij{font-size:2rem;text-align:center;min-height:2.6rem;letter-spacing:2px}
+.groot-getal{font-size:3.4rem;font-weight:700;text-align:center;margin:18px 0 6px}
+.emojirij{font-size:2rem;text-align:center;min-height:2.6rem;letter-spacing:2px;word-break:break-all}
 input[type=range]{width:100%;height:36px;accent-color:var(--flamingo)}
 .tegels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:560px){.tegels{grid-template-columns:repeat(3,1fr)}}
 .tegel{font:inherit;color:var(--navy);background:var(--zout);border:3px solid var(--lijn);border-radius:18px;padding:0;cursor:pointer;overflow:hidden;text-align:center}
-.tegel .plaat{height:72px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:var(--lijn)}
+.tegel .plaat{height:72px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;background:var(--lijn)}
 .tegel .plaat img{width:100%;height:100%;object-fit:cover}
-.tegel .naam{padding:10px 6px;font-weight:bold;font-size:.95rem}
+.tegel .naam{padding:10px 6px;font-weight:600;font-size:.95rem}
 .tegel.aan{border-color:var(--flamingo);background:#fff0f4;box-shadow:0 0 0 3px #ffd0dc}
 .tegel.aan .naam::after{content:" ✓"}
 .knoppen{display:flex;gap:10px;margin-top:20px}
-.knop{font:inherit;font-weight:bold;font-size:1.05rem;border:0;border-radius:16px;padding:14px 18px;cursor:pointer;flex:1}
+.knop{font:inherit;font-weight:600;font-size:1.1rem;border:0;border-radius:16px;padding:14px 18px;cursor:pointer;flex:1}
 .knop.hoofd{background:var(--flamingo);color:#fff}
 .knop.zacht{background:var(--lijn);color:var(--navy);flex:0 0 auto}
-.knop:focus-visible,.tegel:focus-visible,nav button:focus-visible{outline:3px solid var(--zon);outline-offset:2px}
-.winkelkeuze{background:var(--zon);border-radius:16px;padding:14px;font-size:1.1rem;margin-bottom:14px}
-.dag{border-left:6px solid var(--flamingo);padding:2px 0 2px 12px;margin-bottom:12px}
-.kosten{color:#0d7d79;font-weight:bold}
+.knop:focus-visible,.tegel:focus-visible,nav button:focus-visible,summary:focus-visible{outline:3px solid var(--zon);outline-offset:2px}
+.winkelkeuze{background:var(--zon);border-radius:16px;padding:14px;font-size:1.15rem;margin-bottom:14px}
+details.dag{border-left:6px solid var(--flamingo);background:var(--zout);border-radius:0 14px 14px 0;padding:10px 12px;margin-bottom:12px}
+details.dag summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+details.dag summary small{font-weight:400}
+details.dag h4{margin:12px 0 4px}
+details.dag ol,details.dag ul{margin:4px 0;padding-left:22px}
+details.dag li{margin-bottom:4px}
+.kosten{color:#0d7d79;font-weight:600}
 .waarschuwing{background:#fff3cd;border-radius:14px;padding:12px;margin-bottom:12px}
 ul{padding-left:20px;margin:6px 0}
 small{color:#456}
@@ -54,7 +62,7 @@ small{color:#456}
 @media(min-width:560px){.prijsraster{grid-template-columns:repeat(3,1fr)}}
 .pkaart{background:var(--zout);border-radius:18px;padding:14px 8px;text-align:center;cursor:pointer;border:2px solid var(--lijn)}
 .pkaart .e{font-size:2.6rem}.pkaart b{display:block;margin:4px 0}
-.pkaart .p{color:#0d7d79;font-weight:bold}.pkaart .leeg{color:#789}
+.pkaart .p{color:#0d7d79;font-weight:600}.pkaart .leeg{color:#789}
 .pkaart .det{display:none;text-align:left;font-size:.85rem;margin-top:8px}
 .pkaart.open .det{display:block}
 input[type=number],select{width:100%;font:inherit;padding:12px;margin:6px 0 12px;border:2px solid var(--zee);border-radius:12px}
@@ -91,14 +99,14 @@ input[type=number],select{width:100%;font:inherit;padding:12px;margin:6px 0 12px
 
 <section id="pagina-info" class="pagina"><div class="kaart"><h2>Informatie</h2>
 <p>Deze app maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt op Bonaire je boodschappen het goedkoopst zijn.</p>
-<p>De prijzen komen van gebruikers. Waar nog geen prijs is, gebruikt de app een standaardprijs, dus het blijft een schatting. Controleer het in de winkel.</p></div></section>
+<p>De prijzen komen van gebruikers. Waar nog geen prijs is, gebruikt de app een standaardprijs, dus het blijft een schatting. Controleer het in de winkel.</p>
+<p>Let op bij allergieën: de app kent alleen de producten uit zijn eigen lijst. Lees altijd de verpakking.</p></div></section>
 </main>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getFirestore,collection,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// Kopieer hier je eigen volledige firebaseConfig uit je huidige index.html
 const firebaseConfig={
 apiKey:"AIzaSyDPaZfuNLhDpFhrFhPuAKoVRW9i9F4DOQg",
 authDomain:"bonaire-prijzen.firebaseapp.com",
@@ -110,59 +118,106 @@ appId:"1:87648767937:web:2ace9ef71970d8b5a9e940"
 const db=getFirestore(initializeApp(firebaseConfig));
 const $=id=>document.getElementById(id);
 
-// Supermarkten. Wil je een echte foto of logo? Zet het plaatje in je GitHub-repository
-// (bijv. "van-den-tweel.jpg") en vul de naam bij img in. Zonder img zie je een emoji.
+// Supermarkten. Echte foto of logo? Zet het plaatje in je GitHub-repository
+// (bijv. "warehouse.jpg") en vul de bestandsnaam bij img in. Zonder img zie je een emoji.
 const winkels=[
 {n:"Van den Tweel",e:"🛒",kleur:"#d9f2e0",img:""},
-{n:"Kooyman",e:"🏬",kleur:"#dbe9ff",img:""},
-{n:"Super Food",e:"🥬",kleur:"#ffe3c4",img:""},
 {n:"Warehouse",e:"📦",kleur:"#e6dcff",img:""},
-{n:"Jumbo",e:"🛍️",kleur:"#fff1b8",img:""}
+{n:"Bondigro",e:"🏪",kleur:"#ffe3c4",img:""}
 ];
 
+// naam, emoji, schatprijs, tags (voor dieet en allergieën)
 const P=[
-["Melk","🥛",3.5,["lactose"]],["Brood","🍞",3.5,["gluten"]],["Eieren","🥚",5,["ei"]],
-["Rijst","🍚",3,[]],["Kip","🍗",8,["vlees"]],["Rundvlees","🥩",12,["vlees"]],
+["Melk","🥛",3.5,["lactose"]],["Brood","🍞",3.5,["gluten","koolhydraat"]],["Eieren","🥚",5,["ei"]],
+["Rijst","🍚",3,["koolhydraat"]],["Kip","🍗",8,["vlees"]],["Rundvlees","🥩",12,["vlees","rood"]],
 ["Vis","🐟",10,["vis"]],["Kaas","🧀",7,["lactose"]],["Boter","🧈",4.5,["lactose"]],
 ["Bananen","🍌",3,[]],["Appels","🍎",4,[]],["Sinaasappels","🍊",4,[]],
-["Tomaten","🍅",4,[]],["Aardappelen","🥔",3.5,[]],["Uien","🧅",2.5,[]],
-["Wortels","🥕",2.5,[]],["Pasta","🍝",2.5,["gluten"]],["Bonen","🫘",2,[]],
+["Tomaten","🍅",4,[]],["Aardappelen","🥔",3.5,["koolhydraat"]],["Uien","🧅",2.5,[]],
+["Wortels","🥕",2.5,[]],["Pasta","🍝",2.5,["gluten","koolhydraat"]],["Bonen","🫘",2,[]],
 ["Water","💧",1.5,[]],["Frisdrank","🥤",2.5,[]],["Bier","🍺",1.5,["gluten"]],
-["Koffie","☕",6,[]],["Suiker","🍬",2.5,[]],["Olie","🫒",5,[]],
-["Meel","🌾",3,["gluten"]],["Toiletpapier","🧻",6,[]]
+["Koffie","☕",6,[]],["Suiker","🍬",2.5,["koolhydraat"]],["Olie","🫒",5,[]],
+["Meel","🌾",3,["gluten","koolhydraat"]],["Toiletpapier","🧻",6,[]]
 ].map(x=>({naam:x[0],emoji:x[1],schat:x[2],tags:x[3]}));
 
+// Recepten voor 2 personen. ingr = [product, aandeel van een verpakking, hoeveelheid, eenheid]
 const R=[
-{naam:"Kip met rijst en bonen",emoji:"🍗",app:["gas"],ingr:[["Kip",.5],["Rijst",.3],["Bonen",1],["Uien",.3],["Olie",.05]],stappen:"Bak kip en ui in olie, voeg rijst, bonen en water toe en laat afgedekt gaar worden."},
-{naam:"Keshi yena",emoji:"🧀",app:["oven"],ingr:[["Kaas",1],["Kip",.5],["Uien",.3],["Tomaten",.3]],stappen:"Hol de kaas uit, vul met gestoofde kip, ui en tomaat en bak tot de kaas smelt."},
-{naam:"Pastechi",emoji:"🥟",app:["gas","airfryer","oven"],ingr:[["Meel",.3],["Kaas",.5],["Eieren",.2],["Olie",.1]],stappen:"Maak deeg van meel, ei en water, vul met kaas, vouw dicht en bak goudbruin."},
-{naam:"Pasta met tomatensaus",emoji:"🍝",app:["gas"],ingr:[["Pasta",1],["Tomaten",.4],["Uien",.2],["Olie",.05]],stappen:"Kook de pasta, bak ui en tomaat tot saus en meng."},
-{naam:"Omelet met brood",emoji:"🍳",app:["gas","magnetron"],ingr:[["Eieren",.4],["Brood",.3],["Uien",.1],["Boter",.1]],stappen:"Klop de eieren, bak met ui in boter, eet met brood."},
-{naam:"Vis met aardappelen",emoji:"🐟",app:["gas","airfryer","oven"],ingr:[["Vis",.5],["Aardappelen",.5],["Olie",.05]],stappen:"Kruid de vis, bak of airfry en serveer met aardappelen."},
-{naam:"Rijst met bonen en groenten",emoji:"🫘",app:["gas"],ingr:[["Rijst",.3],["Bonen",1],["Wortels",.3],["Uien",.3],["Olie",.05]],stappen:"Kook de rijst, stoof bonen met ui en wortel en serveer samen."},
-{naam:"Ovenaardappelen met kaas",emoji:"🥔",app:["oven","airfryer"],ingr:[["Aardappelen",.6],["Kaas",.3],["Boter",.1]],stappen:"Bak de aardappelen gaar en smelt er kaas en boter overheen."},
-{naam:"Kippensoep",emoji:"🍲",app:["gas"],ingr:[["Kip",.4],["Wortels",.4],["Uien",.3],["Aardappelen",.3],["Rijst",.1]],stappen:"Laat kip met groenten en rijst een uur zachtjes trekken in water."},
-{naam:"Roerbak met rundvlees",emoji:"🥩",app:["gas"],ingr:[["Rundvlees",.4],["Rijst",.3],["Wortels",.3],["Uien",.3],["Olie",.05]],stappen:"Roerbak vlees met groenten en serveer met rijst."},
-{naam:"Magnetron-aardappel met bonen",emoji:"🥔",app:["magnetron"],ingr:[["Aardappelen",.6],["Bonen",1],["Kaas",.2]],stappen:"Gaar de aardappelen in de magnetron, vul met warme bonen en kaas."},
-{naam:"Brood met banaan",emoji:"🍌",app:[],ingr:[["Bananen",.5],["Brood",.3],["Boter",.1]],stappen:"Brood met boter en banaan, geen apparaat nodig."}
+{naam:"Kip met rijst en bonen",emoji:"🍗",app:["gas"],
+ingr:[["Kip",.5,400,"g"],["Rijst",.3,150,"g"],["Bonen",1,1,"blik"],["Uien",.3,1,"stuks"],["Olie",.05,1,"el"]],
+st:["Snijd de kip in blokjes en de ui in ringen.","Bak kip en ui in de olie 5 tot 7 minuten goudbruin.","Voeg rijst, bonen (met vocht), 300 ml water, peper en zout toe.","Deksel erop en laat 20 minuten zachtjes garen tot de rijst zacht is."]},
+{naam:"Keshi yena",emoji:"🧀",app:["oven"],
+ingr:[["Kaas",1,250,"g"],["Kip",.5,300,"g"],["Uien",.3,1,"stuks"],["Tomaten",.3,2,"stuks"]],
+st:["Verwarm de oven voor op 180 °C.","Snijd kip, ui en tomaat klein en meng met peper en zout.","Bekleed een ovenschaal met plakken kaas, schep het mengsel erin en dek af met kaas.","Bak 35 minuten tot de kip gaar is en de kaas goudbruin. Laat 5 minuten staan en keer om op een bord."]},
+{naam:"Pastechi",emoji:"🥟",app:["gas","airfryer","oven"],
+ingr:[["Meel",.3,200,"g"],["Kaas",.5,125,"g"],["Eieren",.2,1,"stuks"],["Olie",.1,2,"el"]],
+st:["Kneed meel, ei, 1 el olie, een snufje zout en ongeveer 80 ml water tot een soepel deeg. Laat 15 minuten rusten.","Rol het deeg dun uit en steek rondjes van ongeveer 12 cm uit.","Leg geraspte kaas op de helft van elk rondje, vouw dicht en druk de rand aan met een vork.","Bak 2 tot 3 minuten per kant in hete olie. Of 10 minuten in de airfryer (180 °C) of 15 minuten in de oven (200 °C)."]},
+{naam:"Pasta met tomatensaus",emoji:"🍝",app:["gas"],
+ingr:[["Pasta",1,250,"g"],["Tomaten",.4,400,"g"],["Uien",.2,1,"stuks"],["Olie",.05,1,"el"]],
+st:["Kook de pasta volgens de verpakking in gezouten water.","Bak de gesnipperde ui in de olie en voeg de tomaat in stukjes toe.","Laat 10 minuten zachtjes inkoken en breng op smaak met peper en zout.","Meng de saus door de pasta."]},
+{naam:"Omelet met brood",emoji:"🍳",app:["gas","magnetron"],
+ingr:[["Eieren",.4,4,"stuks"],["Brood",.3,4,"sneetjes"],["Uien",.1,1,"stuks"],["Boter",.1,1,"el"]],
+st:["Klop de eieren met peper en zout en snijd de ui fijn.","Bak de ui in boter, giet de eieren erover en laat stollen. Vouw dicht.","Geen gas? Gaar het mengsel in een kom 2 tot 3 minuten in de magnetron en roer halverwege.","Eet met het brood."]},
+{naam:"Gebakken vis met aardappelen",emoji:"🐟",app:["gas","airfryer","oven"],
+ingr:[["Vis",.5,400,"g"],["Aardappelen",.5,600,"g"],["Olie",.05,2,"el"]],
+st:["Snijd de aardappelen in blokjes, meng met 1 el olie en zout. Gaar ze 20 tot 25 minuten in airfryer of oven (200 °C), of kook ze 12 minuten op gas.","Wrijf de vis in met olie, peper en zout.","Bak de vis 3 tot 4 minuten per kant in een pan, of 10 minuten in airfryer of oven.","Serveer samen."]},
+{naam:"Rijst met bonen en groenten",emoji:"🫘",app:["gas"],
+ingr:[["Rijst",.3,150,"g"],["Bonen",1,1,"blik"],["Wortels",.3,2,"stuks"],["Uien",.3,1,"stuks"],["Olie",.05,1,"el"]],
+st:["Kook de rijst in 300 ml gezouten water, deksel erop, 15 minuten.","Bak ui en wortel in plakjes in de olie 5 minuten.","Voeg de bonen met vocht toe en stoof 10 minuten met peper en zout.","Serveer de bonen over de rijst."]},
+{naam:"Ovenaardappelen met kaas",emoji:"🥔",app:["oven","airfryer"],
+ingr:[["Aardappelen",.6,700,"g"],["Kaas",.3,100,"g"],["Boter",.1,1,"el"]],
+st:["Snijd de aardappelen in partjes en meng met wat zout.","Bak 30 minuten in de oven (200 °C) of 20 minuten in de airfryer tot ze gaar en krokant zijn.","Verdeel boter en geraspte kaas erover en bak nog 3 minuten tot de kaas smelt."]},
+{naam:"Kippensoep",emoji:"🍲",app:["gas"],
+ingr:[["Kip",.4,300,"g"],["Wortels",.4,3,"stuks"],["Uien",.3,1,"stuks"],["Aardappelen",.3,300,"g"],["Rijst",.1,50,"g"]],
+st:["Breng de kip met de hele ui en 1 liter water aan de kook en laat 20 minuten trekken.","Voeg wortel, aardappel in blokjes en rijst toe en laat 20 minuten koken.","Haal de kip eruit, rafel het vlees en doe het terug in de soep.","Breng op smaak met peper en zout."]},
+{naam:"Roerbak met rundvlees",emoji:"🥩",app:["gas"],
+ingr:[["Rundvlees",.4,300,"g"],["Rijst",.3,150,"g"],["Wortels",.3,2,"stuks"],["Uien",.3,1,"stuks"],["Olie",.05,1,"el"]],
+st:["Kook de rijst in 300 ml gezouten water, 15 minuten.","Snijd het vlees in reepjes en wortel en ui in dunne plakjes.","Bak het vlees 3 minuten op hoog vuur, haal uit de pan en roerbak de groenten 5 minuten.","Voeg het vlees terug toe, kruid met peper en zout en serveer met de rijst."]},
+{naam:"Magnetron-aardappel met bonen",emoji:"🥔",app:["magnetron"],
+ingr:[["Aardappelen",.6,600,"g"],["Bonen",1,1,"blik"],["Kaas",.2,50,"g"]],
+st:["Prik de aardappelen overal in met een vork en gaar ze 8 tot 10 minuten op vol vermogen. Keer halverwege.","Verwarm de bonen 2 minuten in een kom.","Snijd de aardappelen open, vul met bonen en kaas en zet nog 1 minuut in de magnetron."]},
+{naam:"Brood met banaan",emoji:"🍌",app:[],
+ingr:[["Bananen",.5,2,"stuks"],["Brood",.3,4,"sneetjes"],["Boter",.1,1,"el"]],
+st:["Besmeer het brood met boter.","Snijd de banaan in plakjes en leg erop. Klaar, geen apparaat nodig."]},
+{naam:"Rundvlees-stoba met rijst",emoji:"🍛",app:["gas"],
+ingr:[["Rundvlees",.5,400,"g"],["Tomaten",.3,300,"g"],["Uien",.3,1,"stuks"],["Rijst",.3,150,"g"],["Olie",.05,1,"el"]],
+st:["Snijd het vlees in blokjes en bak ze rondom bruin in de olie.","Voeg ui, tomaat, 300 ml water, peper en zout toe.","Stoof afgedekt 60 tot 75 minuten op laag vuur tot het vlees mals is.","Kook de rijst apart in 300 ml gezouten water en serveer de stoba erover."]},
+{naam:"Bonenstoof",emoji:"🍅",app:["gas"],
+ingr:[["Bonen",1,1,"blik"],["Tomaten",.4,400,"g"],["Uien",.3,1,"stuks"],["Wortels",.3,2,"stuks"],["Aardappelen",.3,300,"g"],["Olie",.05,1,"el"]],
+st:["Bak de gesnipperde ui in de olie.","Voeg wortel en aardappel in blokjes en de tomaat toe, met 200 ml water.","Laat 20 minuten zachtjes koken, voeg dan de bonen toe en kook nog 10 minuten.","Breng op smaak met peper en zout."]},
+{naam:"Tomatensoep met brood",emoji:"🥣",app:["gas"],
+ingr:[["Tomaten",.5,500,"g"],["Uien",.2,1,"stuks"],["Brood",.3,4,"sneetjes"],["Olie",.05,1,"el"]],
+st:["Bak de gesnipperde ui in de olie.","Voeg de tomaat in stukjes en 400 ml water toe en kook 15 minuten.","Prak de soep fijn en breng op smaak met peper en zout.","Eet met het brood."]},
+{naam:"Gebakken rijst met ei",emoji:"🍳",app:["gas"],
+ingr:[["Rijst",.3,150,"g"],["Eieren",.3,3,"stuks"],["Wortels",.2,1,"stuks"],["Uien",.2,1,"stuks"],["Olie",.05,2,"el"]],
+st:["Kook de rijst gaar en laat even afkoelen (liefst die van gisteren).","Bak ui en geraspte wortel 4 minuten in de olie.","Schuif opzij, bak de eieren als roerei en meng alles.","Voeg de rijst toe en bak 5 minuten op hoog vuur. Kruid met peper en zout."]},
+{naam:"Ovenkip met aardappelen",emoji:"🍗",app:["oven","airfryer"],
+ingr:[["Kip",.6,500,"g"],["Aardappelen",.5,600,"g"],["Uien",.2,1,"stuks"],["Olie",.05,2,"el"]],
+st:["Verwarm de oven voor op 200 °C.","Meng kip, aardappel in partjes en ui in partjes met olie, peper en zout.","Bak 40 minuten in de oven (of 25 minuten in de airfryer), draai halverwege om."]},
+{naam:"Vis in tomatensaus met rijst",emoji:"🐠",app:["gas"],
+ingr:[["Vis",.5,400,"g"],["Tomaten",.4,400,"g"],["Uien",.2,1,"stuks"],["Rijst",.3,150,"g"],["Olie",.05,1,"el"]],
+st:["Kook de rijst in 300 ml gezouten water, 15 minuten.","Bak de ui in de olie en voeg de tomaat toe. Laat 8 minuten inkoken.","Leg de vis in de saus, deksel erop en laat 6 tot 8 minuten zachtjes garen.","Serveer met de rijst."]}
 ];
 
+const dieetMap={vegetarisch:["vlees","vis"],veganistisch:["vlees","vis","lactose","ei"],pescotarisch:["vlees"],geenrood:["rood"],koolhydraatarm:["koolhydraat"]};
+
 let prijzen={};
-const S={budget:50,pers:2,dagen:7,winkel:"",app:["gas"],all:[],huis:[]};
+const S={budget:50,pers:2,dagen:7,winkel:"",app:["gas"],dieet:[],all:[],huis:[]};
 let stap=0;
+const mensen=["👨🏽","👩🏼","👨🏾","👩🏽","🧔🏻","👩🏾","👨🏼","👩🏿","👨","👩"];
 
 const stappen=[
 {t:"Wat is je budget?",s:"Hoeveel dollar heb je voor de boodschappen?",type:"slider",k:"budget",min:10,max:300,step:5,fmt:v=>"$"+v,em:v=>v<40?"🪙":v<100?"💵":"💰"},
-{t:"Voor hoeveel personen?",s:"Samen aan tafel.",type:"slider",k:"pers",min:1,max:10,step:1,fmt:v=>v+(v==1?" persoon":" personen"),em:v=>"🧑".repeat(v)},
-{t:"Hoeveel dagen?",s:"Voor hoeveel dagen wil je een warme maaltijd?",type:"slider",k:"dagen",min:1,max:14,step:1,fmt:v=>v+(v==1?" dag":" dagen"),em:v=>"🌞".repeat(Math.min(v,7))},
+{t:"Voor hoeveel personen?",s:"Samen aan tafel.",type:"slider",k:"pers",min:1,max:10,step:1,fmt:v=>v+(v==1?" persoon":" personen"),em:v=>mensen.slice(0,v).join("")},
+{t:"Hoeveel dagen?",s:"Voor hoeveel dagen wil je een warme maaltijd?",type:"slider",k:"dagen",min:1,max:14,step:1,fmt:v=>v+(v==1?" dag":" dagen"),em:v=>Array.from({length:v},(_,i)=>i%2?"🌙":"☀️").join("")},
 {t:"Waar ben je nu?",s:"Kies je supermarkt, of laat de app de goedkoopste uitzoeken.",type:"een",k:"winkel",
  items:[["","🏆","Goedkoopste kiezen","#ffd9e2",""],...winkels.map(w=>[w.n,w.e,w.n,w.kleur,w.img])]},
 {t:"Welke kookapparaten gebruik je deze week?",s:"Tik alles aan wat je gaat gebruiken.",type:"meer",k:"app",
- items:[["gas","🔥","Gas of kookplaat"],["oven","♨️","Oven"],["magnetron","📡","Magnetron"],["airfryer","🍟","Airfryer"]]},
-{t:"Allergieën of dieet?",s:"Recepten met deze dingen vallen af. Niets aan te tikken? Ga gewoon verder.",type:"meer",k:"all",
- items:[["gluten","🌾","Gluten"],["lactose","🥛","Zuivel"],["ei","🥚","Ei"],["vis","🐟","Vis"],["vlees","🥦","Vegetarisch"]]},
+ items:[["gas","🍳🔥","Gas of kookplaat"],["oven","🍞🔥","Oven"],["magnetron","🍿⚡","Magnetron"],["airfryer","🍗💨","Airfryer"]]},
+{t:"Volg je een dieet?",s:"Recepten die niet passen vallen af. Geen dieet? Ga gewoon verder.",type:"meer",k:"dieet",
+ items:[["vegetarisch","🥗","Vegetarisch"],["veganistisch","🌱","Veganistisch"],["pescotarisch","🐠","Pescotarisch (wel vis)"],["geenrood","🐄","Geen rood vlees"],["koolhydraatarm","🥑","Koolhydraatarm"]]},
+{t:"Heb je allergieën?",s:"De app kent alleen de producten uit zijn eigen lijst. Lees altijd de verpakking.",type:"meer",k:"all",
+ items:[["gluten","🌾","Gluten"],["lactose","🥛","Melk of lactose"],["ei","🥚","Ei"],["vis","🐟","Vis"],["schaaldieren","🦐","Schaaldieren"],["pinda","🥜","Pinda's"],["noten","🌰","Noten"],["soja","🌿","Soja"],["sesam","🫓","Sesam"]]},
 {t:"Wat heb je al in huis?",s:"Dat hoef je niet te kopen en telt niet mee voor je budget.",type:"meer",k:"huis",
- items:P.filter(p=>p.naam!="Water"&&p.naam!="Toiletpapier").map(p=>[p.naam,p.emoji,p.naam])}
+ items:[["__niks","🙅","Ik heb niks"],...P.filter(p=>p.naam!="Water"&&p.naam!="Toiletpapier").map(p=>[p.naam,p.emoji,p.naam])]}
 ];
 
 window.toonPagina=n=>{
@@ -188,7 +243,10 @@ body=`<div class="emojirij" id="em"></div><div class="groot-getal" id="gt"></div
 <input type="range" id="sl" min="${st.min}" max="${st.max}" step="${st.step}" value="${S[st.k]}" aria-label="${st.t}">`;
 }else{
 body='<div class="tegels">'+st.items.map(i=>{
-const aan=st.type=="een"?S[st.k]==i[0]:S[st.k].includes(i[0]);
+let aan;
+if(st.type=="een")aan=S[st.k]==i[0];
+else if(i[0]=="__niks")aan=S[st.k].length==0;
+else aan=S[st.k].includes(i[0]);
 return tegel(i,aan);
 }).join("")+"</div>";
 }
@@ -199,10 +257,16 @@ if(st.type=="slider"){
 const upd=()=>{S[st.k]=+$("sl").value;$("gt").textContent=st.fmt(S[st.k]);$("em").textContent=st.em(S[st.k])};
 $("sl").oninput=upd;upd();
 }else{
-w.querySelectorAll(".tegel").forEach(b=>b.onclick=()=>{
+const tegels=[...w.querySelectorAll(".tegel")];
+tegels.forEach(b=>b.onclick=()=>{
 const v=b.dataset.w;
-if(st.type=="een"){S[st.k]=v;w.querySelectorAll(".tegel").forEach(x=>x.classList.toggle("aan",x==b))}
-else{const a=S[st.k],ix=a.indexOf(v);ix<0?a.push(v):a.splice(ix,1);b.classList.toggle("aan")}
+if(st.type=="een"){S[st.k]=v;tegels.forEach(x=>x.classList.toggle("aan",x==b))}
+else if(v=="__niks"){S[st.k]=[];tegels.forEach(x=>x.classList.toggle("aan",x==b))}
+else{
+const a=S[st.k],ix=a.indexOf(v);ix<0?a.push(v):a.splice(ix,1);b.classList.toggle("aan");
+const niks=tegels.find(x=>x.dataset.w=="__niks");
+if(niks)niks.classList.toggle("aan",a.length==0);
+}
 });
 }
 if($("terug"))$("terug").onclick=()=>{stap--;toonStap()};
@@ -220,8 +284,20 @@ return{prijs:s?s.schat:3,geschat:true};
 
 function toegestaan(r){
 if(r.app.length&&!r.app.some(a=>S.app.includes(a)))return false;
-for(const[n]of r.ingr){const p=P.find(x=>x.naam===n);if(p&&p.tags.some(t=>S.all.includes(t)))return false}
+const uit=[...S.all];
+S.dieet.forEach(d=>uit.push(...(dieetMap[d]||[])));
+for(const[n]of r.ingr){const p=P.find(x=>x.naam===n);if(p&&p.tags.some(t=>uit.includes(t)))return false}
 return true;
+}
+
+function hoeveel(q,u,n){
+let x=q*S.pers/2;
+if(u=="g")return Math.max(10,Math.round(x/10)*10)+" g "+n.toLowerCase();
+if(u=="el")return(Math.max(.5,Math.round(x*2)/2))+" el "+n.toLowerCase();
+x=Math.max(1,Math.round(x));
+if(u=="blik")return x+" blik "+n.toLowerCase();
+if(u=="sneetjes")return x+" sneetjes "+n.toLowerCase();
+return x+"× "+n.toLowerCase();
 }
 
 function bouw(w){
@@ -257,13 +333,17 @@ res=vergelijk[0]||null;
 }
 const opnieuw='<div class="knoppen"><button class="knop hoofd" id="opnieuw">Opnieuw beginnen</button></div>';
 let h="";
-if(!res)h='<div class="kaart"><div class="waarschuwing">Geen recepten die passen bij je apparaten en allergieën. Ga terug en kies een ander apparaat.</div>'+opnieuw+'</div>';
-else if(!res.plan.length)h=`<div class="kaart"><div class="waarschuwing">Met $${S.budget} lukt geen enkele maaltijd. Verhoog je budget of vink meer aan bij "Al in huis".</div>${opnieuw}</div>`;
+if(!res)h='<div class="kaart"><div class="waarschuwing">Geen recepten die passen bij je kookapparaten, dieet en allergieën. Ga terug en pas een keuze aan.</div>'+opnieuw+'</div>';
+else if(!res.plan.length)h=`<div class="kaart"><div class="waarschuwing">Met $${S.budget} lukt geen enkele maaltijd. Verhoog je budget of kies meer spullen die je al in huis hebt.</div>${opnieuw}</div>`;
 else{
 if(!S.winkel)h+=`<div class="winkelkeuze">🏆 Goedkoopste supermarkt voor jou: <b>${res.w}</b></div>`;
 if(res.plan.length<S.dagen)h+=`<div class="waarschuwing">Met $${S.budget} lukt het voor ${res.plan.length} van de ${S.dagen} dagen. Verhoog je budget of kies meer spullen die je al in huis hebt.</div>`;
-h+='<div class="kaart"><h2>Jouw weekmenu</h2>';
-res.plan.forEach((x,i)=>{h+=`<div class="dag"><b>Dag ${i+1}: ${x.r.emoji} ${x.r.naam}</b><br><small>$${x.t.toFixed(2)} · ${x.r.stappen}</small></div>`});
+h+='<div class="kaart"><h2>Jouw weekmenu</h2><p class="sub">Tik op een dag voor het recept. De hoeveelheden zijn aangepast aan jouw aantal personen.</p>';
+res.plan.forEach((x,i)=>{
+const ing=x.r.ingr.map(([n,d,q,u])=>`<li>${hoeveel(q,u,n)}${S.huis.includes(n)?" (al in huis)":""}</li>`).join("");
+const stp=x.r.st.map(s=>`<li>${s}</li>`).join("");
+h+=`<details class="dag"${i==0?" open":""}><summary>Dag ${i+1}: ${x.r.emoji} ${x.r.naam} <small>· $${x.t.toFixed(2)}</small></summary><h4>Ingrediënten</h4><ul>${ing}</ul><h4>Bereiding</h4><ol>${stp}</ol></details>`;
+});
 h+="</div>";
 h+=`<div class="kaart"><h2>🛒 Boodschappen bij ${res.w}</h2><ul>`+res.items.map(i=>i.huis?`<li>${i.n}: al in huis ✅</li>`:`<li>${i.v}× ${i.n}: ${i.g?"(":""}$${i.k.toFixed(2)}${i.g?")":""}</li>`).join("")+`</ul><div class="kosten">Totaal: $${res.tot.toFixed(2)} van je $${S.budget}${res.gesch?" (deels geschat)":""}</div>`;
 if(res.tot>S.budget)h+='<div class="waarschuwing" style="margin-top:10px">Met hele verpakkingen kom je boven je budget uit. Verhoog het budget een beetje of kies meer spullen die je al in huis hebt.</div>';
@@ -305,7 +385,12 @@ catch(e){alert("Opslaan mislukt: "+e.message)}
 };
 
 onSnapshot(collection(db,"prijzen"),s=>{
-prijzen={};s.forEach(d=>{prijzen[d.id]=d.data().winkels||{}});
+prijzen={};
+s.forEach(d=>{
+const o={};
+Object.entries(d.data().winkels||{}).forEach(([w,v])=>{if(winkels.some(x=>x.n==w))o[w]=v});
+prijzen[d.id]=o;
+});
 $("status").textContent="Verbonden ✅";toonPrijzen();
 },e=>{$("status").textContent="Geen verbinding met database: "+e.message});
 
