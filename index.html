@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonaire Prijschecker</title>
-<meta name="theme-color" content="#0a2540">
+<meta name="theme-color" content="#205B4D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- Google AdSense: zodra je site is goedgekeurd, plak hier de AdSense-code (het script uit je AdSense-account). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0a2540;--zee:#12b5b0;--flamingo:#ff6f91;--zon:#ffc857;--zout:#f4fbfb;--lijn:#cfe9ea}
 *{box-sizing:border-box}
@@ -101,77 +101,121 @@ footer button{font:inherit;background:none;border:0;color:#456;text-decoration:u
 .winnaar{border:3px solid var(--zee)}
 @media(prefers-reduced-motion:no-preference){.pagina.zichtbaar{animation:in .25s ease-out}@keyframes in{from{opacity:.3}to{opacity:1}}}
 
-:root{--navy:#1c2b26;--zee:#4f8a76;--flamingo:#2d5a4a;--zon:#f3c969;--zout:#f6f8f4;--lijn:#dfe8e1}
-body{background:#f6f7f3}
-main{max-width:960px}
-header{background:#fff;color:var(--navy);border-bottom:1px solid var(--lijn);padding:10px 16px;gap:6px;align-items:stretch;text-align:left}
-.hb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:960px;width:100%;margin:0 auto}
-header h1{font-size:1.4rem;color:var(--flamingo)}
-nav>button{color:var(--navy);padding:8px 10px;border-radius:0;background:transparent;border-bottom:3px solid transparent}
-nav>button.actief{background:transparent;color:var(--flamingo);border-bottom-color:var(--flamingo)}
-.tools{justify-content:flex-end;max-width:960px;width:100%;margin:0 auto}
-.tools select,.tools button{background:var(--zout);border:1px solid var(--lijn)}
+:root{--navy:#1B2B26;--zee:#3F7A69;--flamingo:#205B4D;--zon:#F1E2CC;--zout:#E5EDE4;--lijn:#D3DFD2;--accent:#B66B35;--bg:#F6F7F2;--pri:#205B4D}
+html{scroll-padding-top:76px}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy)}
+#hoofd:focus{outline:none}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--pri);padding:10px 14px;border-radius:10px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:#fff;color:var(--navy);border-bottom:1px solid var(--lijn);padding:0;display:block;text-align:left;position:sticky;top:0;z-index:20;gap:0}
+.hb{display:flex;align-items:center;gap:12px;max-width:1040px;width:100%;margin:0 auto;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font:inherit;color:var(--navy);text-align:left;padding:0}
+.logo-b{width:42px;height:42px;border-radius:14px;background:var(--pri);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none}
+.logo-t b{display:block;font-size:1.05rem;color:var(--pri);font-weight:800;line-height:1.1}
+.logo-t small{display:block;color:#51635c;font-size:.72rem;line-height:1.2}
+.topnav{display:none;margin-left:auto;gap:2px}
+.topnav button,.bottomnav button{font:inherit;border:0;background:none;color:var(--navy);cursor:pointer}
+.topnav button{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:12px;font-weight:600;font-size:.95rem}
+.topnav button.actief{background:var(--zout);color:var(--pri)}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center;justify-content:flex-end;max-width:none;width:auto}
+.tools select{width:auto;margin:0;padding:7px 10px;border-radius:12px;border:1px solid var(--lijn);background:#fff;color:var(--navy);font:inherit;font-size:.85rem}
+.tools button{font:inherit;border:1px solid var(--lijn);background:#fff;color:var(--navy);border-radius:12px;padding:7px 12px;font-weight:700;cursor:pointer}
 .tools button[aria-pressed=true]{background:var(--zon)}
-.tegel.aan{background:#e8f0ea;box-shadow:0 0 0 3px #bcd3c5}
-.kosten,.pkaart .p{color:#2d7a56}
-.hero{display:grid;grid-template-columns:1fr;background:#2d5a4a;color:#fff;border-radius:22px;overflow:hidden;margin-bottom:22px}
-@media(min-width:700px){.hero{grid-template-columns:1fr 1fr}}
-.hero-tekst{padding:28px}
-.hero .kicker{display:block;letter-spacing:1px;font-size:.8rem;opacity:.85;margin-bottom:14px;color:#fff}
-.hero h2{font-size:2rem;margin:0 0 10px}
-.hero p{opacity:.92;margin:0 0 18px}
-.herobtn{font:inherit;font-weight:600;background:#fff;color:var(--flamingo);border:0;border-radius:12px;padding:14px 18px;width:100%;cursor:pointer;font-size:1.05rem}
-.foto{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7fb69e,#d6e8da);min-height:200px;font-size:4rem;overflow:hidden}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kop{font-size:1.4rem;margin:0 0 12px;color:var(--flamingo)}
-.drie{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:22px}
-@media(min-width:700px){.drie{grid-template-columns:repeat(3,1fr)}}
-.kk{background:#fff;border-radius:18px;overflow:hidden;text-align:left;border:0;font:inherit;color:var(--navy);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:0}
-.kk .foto{min-height:150px;font-size:3.2rem}
-.kk .kb{padding:14px 16px 16px}
-.kk h3{margin:0 0 4px;font-size:1.25rem}
-.kk p{margin:0 0 10px;color:#456}
-.kk .lnk{color:var(--flamingo);font-weight:600}
-.partner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#e8f0ea;border-radius:18px;padding:16px 18px;margin-bottom:14px}
-.partner .pt{flex:1;min-width:200px}
-.partner b{font-size:1.15rem}
-.partner button{font:inherit;font-weight:600;background:var(--flamingo);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
-.dh{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--lijn)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--lijn);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;font-size:.64rem;font-weight:600;color:#51635c;border-radius:12px;overflow:hidden;white-space:nowrap;min-width:0}
+.bottomnav button.actief{color:var(--pri);background:var(--zout)}
+.bottomnav .ic{width:24px;height:24px}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 96px}
+@media(min-width:820px){.topnav{display:flex}.tools{margin-left:0}.bottomnav{display:none}main{padding-bottom:32px}}
+.ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kaart{border-radius:20px;border:1px solid #e3ebe1;box-shadow:0 1px 3px rgba(27,43,38,.06),0 8px 24px rgba(27,43,38,.05)}
+h2{font-weight:800}
+.tegel.aan{border-color:var(--pri);background:var(--zout);box-shadow:0 0 0 3px #bcd3c5}
+.winkelkeuze{background:var(--zon);color:var(--navy)}
+.kosten,.pkaart .p{color:#1d6b4f}
+.voortgang i.nu{background:var(--accent)}
 input[type=text],input[type=date]{width:100%;font:inherit;padding:12px;margin:6px 0 12px;border:2px solid var(--zee);border-radius:12px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--zout);color:var(--pri);flex:none}
+.badge .ic{width:24px;height:24px}
+.foto{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3F7A69,#8DB9A6);min-height:150px;font-size:3.5rem;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro{margin:4px 0 18px}
+.slogan{font-size:2rem;line-height:1.15;font-weight:800;color:var(--pri);margin:0 0 8px}
+.intro p{margin:0;color:#3f5149;font-size:1.05rem;max-width:560px}
+@media(min-width:700px){.slogan{font-size:2.6rem}}
+.hoofdkaart{display:grid;grid-template-columns:1fr;width:100%;font:inherit;text-align:left;border:0;padding:0;background:var(--pri);color:#fff;border-radius:24px;overflow:hidden;cursor:pointer;margin-bottom:14px}
+@media(min-width:700px){.hoofdkaart{grid-template-columns:1.2fr 1fr}}
+.hk-tekst{display:flex;flex-direction:column;gap:10px;padding:24px}
+.hk-tekst b{font-size:1.6rem;line-height:1.15;font-weight:800}
+.hoofdkaart .badge{background:rgba(255,255,255,.16);color:#fff}
+.hk-cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:#fff;color:var(--pri);font-weight:700;border-radius:14px;padding:13px 18px;margin-top:6px}
+.twee{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+@media(min-width:700px){.twee{grid-template-columns:1fr 1fr}}
+.kk2{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;font:inherit;color:var(--navy);background:#fff;border:1px solid #e3ebe1;border-radius:20px;padding:20px;cursor:pointer;box-shadow:0 1px 3px rgba(27,43,38,.06)}
+.kk2 b{font-size:1.2rem;font-weight:800}
+.kk2 .tx{color:#3f5149}
+.lnk{display:inline-flex;align-items:center;gap:8px;color:var(--pri);font-weight:700;margin-top:4px}
+.dhkaart{background:#fff;border:1px solid #e3ebe1;border-left:6px solid var(--accent);border-radius:20px;padding:20px;margin-bottom:14px}
+.dhkop{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dhkop b{font-size:1.2rem;font-weight:800;display:block}
+.dhkaart .badge{background:#f4e6d8;color:#8a4c1f}
+.dhkaart .knop{background:var(--accent);color:#fff;font-size:1.2rem;font-weight:800;width:100%;margin-top:8px}
+.ondernemers,.partner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--zout);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.ondernemers>div,.partner .pt{flex:1;min-width:200px}
+.partner button{font:inherit;font-weight:700;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.dh{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--lijn)}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 24px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;color:#51635c;text-align:left}
+footer button{font:inherit;background:none;border:0;color:#51635c;text-decoration:underline;cursor:pointer;padding:4px}
+@media(max-width:819px){footer{padding-bottom:92px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#hoofd" data-i="skip">Naar de inhoud</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M17 3c-2 2-3 5-3 8h3v10"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9 5.5 4h13L20 9M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 20v-5h4v5"/></symbol>
+<symbol id="i-pijl" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 <header>
 <div class="hb">
-<h1 id="titel" role="button" tabindex="0">🦩 Bonaire Prijschecker</h1>
-<nav>
-<button id="knop-home" class="actief" onclick="toonPagina('home')" data-i="nav_start">Home</button>
-<button id="knop-mandje" onclick="toonPagina('mandje')" data-i="nav_boodschappen">Boodschappen</button>
-<button id="knop-planner" onclick="startWeek()" data-i="nav_week">Weekplanner</button>
-<button id="knop-daghappen" onclick="toonPagina('daghappen')" data-i="nav_daghappen">Daghappen</button>
-<button id="knop-admin" onclick="toonPagina('admin')" aria-label="Beheer">👤</button>
-</nav>
+<button class="logo" id="titel" aria-label="Bonaire Prijschecker, naar de startpagina"><span class="logo-b" aria-hidden="true">🦩</span><span class="logo-t"><b>Bonaire Prijschecker</b><small data-i="h_titel">Meer genieten. Minder betalen.</small></span></button>
+<div class="topnav" role="navigation" aria-label="Hoofdmenu">
+<button data-p="home" onclick="toonPagina('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i="nav_start">Home</span></button>
+<button data-p="mandje" onclick="toonPagina('mandje')"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span data-i="nav_mandje">Winkelmandje</span></button>
+<button data-p="prijzen" onclick="toonPagina('prijzen')"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i="nav_boodschappen">Boodschappen</span></button>
+<button data-p="planner" onclick="startWeek()"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i="nav_week">Weekplanner</span></button>
+<button data-p="daghappen" onclick="toonPagina('daghappen')"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg><span data-i="nav_daghappen">Daghappen</span></button>
 </div>
 <div class="tools">
 <select id="taal" aria-label="Taal / Language / Idioma"><option value="nl">Nederlands</option><option value="en">English</option><option value="pap">Papiamentu</option></select>
 <button id="grootknop" aria-pressed="false" aria-label="Grotere letters">Aa</button>
 </div>
+</div>
 </header>
-<main>
+<main id="hoofd" tabindex="-1">
 <div id="status"></div>
 
 <section id="pagina-home" class="pagina zichtbaar">
-<div class="hero"><div class="hero-tekst"><span class="kicker" data-i="h_kicker">SLIM BESPAREN OP BONAIRE</span>
-<h2 data-i="h_titel">Meer genieten. Minder betalen.</h2><p data-i="h_sub">Ontdek waar jouw boodschappen het goedkoopst zijn.</p>
-<button class="herobtn" onclick="toonPagina('mandje')" data-i="h_cta">Vergelijk mijn winkelmandje</button></div>
-<div class="foto"><span>🛍️🍍🍌</span><img src="fotos/hero.jpg" alt="" onerror="this.remove()"></div></div>
-<h3 class="kop" data-i="h_help">Waar kunnen we je mee helpen?</h3>
-<div class="drie">
-<button class="kk" onclick="toonPagina('mandje')"><div class="foto"><span>🛒</span><img src="fotos/boodschappen.jpg" alt="" onerror="this.remove()"></div><div class="kb"><h3 data-i="c1t">Boodschappen</h3><p data-i="c1x">Vergelijk prijzen van supermarkten.</p><span class="lnk" data-i="c1l">Bekijk producten →</span></div></button>
-<button class="kk" onclick="startWeek()"><div class="foto"><span>📅</span><img src="fotos/weekplanner.jpg" alt="" onerror="this.remove()"></div><div class="kb"><h3 data-i="c2t">Weekplanner</h3><p data-i="c2x">Plan je maaltijden en boodschappen.</p><span class="lnk" data-i="c2l">Plan mijn week →</span></div></button>
-<button class="kk" onclick="toonPagina('daghappen')"><div class="foto"><span>🍽️</span><img src="fotos/daghappen.jpg" alt="" onerror="this.remove()"></div><div class="kb"><h3 data-i="c3t">Daghappen</h3><p data-i="c3x">Ontdek de restaurantspecials van vandaag.</p><span class="lnk" data-i="c3l">Bekijk daghappen →</span></div></button>
+<div class="intro"><h1 class="slogan" data-i="h_titel">Meer genieten. Minder betalen.</h1><p data-i="h_intro">Vergelijk supermarktprijzen op Bonaire, plan je week en ontdek de daghappen.</p></div>
+<button class="hoofdkaart" onclick="toonPagina('mandje')">
+<span class="hk-tekst"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg></span>
+<b data-i="hm_t">Winkelmandje vergelijken</b><span data-i="hm_x">Kies wat je nodig hebt en zie meteen in welke supermarkt je het goedkoopst uit bent.</span>
+<span class="hk-cta"><span data-i="h_cta">Vergelijk mijn winkelmandje</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></span>
+<span class="foto"><span aria-hidden="true">🛍️</span><img src="fotos/hero.jpg" alt="" onerror="this.remove()"></span>
+</button>
+<div class="twee">
+<button class="kk2" onclick="toonPagina('prijzen')"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span><b data-i="c1t">Boodschappen en aanbiedingen</b><span class="tx" data-i="c1x">Bekijk de prijzen per supermarkt en wanneer ze zijn bijgewerkt.</span><span class="lnk"><span data-i="c1l">Bekijk boodschappen</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></button>
+<button class="kk2" onclick="startWeek()"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><b data-i="c2t">Weekplanner</b><span class="tx" data-i="c2x">Plan je maaltijden en boodschappen binnen je budget.</span><span class="lnk"><span data-i="c2l">Plan mijn week</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></button>
 </div>
-<div class="partner"><div class="pt"><b data-i="partner_t">Samen maken we Bonaire voordeliger.</b><br><span data-i="partner_x">Ben jij een lokale supermarkt of restauranteigenaar?</span></div><button onclick="partner()" data-i="partner_b">Word partner</button></div>
+<div class="dhkaart"><div class="dhkop"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg></span><div><b data-i="c3t">Daghappen Bonaire</b><span data-i="c3x">De restaurantspecials van vandaag.</span></div></div>
+<div id="dhvoorproef"></div>
+<button class="knop" onclick="toonPagina('daghappen')" data-i="c3l">Bekijk alle daghappen</button></div>
+<div class="ondernemers"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><div><b data-i="o_t">Voor ondernemers</b><br><span data-i="o_x">Supermarkt of restaurant? Word partner en bereik heel Bonaire.</span></div><button class="knop zacht" onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button></div>
 <button class="knop zacht" style="width:100%;margin-bottom:14px" id="deelapp" data-i="h_deel">Deel met een vriend</button>
 <div id="ad0"></div>
 </section>
@@ -195,12 +239,16 @@ input[type=text],input[type=date]{width:100%;font:inherit;padding:12px;margin:6p
 <section id="pagina-prijzen" class="pagina"><div id="ad2"></div>
 <div class="kaart"><h2 data-i="p_titel">Prijzen</h2><p class="sub" data-i="p_sub"></p>
 <div class="prijsraster" id="prijsraster"></div></div>
+<div class="kaart"><h3 data-i="aanb_t">Aanbiedingen</h3><p data-i="aanb_x">Aanbiedingen van supermarkten verschijnen hier zodra ze worden doorgegeven.</p></div>
 <div class="kaart"><h2 data-i="d_titel">Prijs doorgeven</h2><p class="sub" data-i="d_sub"></p>
 <label data-i="d_product">Product</label><select id="naam"></select>
 <label data-i="d_winkel">Supermarkt</label><select id="winkel"></select>
 <label data-i="d_prijs">Prijs in dollars</label><input id="prijs" type="number" step="0.01" min="0.1" max="500" placeholder="3.50">
 <button class="knop hoofd" style="width:100%" id="voegtoe" data-i="d_knop">Doorgeven</button></div>
 </section>
+
+<section id="pagina-ondernemers" class="pagina"><div class="kaart"><h2 data-i="o_titel">Ondernemersportaal</h2><p data-i="o_tekst">Het ondernemersportaal komt eraan.</p>
+<div class="knoppen"><button class="knop hoofd" onclick="partner()" data-i="partner_b">Word partner</button><button class="knop zacht" onclick="toonPagina('admin')" data-i="o_beheer">Beheer</button></div></div></section>
 
 <section id="pagina-info" class="pagina"><div class="kaart info"><h2>Informatie</h2>
 <h3>Over deze app</h3><p>Bonaire Prijschecker vergelijkt supermarktprijzen op Bonaire, maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt je boodschappen het goedkoopst zijn.</p>
@@ -240,14 +288,21 @@ input[type=text],input[type=date]{width:100%;font:inherit;padding:12px;margin:6p
 </div>
 </section>
 </main>
-<footer>© 2026 Bonaire Prijschecker · <button onclick="toonPagina('prijzen')" data-i="p_titel">Prijzen</button> · <button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button> · <button onclick="toonPagina('admin')" data-i="f_beheer">Beheer</button></footer>
+<footer><span>© 2026 Bonaire Prijschecker</span><span><button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button><button onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button><button onclick="toonPagina('admin')" data-i="f_beheer">Beheer</button></span></footer>
+<div class="bottomnav" role="navigation" aria-label="Snelmenu">
+<button data-p="home" onclick="toonPagina('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i="bn_home">Home</span></button>
+<button data-p="mandje" onclick="toonPagina('mandje')"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span data-i="bn_mandje">Mandje</span></button>
+<button data-p="prijzen" onclick="toonPagina('prijzen')"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i="bn_boodschappen">Boodschappen</span></button>
+<button data-p="planner" onclick="startWeek()"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i="bn_week">Week</span></button>
+<button data-p="daghappen" onclick="toonPagina('daghappen')"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg><span data-i="bn_dagh">Daghappen</span></button>
+</div>
 
 <script type="module">
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lees=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const bewaar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const vandaag=()=>new Date().toISOString().slice(0,10);
+const vandaag=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Kralendijk"}).format(new Date());
 const isOud=d=>(Date.now()-new Date(d+"T00:00:00"))/864e5>21;
 
 const firebaseConfig={
@@ -292,7 +347,7 @@ r_oud:"Sommige prijzen zijn ouder dan 3 weken.",r_deel:"Met ${b} lukt het voor {
 p_titel:"Prijzen",p_sub:"Tik op een product om alle winkels te zien. Zo zie je wat het goedkoopst is en wanneer de prijs is bijgewerkt.",p_geen:"Nog geen prijs",p_oud:"⚠️ ouder dan 3 weken",p_bij:"bijgewerkt",
 d_titel:"Prijs doorgeven",d_sub:"Zag je een prijs in de winkel? Geef hem door. Na controle verschijnt hij in de app.",d_product:"Product",d_winkel:"Supermarkt",d_prijs:"Prijs in dollars",d_knop:"Doorgeven",d_bedankt:"Bedankt! Je prijs wordt gecontroleerd en verschijnt daarna in de app.",d_fout:"Vul een prijs in tussen 0 en 500.",offline:"Geen verbinding met de database.",
 st_ok:"Verbonden ✅",st_off:"Geen verbinding. Je ziet de laatst bekende prijzen.",
-u_kilo:"per kilo",u_liter:"per liter",u_brood:"per brood",u_doos:"per doos van 12",u_blik:"per blik",u_pak:"per pak",u_fles:"per fles"},
+u_kilo:"per kilo",u_liter:"per liter",u_brood:"per brood",u_doos:"per doos van 12",u_blik:"per blik",u_pak:"per pak",u_fles:"per fles",nav_mandje:"Winkelmandje",nav_boodschappen:"Boodschappen",nav_week:"Weekplanner",nav_daghappen:"Daghappen",p_titel:"Boodschappen en prijzen",h_titel:"Meer genieten. Minder betalen.",h_intro:"Vergelijk supermarktprijzen op Bonaire, plan je week en ontdek de daghappen.",hm_t:"Winkelmandje vergelijken",hm_x:"Kies wat je nodig hebt en zie meteen in welke supermarkt je het goedkoopst uit bent.",h_cta:"Vergelijk mijn winkelmandje",c1t:"Boodschappen en aanbiedingen",c1x:"Bekijk de prijzen per supermarkt en wanneer ze zijn bijgewerkt.",c1l:"Bekijk boodschappen",c2t:"Weekplanner",c2x:"Plan je maaltijden en boodschappen binnen je budget.",c2l:"Plan mijn week",c3t:"Daghappen Bonaire",c3x:"De restaurantspecials van vandaag.",c3l:"Bekijk alle daghappen",o_t:"Voor ondernemers",o_x:"Supermarkt of restaurant? Word partner en bereik heel Bonaire.",o_b:"Ondernemersportaal",o_titel:"Ondernemersportaal",o_tekst:"Het ondernemersportaal komt eraan. Supermarkten kunnen straks hun aanbiedingen beheren en restaurants hun daghap. Wil je als eerste meedoen? Neem contact op.",o_beheer:"Beheer (alleen beheerder)",bn_home:"Home",bn_mandje:"Mandje",bn_boodschappen:"Boodschappen",bn_week:"Week",bn_dagh:"Daghappen",skip:"Naar de inhoud",aanb_t:"Aanbiedingen",aanb_x:"Aanbiedingen van supermarkten verschijnen hier zodra ze worden doorgegeven."},
 en:{nav_boodschappen:"Groceries",nav_daghappen:"Daily specials",h_kicker:"SMART SAVING ON BONAIRE",h_titel:"Enjoy more. Pay less.",h_sub:"Find out where your groceries are cheapest.",h_cta:"Compare my shopping basket",h_help:"How can we help you?",c1t:"Groceries",c1x:"Compare supermarket prices.",c1l:"See products →",c2t:"Meal planner",c2x:"Plan your meals and groceries.",c2l:"Plan my week →",c3t:"Daily specials",c3x:"Discover today's restaurant specials.",c3l:"See specials →",partner_t:"Together we make Bonaire more affordable.",partner_x:"Do you own a local supermarket or restaurant?",partner_b:"Become a partner",dh_titel:"Daily specials",dh_sub:"Discover today's restaurant specials.",dh_geen:"No specials for today yet.",dh_partner:"Own a restaurant? Post your special here.",nav_start:"Home",nav_mandje:"Basket",nav_week:"Meal plan",nav_meer:"More",nav_prijzen:"🏷️ Prices",nav_info:"ℹ️ Information",f_info:"Information and terms",f_beheer:"Admin",
 h_welkom:"Welcome!",h_tekst:"Find the cheapest supermarket on Bonaire.",h_mandje:"Where is my basket cheapest?",h_week:"Make a weekly meal plan",h_prijzen:"See all prices",h_deel:"Share with a friend",
 deeltekst:"Free price checker for Bonaire:",advertentie:"Advertisement",adtekst:"Your ad could be here.",adcontact:"Get in touch",
@@ -311,7 +366,7 @@ r_oud:"Some prices are older than 3 weeks.",r_deel:"With ${b} it works for {n} o
 p_titel:"Prices",p_sub:"Tap a product to see all shops. See what is cheapest and when the price was last updated.",p_geen:"No price yet",p_oud:"⚠️ older than 3 weeks",p_bij:"updated",
 d_titel:"Report a price",d_sub:"Saw a price in a shop? Send it in. After a check it shows up in the app.",d_product:"Product",d_winkel:"Supermarket",d_prijs:"Price in dollars",d_knop:"Send",d_bedankt:"Thanks! Your price will be checked and then appear in the app.",d_fout:"Enter a price between 0 and 500.",offline:"No connection to the database.",
 st_ok:"Connected ✅",st_off:"No connection. You see the last known prices.",
-u_kilo:"per kilo",u_liter:"per litre",u_brood:"per loaf",u_doos:"per box of 12",u_blik:"per can",u_pak:"per pack",u_fles:"per bottle"},
+u_kilo:"per kilo",u_liter:"per litre",u_brood:"per loaf",u_doos:"per box of 12",u_blik:"per can",u_pak:"per pack",u_fles:"per bottle",nav_mandje:"Basket",nav_boodschappen:"Groceries",nav_week:"Meal planner",nav_daghappen:"Daily specials",p_titel:"Groceries and prices",h_titel:"Enjoy more. Pay less.",h_intro:"Compare supermarket prices on Bonaire, plan your week and discover the daily specials.",hm_t:"Compare your shopping basket",hm_x:"Pick what you need and see right away which supermarket is cheapest.",h_cta:"Compare my shopping basket",c1t:"Groceries and offers",c1x:"See prices per supermarket and when they were last updated.",c1l:"See groceries",c2t:"Meal planner",c2x:"Plan your meals and groceries within your budget.",c2l:"Plan my week",c3t:"Daily specials Bonaire",c3x:"Today's restaurant specials.",c3l:"See all daily specials",o_t:"For businesses",o_x:"Supermarket or restaurant? Become a partner and reach all of Bonaire.",o_b:"Business portal",o_titel:"Business portal",o_tekst:"The business portal is coming. Supermarkets will be able to manage their offers and restaurants their daily special. Want to join first? Get in touch.",o_beheer:"Admin (administrator only)",bn_home:"Home",bn_mandje:"Basket",bn_boodschappen:"Groceries",bn_week:"Week",bn_dagh:"Specials",skip:"Skip to content",aanb_t:"Offers",aanb_x:"Supermarket offers will appear here as soon as they are submitted."},
 pap:{nav_boodschappen:"Kumpra",nav_daghappen:"Plato di dia",h_kicker:"AHORO INTELIGENTE NA BONEIRU",h_titel:"Goza mas. Paga ménos.",h_sub:"Deskubrí unda bo kumpra ta mas barata.",h_cta:"Kompará mi lista di kumpra",h_help:"Kon nos por yuda bo?",c1t:"Kumpra",c1x:"Kompará preis di supermerkado.",c1l:"Wak produktonan →",c2t:"Menu di siman",c2x:"Planiá bo kuminda i kumpra.",c2l:"Planiá mi siman →",c3t:"Plato di dia",c3x:"Deskubrí e platonan spesial di restorantnan di awe.",c3l:"Wak platonan →",partner_t:"Huntu nos ta hasi Boneiru mas barata.",partner_x:"Bo ta dunjo di un supermerkado of restorant local?",partner_b:"Bira sosio",dh_titel:"Plato di dia",dh_sub:"Deskubrí e platonan spesial di awe.",dh_geen:"Ainda no tin plato di dia pa awe.",dh_partner:"Bo tin un restorant? Pone bo plato di dia aki.",nav_start:"Inicio",nav_mandje:"Mi lista",nav_week:"Menu di siman",nav_meer:"Mas",nav_prijzen:"🏷️ Preis",nav_info:"ℹ️ Informashon",f_info:"Informashon i kondishon",f_beheer:"Beheer",
 h_welkom:"Bon bini!",h_tekst:"Hañ e supermerkado mas barata na Boneiru.",h_mandje:"Unda mi lista ta mas barata?",h_week:"Hasi un menu di siman",h_prijzen:"Wak tur preis",h_deel:"Kompartí ku un amigu",
 deeltekst:"Preischeker gratis pa Boneiru:",advertentie:"Anunsio",adtekst:"Aki por tin bo anunsio.",adcontact:"Tuma kontakto",
@@ -330,7 +385,7 @@ r_oud:"Algun preis ta mas bieu ku 3 siman.",r_deel:"Ku ${b} e ta bai pa {n} di e
 p_titel:"Preis",p_sub:"Primi riba un produkto pa wak tur supermerkado. Asina bo ta mira ki ta mas barata i ki ora e preis a wòrdu aktualisá.",p_geen:"Ainda no tin preis",p_oud:"⚠️ mas bieu ku 3 siman",p_bij:"aktualisá",
 d_titel:"Duna un preis",d_sub:"Bo a mira un preis na supermerkado? Duna'é. Despues di kontrolá e ta aparesé den e app.",d_product:"Produkto",d_winkel:"Supermerkado",d_prijs:"Preis na dòler",d_knop:"Duna",d_bedankt:"Mashá danki! Nos ta kontrolá bo preis promé i e ta aparesé despues den e app.",d_fout:"Pone un preis entre 0 i 500.",offline:"No tin konekshon ku e database.",
 st_ok:"Konektá ✅",st_off:"No tin konekshon. Bo ta mira e último preis konosí.",
-u_kilo:"pa kilo",u_liter:"pa liter",u_brood:"pa pan",u_doos:"pa kaha di 12",u_blik:"pa lata",u_pak:"pa pakete",u_fles:"pa fles"}
+u_kilo:"pa kilo",u_liter:"pa liter",u_brood:"pa pan",u_doos:"pa kaha di 12",u_blik:"pa lata",u_pak:"pa pakete",u_fles:"pa fles",nav_mandje:"Mi lista",nav_boodschappen:"Kumpra",nav_week:"Menu di siman",nav_daghappen:"Plato di dia",p_titel:"Kumpra i preis",h_titel:"Goza mas. Paga ménos.",h_intro:"Kompará preis di supermerkado na Boneiru, planiá bo siman i deskubrí e platonan di dia.",hm_t:"Kompará bo lista di kumpra",hm_x:"Skohe loke bo mester i wak enseguida ki supermerkado ta mas barata.",h_cta:"Kompará mi lista di kumpra",c1t:"Kumpra i ofertanan",c1x:"Wak e preis pa supermerkado i ki ora nan a wòrdu aktualisá.",c1l:"Wak kumpra",c2t:"Menu di siman",c2x:"Planiá bo kuminda i kumpra den bo presupuesto.",c2l:"Planiá mi siman",c3t:"Plato di dia Boneiru",c3x:"E platonan spesial di restorantnan di awe.",c3l:"Wak tur plato di dia",o_t:"Pa empresario",o_x:"Supermerkado of restorant? Bira sosio i yega tur Boneiru.",o_b:"Portal pa empresario",o_titel:"Portal pa empresario",o_tekst:"E portal pa empresario ta bin. Supermerkadonan lo por manehá nan ofertanan i restorantnan nan plato di dia. Bo kier partisipá promé? Tuma kontakto.",o_beheer:"Beheer (so administrador)",bn_home:"Inicio",bn_mandje:"Mi lista",bn_boodschappen:"Kumpra",bn_week:"Siman",bn_dagh:"Plato",skip:"Bai na kontenido",aanb_t:"Ofertanan",aanb_x:"Ofertanan di supermerkadonan lo aparesé aki ora nan duna nan."}
 };
 let lang=lees("taal");if(!T[lang])lang="nl";
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k]);if(s===undefined)s=T.nl[k];if(s===undefined)s=k;if(v)for(const a in v)s=s.split("{"+a+"}").join(v[a]);return s};
@@ -466,13 +521,16 @@ return{prijs:s?s.schat:3,geschat:true,oud:false};
 }
 
 // ---------- Navigatie ----------
-const knopVan={home:"knop-home",mandje:"knop-mandje",planner:"knop-planner",daghappen:"knop-daghappen",admin:"knop-admin"};
 window.toonPagina=n=>{
 document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("zichtbaar"));
 $("pagina-"+n).classList.add("zichtbaar");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("actief"));
-if(knopVan[n])$(knopVan[n]).classList.add("actief");
+document.querySelectorAll("[data-p]").forEach(b=>{
+const a=b.dataset.p==n;
+b.classList.toggle("actief",a);
+if(a)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+});
 window.scrollTo(0,0);
+$("hoofd").focus({preventScroll:true});
 };
 window.startWeek=()=>{stap=0;inResultaat=false;toonStap();toonPagina("planner")};
 const naarHome=()=>{inResultaat=false;stap=0;toonStap();toonPagina("home")};
@@ -857,6 +915,8 @@ let dagh=[];
 function toonDaghappen(){
 const el=$("daghappenlijst");
 const nu=dagh.filter(d=>d.datum==vandaag());
+const vp=$("dhvoorproef");
+if(vp)vp.innerHTML=nu.length?nu.slice(0,3).map(d=>`<div class="dh"><span><b>${esc(d.restaurant)}</b> · ${esc(d.gerecht)}</span><span class="kosten">$${Number(d.prijs).toFixed(2)}</span></div>`).join(""):`<p class="klein">${t("dh_geen")}</p>`;
 if(!nu.length){el.innerHTML=`<p>${t("dh_geen")}</p>`;return}
 el.innerHTML=nu.map(d=>`<div class="dh"><div><b>${esc(d.restaurant)}</b><br>${esc(d.gerecht)}${d.omschrijving?`<br><small>${esc(d.omschrijving)}</small>`:""}</div><div class="kosten">$${Number(d.prijs).toFixed(2)}</div></div>`).join("");
 }
