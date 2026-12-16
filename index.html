@@ -168,6 +168,66 @@ input[type=text],input[type=date]{width:100%;font:inherit;padding:12px;margin:6p
 footer{max-width:1040px;margin:0 auto;padding:0 16px 24px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;color:#51635c;text-align:left}
 footer button{font:inherit;background:none;border:0;color:#51635c;text-decoration:underline;cursor:pointer;padding:4px}
 @media(max-width:819px){footer{padding-bottom:92px}}
+
+.breed{max-width:1280px!important}
+.testbanner{background:#fff3cd;border:2px solid var(--accent);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+.mk-kop{margin:0 0 12px}
+.mv2{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:70px}
+.mk-filters,.mk-cat,.mk-mand{min-width:0}
+.mk-filters h3,.mk-mand h3{margin:12px 0 6px;font-size:1rem}
+.mk-filters h3:first-child{margin-top:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{font:inherit;font-weight:600;border:2px solid var(--lijn);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.chip.aan{background:var(--pri);border-color:var(--pri);color:#fff}
+.vink{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:500}
+.vink input{width:22px;height:22px;margin:0;accent-color:var(--pri)}
+.mk-lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.prod{background:#fff;border:1px solid #e3ebe1;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pe{font-size:2.2rem;line-height:1}
+.pn b{display:block}
+.pp{font-size:1.4rem;font-weight:800;color:var(--pri)}
+.prod small,.leeg{color:#51635c}
+.pa{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.pa .knop{padding:10px 12px;font-size:.95rem}
+.tag{display:inline-block;background:var(--zout);color:var(--pri);border-radius:8px;padding:2px 8px;font-size:.78rem;font-weight:700;margin:2px 4px 0 0}
+.tag.acc{background:#f4e6d8;color:#7a3f12}
+.tag.oudtag{background:#fff3cd;color:#7a4b00}
+.mrij{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--lijn)}
+.mn small{display:block;color:#51635c}
+.stap{display:flex;align-items:center;gap:8px}
+.stap button,.icoon{width:40px;height:40px;border-radius:50%;border:0;background:var(--zout);color:var(--pri);font-size:1.2rem;font-weight:800;cursor:pointer}
+.icoon{background:#f6dede;color:#8a2a2a}
+.modus{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.modus button{font:inherit;font-size:.8rem;font-weight:600;border:2px solid var(--lijn);background:#fff;color:var(--navy);border-radius:999px;padding:4px 10px;cursor:pointer}
+.modus button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.tabel .trij{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--zout);margin-bottom:8px}
+.trij.best{background:#d6e8da;outline:2px solid var(--pri)}
+.tb{font-weight:800;font-size:1.15rem;white-space:nowrap}
+.oudtekst{color:#7a4b00}
+.res{background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:14px;margin:12px 0}
+.res h3{margin-top:0}
+.res h4{margin:10px 0 2px}
+.groot2{font-size:1.2rem;margin:4px 0}
+.bud.ok{color:#1d6b4f;font-weight:700}.bud.over{color:#9a2b1d;font-weight:700}
+.bespaar{color:#1d6b4f;font-weight:700}
+.opsl{display:flex;gap:8px;flex-wrap:wrap}
+.opsl input,.opsl select{flex:1;min-width:120px;margin:0}
+.linkknop{background:none;border:0;color:var(--pri);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
+.mfab{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:25;font:inherit;font-weight:800;font-size:1.05rem;background:var(--pri);color:#fff;border:0;border-radius:16px;padding:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+@media(max-width:999px){.mv2[data-scherm=catalogus] .mk-mand{display:none}.mv2[data-scherm=mandje] .mk-filters,.mv2[data-scherm=mandje] .mk-cat{display:none}}
+@media(min-width:1000px){.mv2{grid-template-columns:230px minmax(0,1fr) 370px;align-items:start;padding-bottom:0}.mk-filters,.mk-mand{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}.mfab{display:none}.chips{flex-direction:column;overflow:visible}.chip{text-align:left}}
+dialog{border:0;border-radius:20px;padding:20px;max-width:640px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--navy)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.tscroll{overflow-x:auto}
+.ptabel{border-collapse:collapse;width:100%;font-size:.9rem}
+.ptabel th,.ptabel td{padding:8px;border-bottom:1px solid var(--lijn);text-align:left;vertical-align:top}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%}
+#toast.zicht{opacity:1}
+input[type=search]{width:100%;font:inherit;padding:12px;margin:6px 0 8px;border:2px solid var(--zee);border-radius:12px}
+#mk-budget,#mk-naam,#ac-mail,#ac-pw,#pd-prijs{width:100%;font:inherit;padding:12px;margin:6px 0 10px;border:2px solid var(--zee);border-radius:12px}
+.opsl #mk-naam,.opsl #pd-prijs{margin:0}
+details>summary{cursor:pointer;font-weight:700;padding:10px 0}
+label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -221,11 +281,33 @@ footer button{font:inherit;background:none;border:0;color:#51635c;text-decoratio
 </section>
 
 <section id="pagina-mandje" class="pagina">
-<div class="kaart"><h2 data-i="m_titel">Mijn mandje</h2><p class="sub" data-i="m_sub"></p>
-<div class="tegels" id="mandtegels"></div>
-<div class="knoppen"><button class="knop hoofd" id="berekenmand" data-i="m_bereken">Zoek de goedkoopste</button></div></div>
-<div id="mandresultaat"></div><div id="ad3"></div>
-<button class="knop zacht" style="width:100%;margin-bottom:14px" onclick="toonPagina('prijzen')" data-i="h_prijzen">Bekijk alle prijzen</button>
+<div id="testbanner" class="testbanner" hidden data-i="v2_test"></div>
+<h2 class="mk-kop" data-i="v2_titel">Winkelmandje vergelijken</h2>
+<div class="mv2" id="mv2" data-scherm="catalogus">
+<aside class="mk-filters kaart" aria-label="Categorieën en filters">
+<h3 data-i="v2_cat">Categorieën</h3><div class="chips" id="mk-cats"></div>
+<h3 data-i="v2_filters">Filters</h3>
+<label class="vink"><input type="checkbox" id="mk-metprijs"><span data-i="v2_metprijs">Alleen producten met prijs</span></label>
+<label class="vink"><input type="checkbox" id="mk-aanbod"><span data-i="v2_aanbod">Alleen aanbiedingen</span></label>
+<label for="mk-winkel" data-i="v2_winkel">Supermarkt</label><select id="mk-winkel"></select>
+<label for="mk-sort" data-i="v2_sort">Sorteren</label><select id="mk-sort"><option value="naam" data-i="v2_s_naam">Naam</option><option value="prijs" data-i="v2_s_prijs">Laagste prijs</option><option value="eenheid" data-i="v2_s_eenh">Laagste eenheidsprijs</option></select>
+</aside>
+<section class="mk-cat" aria-label="Productcatalogus">
+<div class="kaart"><label for="mk-zoek" data-i="v2_zoek">Zoek een product</label><input id="mk-zoek" type="search" autocomplete="off"><small id="mk-teller" aria-live="polite"></small></div>
+<div class="mk-lijst" id="mk-lijst"></div>
+</section>
+<aside class="mk-mand kaart" aria-label="Winkelmandje">
+<h3 id="mk-mandtitel"></h3>
+<div id="mk-regels"></div>
+<label for="mk-budget" data-i="v2_budget">Budget in dollars</label><input id="mk-budget" type="text" inputmode="decimal">
+<div id="mk-vergelijk"></div>
+<div id="mk-opslaan-blok"><h3 data-i="v2_opslaan">Mandje opslaan</h3>
+<div class="opsl"><input id="mk-naam" type="text" maxlength="60" aria-label="Naam van het mandje"><button class="knop hoofd" data-act="opslaan" data-i="v2_opslaan_k">Opslaan</button></div>
+<h3 data-i="v2_opgeslagen">Opgeslagen mandjes</h3><div id="mk-opgeslagen"></div></div>
+<div id="mk-account"></div>
+</aside>
+</div>
+<button class="mfab" id="mfab"></button>
 </section>
 
 <section id="pagina-daghappen" class="pagina">
@@ -265,12 +347,52 @@ footer button{font:inherit;background:none;border:0;color:#51635c;text-decoratio
 <label>E-mailadres</label><input id="amail" type="email" autocomplete="username">
 <label>Wachtwoord</label><input id="awacht" type="password" autocomplete="current-password">
 <button class="knop hoofd" style="width:100%" id="inloggen">Inloggen</button><p id="inlogfout" class="klein"></p></div>
+<div class="kaart" id="geenbeheer" style="display:none"><h2>Beheer</h2><p>Je bent ingelogd, maar dit account is geen beheerder.</p><button class="knop zacht" id="uitloggen2">Uitloggen</button></div>
 <div id="beheer" style="display:none">
 <div class="kaart"><div class="rij"><span id="wieben"></span><button id="uitloggen">Uitloggen</button></div></div>
 <div class="kaart"><h2>Doorgegeven prijzen</h2><p class="sub">Controleer en keur goed (✔) of weiger (✖).</p><div id="voorstellen"></div></div>
 <div class="kaart"><h2>Snel invoeren</h2><p class="sub">Kies een supermarkt en vul alle prijzen in die je hebt gezien. Lege vakjes worden overgeslagen. Alles wat je invult krijgt de datum van vandaag.</p>
 <select id="swinkel"></select><div id="snel"></div>
 <div class="knoppen"><button class="knop hoofd" id="snelopslaan">Alles opslaan</button></div></div>
+<div class="kaart" id="av"><h2>Catalogus en prijzen (nieuw)</h2>
+<p class="sub">Dit is het nieuwe systeem achter het winkelmandje. Het gebruikt eigen collecties en raakt de oude prijzen niet aan.</p>
+<p id="av-info" class="klein"></p>
+<div class="knoppen"><button class="knop zacht" id="av-import">Starter-catalogus importeren</button><a class="knop zacht" href="?test=1" style="text-align:center;text-decoration:none;color:inherit">Open testomgeving</a></div>
+<details><summary>Supermarkten</summary>
+<div class="opsl"><input id="av-wnaam" type="text" maxlength="40" placeholder="Naam van de supermarkt" aria-label="Naam van de supermarkt"><button class="knop hoofd" id="av-wvoeg">Toevoegen</button></div><div id="av-wlijst"></div></details>
+<details><summary>Producten</summary>
+<input id="av-pid" type="hidden">
+<label for="av-pnaam">Naam</label><input id="av-pnaam" type="text" maxlength="60">
+<label for="av-pmerk">Merk (leeg voor algemeen of huismerk)</label><input id="av-pmerk" type="text" maxlength="40">
+<label for="av-pcat">Categorie</label><input id="av-pcat" type="text" list="av-cats" maxlength="40"><datalist id="av-cats"></datalist>
+<label for="av-pemoji">Emoji</label><input id="av-pemoji" type="text" maxlength="4">
+<label for="av-peenh">Eenheid</label><select id="av-peenh"><option value="g">gram</option><option value="ml">milliliter</option><option value="stuk">stuks</option></select>
+<label for="av-ppak">Pakgrootte (in gram, milliliter of stuks)</label><input id="av-ppak" type="number" min="1" max="100000" step="1">
+<label for="av-palg">Groep voor vergelijkbare producten</label><input id="av-palg" type="text" list="av-algs" maxlength="40"><datalist id="av-algs"></datalist>
+<div class="knoppen"><button class="knop hoofd" id="av-psave">Opslaan</button><button class="knop zacht" id="av-preset">Leegmaken</button></div>
+<div id="av-plijst"></div></details>
+<details><summary>Prijzen invoeren</summary>
+<label for="av-pwinkel">Supermarkt</label><select id="av-pwinkel"></select>
+<label for="av-pbron">Bron van deze prijzen</label><select id="av-pbron"><option value="schap">Prijs in de winkel (schap)</option><option value="kassabon">Kassabon</option><option value="website supermarkt">Website van de supermarkt</option><option value="foto">Foto</option><option value="beheerder">Beheerder</option></select>
+<p class="klein">Vul de prijs in dollars in, bijvoorbeeld 3,50. Lege vakjes worden overgeslagen. Alles wat je invult krijgt de controledatum van vandaag.</p>
+<div id="av-pgrid"></div>
+<div class="knoppen"><button class="knop hoofd" id="av-popslaan">Alles opslaan</button></div></details>
+<details><summary>Aanbiedingen</summary>
+<label for="av-aprod">Product</label><select id="av-aprod"></select>
+<label for="av-awinkel">Supermarkt</label><select id="av-awinkel"></select>
+<label for="av-aprijs">Aanbiedingsprijs in dollars</label><input id="av-aprijs" type="text" inputmode="decimal" placeholder="2,79">
+<label for="av-avan">Geldig vanaf</label><input id="av-avan" type="date">
+<label for="av-atot">Geldig tot en met</label><input id="av-atot" type="date">
+<label for="av-abron">Bron</label><select id="av-abron"><option value="folder">Folder</option><option value="schap">Schap in de winkel</option><option value="website supermarkt">Website van de supermarkt</option><option value="beheerder">Beheerder</option></select>
+<div class="knoppen"><button class="knop hoofd" id="av-avoeg">Aanbieding toevoegen</button></div>
+<div id="av-alijst"></div></details>
+<details><summary>Prijzen doorgegeven door bezoekers</summary><div id="av-voorstellen"></div></details>
+<details><summary>Oude prijzen migreren</summary>
+<p class="klein">Kopieert prijzen uit het oude systeem (collectie "prijzen") naar het nieuwe model. Er gebeurt niets voordat je bevestigt, en de oude prijzen blijven bestaan. Dit werkt voor producten uit de starter-catalogus.</p>
+<div class="knoppen"><button class="knop zacht" id="av-mcheck">Controleer wat er gemigreerd zou worden</button></div>
+<div id="av-minfo"></div>
+<div class="knoppen"><button class="knop hoofd" id="av-mdoe" hidden>Migreer nu</button></div></details>
+</div>
 <div class="kaart"><h2>Daghappen</h2><p class="sub">Voeg de daghap van een restaurant toe. Hij staat op de gekozen datum in de app.</p>
 <label>Restaurant</label><input id="dr" type="text" maxlength="60">
 <label>Gerecht</label><input id="dg" type="text" maxlength="80">
@@ -297,6 +419,8 @@ footer button{font:inherit;background:none;border:0;color:#51635c;text-decoratio
 <button data-p="daghappen" onclick="toonPagina('daghappen')"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg><span data-i="bn_dagh">Daghappen</span></button>
 </div>
 
+<dialog id="pdlg" aria-labelledby="pdlg-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -530,6 +654,7 @@ b.classList.toggle("actief",a);
 if(a)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
 });
 window.scrollTo(0,0);
+$("hoofd").classList.toggle("breed",n==="mandje");
 $("hoofd").focus({preventScroll:true});
 };
 window.startWeek=()=>{stap=0;inResultaat=false;toonStap();toonPagina("planner")};
@@ -706,45 +831,502 @@ if($("deelmenu"))$("deelmenu").onclick=()=>deel("🦩 Bonaire Prijschecker – "
 window.scrollTo(0,0);
 }
 
-// ---------- Mandje ----------
-const fmtN=n=>n%1?String(n).replace(".",","):String(n);
-function toonMandTegels(){
-$("mandtegels").innerHTML=P.map(p=>{
-const n=S.mand[p.naam]||0;
-return`<div class="tegel${n?" aan":""}" data-n="${esc(p.naam)}"><div class="plaat">${p.emoji}</div><div class="naam">${tp(p)}<br><small>${te(p)}</small></div><div class="teller"><button data-d="-1" aria-label="−">−</button><b>${fmtN(n)}</b><button data-d="1" aria-label="+">+</button></div></div>`;
-}).join("");
-$("mandtegels").querySelectorAll(".tegel").forEach(el=>{
-const p=prod(el.dataset.n),stp=p.los?.5:1;
-el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-const nw=Math.max(0,Math.round(((S.mand[p.naam]||0)+(+b.dataset.d)*stp)*10)/10);
-S.mand[p.naam]=nw;
-el.querySelector("b").textContent=fmtN(nw);
-el.classList.toggle("aan",nw>0);
+// ---------- Winkelmandje vergelijken (project 02) ----------
+// Testmodus: open de site met ?test=1. Er worden dan alleen demo-gegevens uit de browser gebruikt
+// en er wordt niets naar Firestore geschreven.
+const TEST=new URLSearchParams(location.search).get("test")==="1";
+Object.assign(T.nl,{
+v2_titel:"Winkelmandje vergelijken",v2_test:"TESTGEGEVENS: dit zijn geen echte prijzen. Er wordt niets in de database opgeslagen.",
+v2_zoek:"Zoek een product",v2_zoek_ph:"Bijvoorbeeld melk of rijst",v2_cat:"Categorieën",v2_alle:"Alle",v2_filters:"Filters",
+v2_metprijs:"Alleen producten met prijs",v2_aanbod:"Alleen aanbiedingen",v2_winkel:"Supermarkt",v2_allewinkels:"Alle supermarkten",
+v2_sort:"Sorteren",v2_s_naam:"Naam",v2_s_prijs:"Laagste prijs",v2_s_eenh:"Laagste eenheidsprijs",v2_producten:"producten",
+v2_leeg_cat:"De productcatalogus is nog leeg. De beheerder kan hem vullen via Beheer.",v2_geen_res:"Geen producten gevonden.",
+v2_nog_geen:"Nog geen prijs",v2_toevoegen:"In mandje",v2_details:"Details",v2_bij:"bij",v2_aanbieding:"Aanbieding",v2_tm:"t/m",v2_oud:"⚠ oud",
+v2_mandje:"Winkelmandje",v2_mand_leeg:"Je mandje is leeg. Voeg producten toe.",v2_onbekend:"Product niet meer beschikbaar",
+v2_exact:"Dit product",v2_algemeen:"Of vergelijkbaar",v2_modus:"Soort vergelijking",v2_verwijder:"Verwijder",v2_aantal:"Aantal",
+v2_budget:"Budget in dollars",v2_budget_ph:"Bijvoorbeeld 50",v2_budget_fout:"Vul een geldig bedrag in, bijvoorbeeld 50 of 49,95.",
+v2_totalen:"Totaal per supermarkt",v2_volledig:"Alle prijzen bekend",v2_onvolledig:"Onvolledig",v2_ontbreekt:"geen prijs voor",
+v2_onv_noot:"* Onvolledig: er ontbreken prijzen, dus dit totaal is niet te vergelijken.",
+v2_goedkoopste_w:"Goedkoopste complete winkelmand",v2_goedkoopste_c:"Goedkoopste combinatie van supermarkten",
+v2_geen_complete:"Geen enkele supermarkt heeft voor alle producten een prijs.",v2_combi_onv:"Voor deze producten is nergens een prijs bekend:",
+v2_besparing:"Je bespaart {x} ten opzichte van de goedkoopste complete winkelmand.",v2_geen_besparing:"Dit kost evenveel als de goedkoopste complete winkelmand.",
+v2_winkels_n:"{n} supermarkt(en)",v2_kopieer:"Kopieer lijst",v2_gekopieerd:"Lijst gekopieerd.",v2_kopieer_fout:"Kopiëren lukt niet. Selecteer de tekst zelf.",
+v2_opslaan:"Mandje opslaan",v2_opslaan_k:"Opslaan",v2_naam_ph:"Naam van het mandje",v2_opgeslagen:"Opgeslagen mandjes",
+v2_laad:"Laden",v2_wis:"Verwijder",v2_geen_opgeslagen:"Nog geen opgeslagen mandjes.",v2_opgeslagen_ok:"Mandje opgeslagen.",v2_leeg_opslaan:"Je mandje is leeg.",
+v2_binnen_budget:"Binnen budget, nog {x} over.",v2_boven_budget:"{x} boven je budget.",v2_terug:"← Terug naar producten",v2_naar_mand:"Winkelmandje ({n})",
+v2_alternatief:"alternatief",v2_pak:"Pak",v2_eenh:"Eenheidsprijs",v2_regulier:"Regulier",v2_bron:"Bron",v2_gecontroleerd:"Gecontroleerd",
+v2_historie:"Prijshistorie",v2_geen_hist:"Nog geen geschiedenis.",v2_doorgeven:"Prijs doorgeven",v2_doorgeef_ok:"Bedankt! Je prijs wordt gecontroleerd.",
+v2_doorgeef_test:"Testmodus: er is niets verstuurd.",v2_doorgeef_fout:"Doorgeven mislukt.",v2_prijs_fout:"Vul een prijs in, bijvoorbeeld 3,50.",
+v2_sluiten:"Sluiten",v2_toegevoegd:"Toegevoegd aan je mandje.",v2_account:"Account",
+v2_account_uitleg:"Log in om je mandjes in je account te bewaren. Zonder account blijven ze op dit apparaat.",
+v2_email:"E-mailadres",v2_wachtwoord:"Wachtwoord",v2_inloggen:"Inloggen",v2_registreren:"Account maken",v2_uitloggen:"Uitloggen",
+v2_vergeten:"Wachtwoord vergeten",v2_ingelogd:"Ingelogd als",v2_acc_fout:"Dat lukte niet. Controleer je gegevens. Een wachtwoord heeft minstens 6 tekens.",
+v2_reset_ok:"Als dit adres bekend is, ontvang je een e-mail.",v2_vul_mail:"Vul eerst je e-mailadres in.",v2_geen_acc:"Accounts werken alleen met een verbinding en niet in de testmodus.",
+v2_oudwaarschuwing:"Sommige prijzen zijn ouder dan 3 weken.",v2_prijsinfo:"Prijzen zijn exact zoals ze zijn ingevoerd. Controleer in de winkel."
 });
-});
+
+// ==== PRIJSLOGICA START ====
+const MAX_CENTEN=100000;
+const norm=s=>String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+// Zet een ingevoerd bedrag ("3,50", "3.5", "12") om naar gehele centen, zonder kommagetallen te gebruiken
+function parseCenten(inv,max){
+const m=String(inv==null?"":inv).trim().replace(",",".").match(/^(\d{1,5})(?:\.(\d{1,2}))?$/);
+if(!m)return null;
+const c=parseInt(m[1],10)*100+(m[2]?parseInt((m[2]+"0").slice(0,2),10):0);
+return c>0&&c<=(max||MAX_CENTEN)?c:null;
 }
-$("berekenmand").onclick=()=>{
-const items=Object.entries(S.mand).filter(([,n])=>n>0);
-const uit=$("mandresultaat");
-if(!items.length){uit.innerHTML=`<div class="kaart waarschuwing">${t("m_leeg")}</div>`;return}
-const rijen=winkels.map(w=>{
-let tot=0,gesch=0,oud=false;
-const regels=items.map(([n,aantal])=>{const p=prijsVan(n,w.n);tot+=p.prijs*aantal;if(p.geschat)gesch++;if(p.oud)oud=true;return{n,aantal,p}});
-return{w:w.n,tot,gesch,oud,regels};
-}).sort((a,b)=>a.tot-b.tot);
-let h="";
-rijen.forEach((r,i)=>{
-const regels=r.regels.map(x=>{const pr=prod(x.n);return`<li>${fmtN(x.aantal)}× ${tp(pr)} (${te(pr)}): ${x.p.geschat?"(":""}$${(x.p.prijs*x.aantal).toFixed(2)}${x.p.geschat?")":""}</li>`}).join("");
-h+=`<div class="kaart${i==0?" winnaar":""}"><h2>${i==0?"🏆 ":""}${esc(r.w)}</h2><div class="kosten">$${r.tot.toFixed(2)}</div>
-${i==0?`<small>${t("m_goedkoopst")}</small><br>`:""}${r.gesch?`<small>${t("m_geschat",{n:r.gesch})}</small><br>`:""}${r.oud?`<small class="oud">${t("r_oud")}</small>`:""}
-<details><summary>›</summary><ul>${regels}</ul></details></div>`;
+const fmtC=c=>{const neg=c<0,a=Math.abs(c);return(neg?"-":"")+"$"+Math.floor(a/100)+"."+String(a%100).padStart(2,"0")};
+const fmtGetal=x=>String(x).replace(".",",");
+function fmtPak(e,g){
+if(e==="g")return g>=1000?fmtGetal(g/1000)+" kg":g+" g";
+if(e==="ml")return g>=1000?fmtGetal(g/1000)+" L":g+" ml";
+return g+(g===1?" stuk":" stuks");
+}
+// Eenheidsprijs: per kg, per liter of per stuk (alleen om te vergelijken, nooit om mee te rekenen)
+function eenheidsprijs(p,prijsC){
+if(p.eenheid==="g")return{waarde:prijsC*1000/p.pakGrootte,per:"kg"};
+if(p.eenheid==="ml")return{waarde:prijsC*1000/p.pakGrootte,per:"L"};
+return{waarde:prijsC/p.pakGrootte,per:"stuk"};
+}
+const fmtEenh=e=>fmtC(Math.round(e.waarde))+" / "+e.per;
+const datumKort=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8,10)+"-"+d.slice(5,7):"";
+// Een aanbieding telt alleen mee op de dagen van geldigVan tot en met geldigTot (datums als JJJJ-MM-DD)
+function geldigeAanbieding(a,vandaag){
+return !!a&&Number.isInteger(a.prijsCenten)&&a.prijsCenten>0&&a.prijsCenten<=MAX_CENTEN&&typeof a.geldigVan==="string"&&typeof a.geldigTot==="string"&&a.geldigVan<=vandaag&&vandaag<=a.geldigTot;
+}
+// De actuele prijs is de laagste geldige prijs: de gewone prijs of een geldige aanbieding. Geen prijs = null (nooit een schatting).
+function actuelePrijs(ctx,productId,winkelId){
+const reg=ctx.prijzen[productId+"|"+winkelId];
+let best=null;
+if(reg&&Number.isInteger(reg.prijsCenten)&&reg.prijsCenten>0)best={prijsCenten:reg.prijsCenten,type:"regulier",bron:reg.bron||"",gecontroleerdOp:reg.gecontroleerdOp||"",reguliereCenten:reg.prijsCenten};
+for(const a of ctx.aanbiedingen){
+if(a.productId!==productId||a.winkelId!==winkelId||!geldigeAanbieding(a,ctx.vandaag))continue;
+if(!best||a.prijsCenten<best.prijsCenten)best={prijsCenten:a.prijsCenten,type:"aanbieding",bron:a.bron||"",gecontroleerdOp:a.gecontroleerdOp||"",geldigTot:a.geldigTot,reguliereCenten:reg&&reg.prijsCenten>0?reg.prijsCenten:null};
+}
+return best;
+}
+// Alle producten die als algemeen alternatief gelden: zelfde algemeenId en dezelfde eenheid
+function groep(ctx,p){
+if(!p.algemeenId)return[p];
+return ctx.producten.filter(x=>x.algemeenId===p.algemeenId&&x.eenheid===p.eenheid).sort((a,b)=>a.id<b.id?-1:1);
+}
+// Kosten van één mandregel bij één supermarkt. Bij "algemeen" wordt de benodigde hoeveelheid omgerekend naar
+// hele verpakkingen van elk alternatief en wint het laagste totaalbedrag. null = geen prijs bekend.
+function regelBijWinkel(ctx,regel,winkelId){
+const prod=ctx.producten.find(p=>p.id===regel.productId);
+if(!prod)return null;
+const vereist=regel.aantal*prod.pakGrootte;
+const kandidaten=regel.modus==="algemeen"?groep(ctx,prod):[prod];
+let best=null;
+for(const k of kandidaten){
+const ap=actuelePrijs(ctx,k.id,winkelId);
+if(!ap)continue;
+const packs=k.id===prod.id?regel.aantal:Math.ceil(vereist/k.pakGrootte);
+const totaal=packs*ap.prijsCenten;
+if(!best||totaal<best.totaalCenten||(totaal===best.totaalCenten&&k.id===prod.id&&best.product.id!==prod.id))
+best={product:k,packs,prijs:ap,totaalCenten:totaal,gekozenAlternatief:k.id!==prod.id};
+}
+return best;
+}
+// Vergelijkt het hele mandje: totaal per supermarkt, de goedkoopste complete winkelmand en,
+// los daarvan, de goedkoopste combinatie waarbij elk product bij de goedkoopste supermarkt wordt gekocht.
+function vergelijkMand(ctx,regels){
+const perWinkel=ctx.winkels.map(w=>{
+const items=regels.map(r=>({regel:r,res:regelBijWinkel(ctx,r,w.id)}));
+const ontbreekt=items.filter(i=>!i.res).map(i=>i.regel);
+const totaalCenten=items.reduce((s,i)=>s+(i.res?i.res.totaalCenten:0),0);
+return{winkel:w,items,ontbreekt,volledig:regels.length>0&&ontbreekt.length===0,totaalCenten};
 });
-const verschil=rijen[rijen.length-1].tot-rijen[0].tot;
-if(rijen.length>1&&verschil>0.005)h=`<div class="winkelkeuze">${t("m_bespaar",{x:verschil.toFixed(2)})}</div>`+h;
-h+=`<div class="knoppen"><button class="knop zacht" id="deelmand">📲 ${t("m_deel")}</button></div>`;
-uit.innerHTML=h;
-$("deelmand").onclick=()=>deel("🛒 "+t("m_titel")+": "+rijen[0].w+" $"+rijen[0].tot.toFixed(2)+". "+location.href);
+const volledige=perWinkel.filter(x=>x.volledig).sort((a,b)=>a.totaalCenten-b.totaalCenten||String(a.winkel.naam).localeCompare(String(b.winkel.naam)));
+const goedkoopsteWinkel=volledige[0]||null;
+const voorkeur=goedkoopsteWinkel?goedkoopsteWinkel.winkel.id:null;
+const cRegels=[],cOntbreekt=[];let cTotaal=0;
+regels.forEach((r,idx)=>{
+let best=null;
+perWinkel.forEach(pw=>{
+const res=pw.items[idx].res;
+if(!res)return;
+if(!best||res.totaalCenten<best.res.totaalCenten||(res.totaalCenten===best.res.totaalCenten&&pw.winkel.id===voorkeur&&best.winkel.id!==voorkeur))
+best={winkel:pw.winkel,res,regel:r};
+});
+if(best){cRegels.push(best);cTotaal+=best.res.totaalCenten}else cOntbreekt.push(r);
+});
+const combinatie={regels:cRegels,ontbreekt:cOntbreekt,volledig:regels.length>0&&cOntbreekt.length===0,totaalCenten:cTotaal,aantalWinkels:new Set(cRegels.map(c=>c.winkel.id)).size};
+const besparingCenten=goedkoopsteWinkel&&combinatie.volledig?goedkoopsteWinkel.totaalCenten-combinatie.totaalCenten:null;
+return{perWinkel,goedkoopsteWinkel,combinatie,besparingCenten};
+}
+function productPrijsInfo(ctx,p,winkelId){
+let best=null;
+for(const w of ctx.winkels){
+if(winkelId&&w.id!==winkelId)continue;
+const ap=actuelePrijs(ctx,p.id,w.id);
+if(ap&&(!best||ap.prijsCenten<best.prijs.prijsCenten))best={winkel:w,prijs:ap};
+}
+return best;
+}
+const heeftAanbod=(ctx,p,winkelId)=>ctx.aanbiedingen.some(a=>a.productId===p.id&&(!winkelId||a.winkelId===winkelId)&&geldigeAanbieding(a,ctx.vandaag));
+function filterProducten(ctx,f){
+const tokens=norm(f.q).split(/\s+/).filter(Boolean);
+let lijst=ctx.producten.filter(p=>{
+if(f.categorie&&p.categorie!==f.categorie)return false;
+if(tokens.length){const h=norm([p.naam,p.merk,p.categorie,p.algemeenId].join(" "));if(!tokens.every(x=>h.includes(x)))return false}
+return true;
+}).map(p=>({p,info:productPrijsInfo(ctx,p,f.winkelId)}));
+if(f.metPrijs)lijst=lijst.filter(x=>x.info);
+if(f.aanbod)lijst=lijst.filter(x=>heeftAanbod(ctx,x.p,f.winkelId));
+const naam=(a,b)=>String(a.p.naam+a.p.merk).localeCompare(String(b.p.naam+b.p.merk),"nl")||a.p.pakGrootte-b.p.pakGrootte;
+if(f.sort==="prijs")lijst.sort((a,b)=>(a.info?a.info.prijs.prijsCenten:Infinity)-(b.info?b.info.prijs.prijsCenten:Infinity)||naam(a,b));
+else if(f.sort==="eenheid"){
+const e=x=>x.info?eenheidsprijs(x.p,x.info.prijs.prijsCenten):null;
+lijst.sort((a,b)=>{const ea=e(a),eb=e(b);if(!ea&&!eb)return naam(a,b);if(!ea)return 1;if(!eb)return -1;return String(ea.per).localeCompare(eb.per)||ea.waarde-eb.waarde||naam(a,b)});
+}else lijst.sort(naam);
+return lijst;
+}
+const prodNaam=p=>p.naam+(p.merk?" "+p.merk:"");
+const itemTekst=it=>`${it.res.packs}× ${prodNaam(it.res.product)} (${fmtPak(it.res.product.eenheid,it.res.product.pakGrootte)}) – ${fmtC(it.res.totaalCenten)}`;
+function lijstTekst(titel,groepen,totaalC,budgetC,noten){
+const r=["Bonaire Prijschecker – "+titel];
+groepen.forEach(g=>{r.push("",String(g.naam).toUpperCase());g.regels.forEach(x=>r.push("- "+x))});
+r.push("","Totaal: "+fmtC(totaalC));
+if(budgetC!=null)r.push(budgetC>=totaalC?`Budget ${fmtC(budgetC)}: nog ${fmtC(budgetC-totaalC)} over`:`Budget ${fmtC(budgetC)}: ${fmtC(totaalC-budgetC)} boven budget`);
+(noten||[]).forEach(n=>r.push(n));
+return r.join("\n");
+}
+function addDagen(d,n){const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+// Demo-gegevens, alleen voor de testmodus. Dit zijn geen echte prijzen en ze worden nooit in Firestore opgeslagen.
+function maakTestdata(v){
+const sm=[["van-den-tweel","Van den Tweel"],["bondigro","BonDiGro"],["warehouse","Warehouse"]].map((w,i)=>({id:w[0],naam:w[1],actief:true,volgorde:i}));
+const pr=(id,naam,merk,emoji,cat,eenh,pak,alg)=>({id,naam,merk,emoji,categorie:cat,eenheid:eenh,pakGrootte:pak,algemeenId:alg||"",actief:true});
+const producten=[
+pr("melk-campina-1l","Melk","Campina","🥛","Zuivel en eieren","ml",1000,"melk"),
+pr("melk-huismerk-1l","Melk","Huismerk","🥛","Zuivel en eieren","ml",1000,"melk"),
+pr("melk-huismerk-500","Melk","Huismerk","🥛","Zuivel en eieren","ml",500,"melk"),
+pr("eieren-12","Eieren","","🥚","Zuivel en eieren","stuk",12,"eieren"),
+pr("eieren-6","Eieren","","🥚","Zuivel en eieren","stuk",6,"eieren"),
+pr("kaas-500","Kaas","","🧀","Zuivel en eieren","g",500,""),
+pr("brood","Brood","","🍞","Brood en ontbijt","stuk",1,"brood"),
+pr("rijst-1kg","Rijst","","🍚","Houdbaar","g",1000,"rijst"),
+pr("rijst-500","Rijst","","🍚","Houdbaar","g",500,"rijst"),
+pr("pasta-500","Pasta","","🍝","Houdbaar","g",500,""),
+pr("olie-1l","Olie","","🫒","Houdbaar","ml",1000,""),
+pr("koffie-250","Koffie","","☕","Dranken","g",250,""),
+pr("water-1-5l","Water","","💧","Dranken","ml",1500,""),
+pr("kip-1kg","Kip","","🍗","Vlees en vis","g",1000,""),
+pr("bananen-1kg","Bananen","","🍌","Groente en fruit","g",1000,""),
+pr("tomaten-1kg","Tomaten","","🍅","Groente en fruit","g",1000,""),
+pr("toiletpapier","Toiletpapier","","🧻","Huishouden","stuk",1,"")];
+// centen per supermarkt in de volgorde van sm; 0 = geen prijs bekend
+const cent={"melk-campina-1l":[349,329,339],"melk-huismerk-1l":[299,0,289],"melk-huismerk-500":[169,159,0],"eieren-12":[549,525,499],"eieren-6":[299,0,279],
+"kaas-500":[899,949,879],"brood":[399,379,359],"rijst-1kg":[349,329,319],"rijst-500":[189,179,0],"pasta-500":[229,249,219],"olie-1l":[549,529,499],
+"koffie-250":[599,0,579],"water-1-5l":[149,139,129],"kip-1kg":[849,899,0],"bananen-1kg":[329,299,0],"tomaten-1kg":[449,0,419],"toiletpapier":[699,679,649]};
+const prijzen={};
+Object.entries(cent).forEach(([pid,rij])=>rij.forEach((c,i)=>{
+if(!c)return;
+const oud=pid==="water-1-5l"&&sm[i].id==="warehouse";
+prijzen[pid+"|"+sm[i].id]={productId:pid,winkelId:sm[i].id,prijsCenten:c,bron:"testdata",gecontroleerdOp:addDagen(v,oud?-40:-2)};
+}));
+const aanb=(productId,winkelId,prijsCenten,van,tot)=>({id:"t-"+productId+"-"+winkelId,productId,winkelId,prijsCenten,geldigVan:addDagen(v,van),geldigTot:addDagen(v,tot),bron:"testdata",gecontroleerdOp:addDagen(v,-1)});
+const aanbiedingen=[
+aanb("melk-campina-1l","bondigro",279,-1,6),   // geldig
+aanb("kip-1kg","van-den-tweel",699,0,0),        // geldig, alleen vandaag
+aanb("rijst-1kg","warehouse",199,-10,-1),       // verlopen
+aanb("brood","van-den-tweel",199,3,9)];         // nog niet begonnen
+const historie=[
+{productId:"melk-campina-1l",winkelId:"bondigro",prijsCenten:349,bron:"testdata",gecontroleerdOp:addDagen(v,-30)},
+{productId:"melk-campina-1l",winkelId:"bondigro",prijsCenten:329,bron:"testdata",gecontroleerdOp:addDagen(v,-2)},
+{productId:"melk-campina-1l",winkelId:"van-den-tweel",prijsCenten:339,bron:"testdata",gecontroleerdOp:addDagen(v,-30)},
+{productId:"melk-campina-1l",winkelId:"van-den-tweel",prijsCenten:349,bron:"testdata",gecontroleerdOp:addDagen(v,-2)}];
+return{supermarkten:sm,producten,prijzen,aanbiedingen,historie};
+}
+// ==== PRIJSLOGICA EIND ====
+
+// ---------- Gegevens laden ----------
+const UI={q:"",cat:"",metPrijs:false,aanbod:false,winkel:"",sort:"naam",scherm:"catalogus"};
+const V={supermarkten:[],producten:[],prijzen:{},aanbiedingen:[],historie:[],voorstellen:[]};
+const STANDAARD_WINKELS=[{id:"van-den-tweel",naam:"Van den Tweel"},{id:"bondigro",naam:"BonDiGro"},{id:"warehouse",naam:"Warehouse"}];
+let huidigeGebruiker=null,isAdmin=false,opgeslagen=[],stopMandjes=null,stopVoorstellenV2=null,kopieerTekst={};
+const MK=TEST?"mandActief_test":"mandActief",LK=TEST?"mandjesLokaal_test":"mandjesLokaal";
+const schoonRegels=a=>(Array.isArray(a)?a:[]).filter(r=>r&&typeof r.productId==="string"&&Number.isInteger(r.aantal)&&r.aantal>=1&&r.aantal<=99).map(r=>({productId:r.productId,aantal:r.aantal,modus:r.modus==="algemeen"?"algemeen":"exact"}));
+let mand={regels:[],budgetCenten:null};
+try{const m=JSON.parse(lees(MK)||"null");if(m){mand.regels=schoonRegels(m.regels);mand.budgetCenten=Number.isInteger(m.budgetCenten)&&m.budgetCenten>=0?m.budgetCenten:null}}catch(e){}
+const bewaarMand=()=>bewaar(MK,JSON.stringify(mand));
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
+
+function bouwCtx(){
+const w=V.supermarkten.filter(x=>x.actief!==false).sort((a,b)=>(a.volgorde||0)-(b.volgorde||0)||String(a.naam).localeCompare(String(b.naam)));
+return{winkels:w.length?w:STANDAARD_WINKELS,producten:V.producten.filter(p=>p.actief!==false),prijzen:V.prijzen,aanbiedingen:V.aanbiedingen,vandaag:vandaag()};
+}
+const gebr=(ctx,id)=>ctx.producten.find(p=>p.id===id);
+const schoonProduct=(id,d)=>d&&typeof d.naam==="string"&&["g","ml","stuk"].includes(d.eenheid)&&Number.isInteger(d.pakGrootte)&&d.pakGrootte>0?{id,naam:d.naam,merk:d.merk||"",emoji:d.emoji||"🛒",categorie:d.categorie||"Overig",eenheid:d.eenheid,pakGrootte:d.pakGrootte,algemeenId:d.algemeenId||"",actief:d.actief!==false}:null;
+const schoonPrijs=d=>d&&typeof d.productId==="string"&&typeof d.winkelId==="string"&&Number.isInteger(d.prijsCenten)&&d.prijsCenten>0&&d.prijsCenten<=MAX_CENTEN?d:null;
+
+function laadV2(){
+if(TEST){const d=maakTestdata(vandaag());Object.assign(V,d);return}
+try{const c=JSON.parse(lees("v2cache")||"null");if(c){V.supermarkten=c.s||[];V.producten=c.p||[];V.prijzen=c.pr||{};V.aanbiedingen=c.a||[]}}catch(e){}
+if(!db)return;
+const ververs=()=>{bewaar("v2cache",JSON.stringify({s:V.supermarkten,p:V.producten,pr:V.prijzen,a:V.aanbiedingen}));renderMandjeV2();renderAdminV2()};
+F.onSnapshot(F.collection(db,"supermarkten"),s=>{V.supermarkten=[];s.forEach(d=>{const x=d.data();if(typeof x.naam==="string")V.supermarkten.push({id:d.id,naam:x.naam,actief:x.actief!==false,volgorde:Number.isInteger(x.volgorde)?x.volgorde:0})});ververs()},()=>{});
+F.onSnapshot(F.collection(db,"producten"),s=>{V.producten=[];s.forEach(d=>{const p=schoonProduct(d.id,d.data());if(p)V.producten.push(p)});ververs()},()=>{});
+F.onSnapshot(F.collection(db,"winkelprijzen"),s=>{V.prijzen={};s.forEach(d=>{const x=schoonPrijs(d.data());if(x)V.prijzen[x.productId+"|"+x.winkelId]=x});ververs()},()=>{});
+F.onSnapshot(F.collection(db,"aanbiedingen"),s=>{V.aanbiedingen=[];s.forEach(d=>{const x=schoonPrijs(d.data());if(x&&typeof x.geldigVan==="string"&&typeof x.geldigTot==="string")V.aanbiedingen.push({id:d.id,...x})});ververs()},()=>{});
+}
+
+// ---------- Weergave ----------
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("zicht");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("zicht"),2400)}
+function renderFilters(){
+const ctx=bouwCtx();
+const cats=[...new Set(ctx.producten.map(p=>p.categorie).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
+$("mk-cats").innerHTML=[["",t("v2_alle")],...cats.map(c=>[c,c])].map(([v,l])=>`<button class="chip${UI.cat===v?" aan":""}" data-act="cat" data-v="${esc(v)}" aria-pressed="${UI.cat===v}">${esc(l)}</button>`).join("");
+const sel=$("mk-winkel");
+sel.innerHTML=`<option value="">${t("v2_allewinkels")}</option>`+ctx.winkels.map(w=>`<option value="${esc(w.id)}">${esc(w.naam)}</option>`).join("");
+sel.value=ctx.winkels.some(w=>w.id===UI.winkel)?UI.winkel:"";UI.winkel=sel.value;
+}
+function kaartHtml(p,info){
+let prijs=`<div class="leeg">${t("v2_nog_geen")}</div>`;
+if(info){
+const a=info.prijs,e=eenheidsprijs(p,a.prijsCenten);
+prijs=`<div class="pp">${fmtC(a.prijsCenten)}</div><small class="eh">${fmtEenh(e)}</small><small>${t("v2_bij")} ${esc(info.winkel.naam)}</small>`
++(a.type==="aanbieding"?`<span class="tag acc">${t("v2_aanbieding")} ${t("v2_tm")} ${datumKort(a.geldigTot)}</span>`:"")
++(a.gecontroleerdOp&&isOud(a.gecontroleerdOp)?`<span class="tag oudtag">${t("v2_oud")}</span>`:"");
+}
+return`<article class="prod"><div class="pe" aria-hidden="true">${esc(p.emoji)}</div><div class="pn"><b>${esc(prodNaam(p))}</b><small>${esc(p.categorie)} · ${fmtPak(p.eenheid,p.pakGrootte)}</small></div>${prijs}<div class="pa"><button class="knop hoofd" data-act="add" data-id="${esc(p.id)}">${t("v2_toevoegen")}</button><button class="knop zacht" data-act="detail" data-id="${esc(p.id)}">${t("v2_details")}</button></div></article>`;
+}
+function renderCatalogus(){
+const ctx=bouwCtx();
+const lijst=filterProducten(ctx,{q:UI.q,categorie:UI.cat,metPrijs:UI.metPrijs,aanbod:UI.aanbod,winkelId:UI.winkel,sort:UI.sort});
+$("mk-teller").textContent=lijst.length+" "+t("v2_producten");
+if(!ctx.producten.length){$("mk-lijst").innerHTML=`<div class="kaart">${t("v2_leeg_cat")}</div>`;return}
+$("mk-lijst").innerHTML=lijst.map(x=>kaartHtml(x.p,x.info)).join("")||`<div class="kaart">${t("v2_geen_res")}</div>`;
+}
+function regelHtml(r,i,ctx){
+const p=gebr(ctx,r.productId);
+if(!p)return`<div class="mrij"><div class="mn">${t("v2_onbekend")}</div><span></span><button class="icoon" data-act="del" data-i="${i}" aria-label="${t("v2_verwijder")}">✕</button></div>`;
+const kanAlg=groep(ctx,p).length>1;
+return`<div class="mrij"><div class="mn"><b>${esc(prodNaam(p))}</b><small>${fmtPak(p.eenheid,p.pakGrootte)}</small>${kanAlg?`<div class="modus" role="group" aria-label="${t("v2_modus")}"><button data-act="modus" data-i="${i}" data-v="exact" aria-pressed="${r.modus==="exact"}">${t("v2_exact")}</button><button data-act="modus" data-i="${i}" data-v="algemeen" aria-pressed="${r.modus==="algemeen"}">${t("v2_algemeen")}</button></div>`:""}</div>
+<div class="stap"><button data-act="min" data-i="${i}" aria-label="${t("v2_aantal")} −">−</button><b>${r.aantal}</b><button data-act="plus" data-i="${i}" aria-label="${t("v2_aantal")} +">+</button></div>
+<button class="icoon" data-act="del" data-i="${i}" aria-label="${t("v2_verwijder")} ${esc(prodNaam(p))}">✕</button></div>`;
+}
+const itemLi=it=>{
+const r=it.res,p=r.product;
+return`<li>${r.packs}× ${esc(prodNaam(p))} <small>${fmtPak(p.eenheid,p.pakGrootte)}</small> – <b>${fmtC(r.totaalCenten)}</b>${r.prijs.type==="aanbieding"?` <span class="tag acc">${t("v2_aanbieding")} ${t("v2_tm")} ${datumKort(r.prijs.geldigTot)}</span>`:""}${r.gekozenAlternatief?` <span class="tag">${t("v2_alternatief")}</span>`:""}${isOud(r.prijs.gecontroleerdOp)?` <span class="tag oudtag">${t("v2_oud")}</span>`:""}</li>`;
 };
+function budgetHtml(c){
+const b=mand.budgetCenten;
+if(b==null)return"";
+return c<=b?`<div class="bud ok">${t("v2_binnen_budget",{x:fmtC(b-c)})}</div>`:`<div class="bud over">${t("v2_boven_budget",{x:fmtC(c-b)})}</div>`;
+}
+function vergelijkHtml(ctx,res){
+const naamVan=r=>{const p=gebr(ctx,r.productId);return p?prodNaam(p):"?"};
+let h=`<h3>${t("v2_totalen")}</h3><div class="tabel">`;
+res.perWinkel.forEach(pw=>{
+const best=res.goedkoopsteWinkel&&res.goedkoopsteWinkel.winkel.id===pw.winkel.id;
+h+=`<div class="trij${best?" best":""}"><div><b>${esc(pw.winkel.naam)}</b>${best?` <span class="tag">★</span>`:""}<br>${pw.volledig?`<small>${t("v2_volledig")}</small>`:`<small class="oudtekst">${t("v2_onvolledig")}: ${t("v2_ontbreekt")} ${pw.ontbreekt.map(r=>esc(naamVan(r))).join(", ")}</small>`}</div><div class="tb">${fmtC(pw.totaalCenten)}${pw.volledig?"":"*"}</div></div>`;
+});
+h+="</div>";
+if(res.perWinkel.some(p=>!p.volledig))h+=`<small>${t("v2_onv_noot")}</small>`;
+// goedkoopste complete winkelmand (één supermarkt)
+h+=`<div class="res"><h3>${t("v2_goedkoopste_w")}</h3>`;
+kopieerTekst={};
+if(res.goedkoopsteWinkel){
+const g=res.goedkoopsteWinkel;
+h+=`<p class="groot2">${esc(g.winkel.naam)}: <b>${fmtC(g.totaalCenten)}</b></p>${budgetHtml(g.totaalCenten)}<ul>${g.items.map(itemLi).join("")}</ul><button class="knop zacht" data-act="kopieer" data-v="winkel">${t("v2_kopieer")}</button>`;
+kopieerTekst.winkel=lijstTekst(g.winkel.naam,[{naam:g.winkel.naam,regels:g.items.map(itemTekst)}],g.totaalCenten,mand.budgetCenten,[]);
+}else h+=`<p>${t("v2_geen_complete")}</p>`;
+h+="</div>";
+// goedkoopste combinatie (per product de goedkoopste supermarkt)
+const c=res.combinatie;
+h+=`<div class="res"><h3>${t("v2_goedkoopste_c")}</h3>`;
+if(c.regels.length){
+const m=new Map();
+c.regels.forEach(x=>{if(!m.has(x.winkel.id))m.set(x.winkel.id,{naam:x.winkel.naam,items:[]});m.get(x.winkel.id).items.push(x)});
+const groepen=[...m.values()];
+h+=`<p class="groot2"><b>${fmtC(c.totaalCenten)}</b>${c.volledig?"":"*"} <small>${t("v2_winkels_n",{n:c.aantalWinkels})}</small></p>`;
+if(c.volledig)h+=budgetHtml(c.totaalCenten);
+if(res.besparingCenten!=null)h+=`<p class="${res.besparingCenten>0?"bespaar":""}">${res.besparingCenten>0?t("v2_besparing",{x:fmtC(res.besparingCenten)}):t("v2_geen_besparing")}</p>`;
+if(!c.volledig)h+=`<p class="oudtekst">${t("v2_onvolledig")}. ${t("v2_combi_onv")} ${c.ontbreekt.map(r=>esc(naamVan(r))).join(", ")}.</p>`;
+groepen.forEach(g=>{h+=`<h4>${esc(g.naam)}</h4><ul>${g.items.map(itemLi).join("")}</ul>`});
+h+=`<button class="knop zacht" data-act="kopieer" data-v="combi">${t("v2_kopieer")}</button>`;
+kopieerTekst.combi=lijstTekst(t("v2_goedkoopste_c"),groepen.map(g=>({naam:g.naam,regels:g.items.map(itemTekst)})),c.totaalCenten,c.volledig?mand.budgetCenten:null,c.volledig?[]:[t("v2_onvolledig")+": "+t("v2_combi_onv")+" "+c.ontbreekt.map(naamVan).join(", ")]);
+}else h+=`<p>${t("v2_combi_onv")} ${c.ontbreekt.map(r=>esc(naamVan(r))).join(", ")}.</p>`;
+h+="</div>";
+const oud=res.perWinkel.some(pw=>pw.items.some(i=>i.res&&isOud(i.res.prijs.gecontroleerdOp)));
+if(oud)h+=`<p class="oudtekst">${t("v2_oudwaarschuwing")}</p>`;
+h+=`<small>${t("v2_prijsinfo")}</small>`;
+return h;
+}
+function renderMand(){
+if(!$("mk-regels"))return;
+const ctx=bouwCtx();
+const fa=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#mk-regels")?{a:document.activeElement.dataset.act,i:document.activeElement.dataset.i,v:document.activeElement.dataset.v}:null;
+const n=mand.regels.reduce((s,r)=>s+r.aantal,0);
+$("mk-mandtitel").textContent=t("v2_mandje")+" ("+n+")";
+$("mfab").textContent=UI.scherm==="catalogus"?t("v2_naar_mand",{n}):t("v2_terug");
+if(document.activeElement!==$("mk-budget"))$("mk-budget").value=mand.budgetCenten==null?"":fmtC(mand.budgetCenten).slice(1);
+if(!mand.regels.length){$("mk-regels").innerHTML=`<p>${t("v2_mand_leeg")}</p>`;$("mk-vergelijk").innerHTML="";return}
+$("mk-regels").innerHTML=mand.regels.map((r,i)=>regelHtml(r,i,ctx)).join("");
+$("mk-vergelijk").innerHTML=vergelijkHtml(ctx,vergelijkMand(ctx,mand.regels));
+if(fa&&fa.a&&fa.i!==undefined){const el=document.querySelector(`#mk-regels [data-act="${fa.a}"][data-i="${fa.i}"]${fa.v?`[data-v="${fa.v}"]`:""}`);if(el)el.focus()}
+}
+function renderMandjeV2(){
+if(!$("mv2"))return;
+$("testbanner").hidden=!TEST;
+$("mk-zoek").placeholder=t("v2_zoek_ph");$("mk-budget").placeholder=t("v2_budget_ph");$("mk-naam").placeholder=t("v2_naam_ph");
+renderFilters();renderCatalogus();renderMand();renderOpgeslagen();renderAccount();
+}
+const mandGewijzigd=()=>{bewaarMand();renderMand()};
+function voegToe(id){
+const r=mand.regels.find(x=>x.productId===id);
+if(r)r.aantal=Math.min(99,r.aantal+1);else mand.regels.push({productId:id,aantal:1,modus:"exact"});
+toast(t("v2_toegevoegd"));mandGewijzigd();
+}
+function wijzigAantal(i,d){const r=mand.regels[i];if(!r)return;r.aantal=Math.min(99,Math.max(1,r.aantal+d));mandGewijzigd()}
+function zetScherm(s){UI.scherm=s;$("mv2").dataset.scherm=s;renderMand();window.scrollTo(0,0)}
+async function kopieer(wat){
+const tekst=kopieerTekst[wat];if(!tekst)return;
+try{await navigator.clipboard.writeText(tekst);toast(t("v2_gekopieerd"))}
+catch(e){
+try{const ta=document.createElement("textarea");ta.value=tekst;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();toast(ok?t("v2_gekopieerd"):t("v2_kopieer_fout"))}
+catch(e2){toast(t("v2_kopieer_fout"))}
+}
+}
+
+// ---------- Details van een product ----------
+async function openDetail(id){
+const ctx=bouwCtx(),p=gebr(ctx,id);if(!p)return;
+const rijen=ctx.winkels.map(w=>{
+const ap=actuelePrijs(ctx,p.id,w.id);
+if(!ap)return`<tr><th scope="row">${esc(w.naam)}</th><td colspan="4">${t("v2_nog_geen")}</td></tr>`;
+return`<tr><th scope="row">${esc(w.naam)}</th><td><b>${fmtC(ap.prijsCenten)}</b>${ap.type==="aanbieding"?`<br><span class="tag acc">${t("v2_aanbieding")} ${t("v2_tm")} ${datumKort(ap.geldigTot)}</span>${ap.reguliereCenten?`<br><small>${t("v2_regulier")} ${fmtC(ap.reguliereCenten)}</small>`:""}`:""}</td><td>${fmtEenh(eenheidsprijs(p,ap.prijsCenten))}</td><td>${esc(ap.bron||"–")}</td><td>${esc(ap.gecontroleerdOp||"–")}${isOud(ap.gecontroleerdOp)?" ⚠":""}</td></tr>`;
+}).join("");
+const dlg=$("pdlg");
+dlg.innerHTML=`<h2 id="pdlg-t">${esc(p.emoji)} ${esc(prodNaam(p))}</h2><p class="sub">${esc(p.categorie)} · ${t("v2_pak")} ${fmtPak(p.eenheid,p.pakGrootte)}</p>
+<div class="tscroll"><table class="ptabel"><thead><tr><th>${t("v2_winkel")}</th><th>$</th><th>${t("v2_eenh")}</th><th>${t("v2_bron")}</th><th>${t("v2_gecontroleerd")}</th></tr></thead><tbody>${rijen}</tbody></table></div>
+<h3>${t("v2_historie")}</h3><div id="pd-hist">…</div>
+<h3>${t("v2_doorgeven")}</h3>
+<div class="opsl"><select id="pd-winkel" aria-label="${t("v2_winkel")}">${ctx.winkels.map(w=>`<option value="${esc(w.id)}">${esc(w.naam)}</option>`).join("")}</select><input id="pd-prijs" type="text" inputmode="decimal" placeholder="3,50" aria-label="${t("v2_doorgeven")}"><button class="knop hoofd" data-act="geef" data-id="${esc(p.id)}">${t("v2_doorgeven")}</button></div>
+<div class="knoppen"><button class="knop zacht" data-act="sluit">${t("v2_sluiten")}</button></div>`;
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+let h=[];
+if(TEST)h=V.historie.filter(x=>x.productId===id);
+else if(db){try{const s=await F.getDocs(F.query(F.collection(db,"prijshistorie"),F.where("productId","==",id)));s.forEach(d=>h.push(d.data()))}catch(e){}}
+h.sort((a,b)=>String(b.gecontroleerdOp).localeCompare(String(a.gecontroleerdOp)));
+const wn=id2=>{const w=ctx.winkels.find(x=>x.id===id2);return w?w.naam:id2};
+const el=$("pd-hist");
+if(el)el.innerHTML=h.length?"<ul>"+h.slice(0,8).map(x=>`<li>${esc(x.gecontroleerdOp)} · ${esc(wn(x.winkelId))} · <b>${fmtC(x.prijsCenten)}</b> <small>${esc(x.bron||"")}</small></li>`).join("")+"</ul>":`<p class="klein">${t("v2_geen_hist")}</p>`;
+}
+$("pdlg").addEventListener("click",async e=>{
+const b=e.target.closest("[data-act]");
+if(!b){if(e.target===$("pdlg"))$("pdlg").close();return}
+if(b.dataset.act==="sluit")$("pdlg").close();
+if(b.dataset.act==="geef"){
+const c=parseCenten($("pd-prijs").value);
+if(c===null)return toast(t("v2_prijs_fout"));
+if(TEST)return toast(t("v2_doorgeef_test"));
+if(!db)return toast(t("offline"));
+try{await F.addDoc(F.collection(db,"prijsvoorstellen"),{productId:b.dataset.id,winkelId:$("pd-winkel").value,prijsCenten:c,bron:"gebruiker",datum:vandaag()});toast(t("v2_doorgeef_ok"));$("pd-prijs").value=""}
+catch(err){toast(t("v2_doorgeef_fout"))}
+}
+});
+
+// ---------- Opgeslagen mandjes en account ----------
+const lokaleMandjes=()=>{try{const a=JSON.parse(lees(LK)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
+function renderOpgeslagen(){
+const el=$("mk-opgeslagen");if(!el)return;
+el.innerHTML=opgeslagen.length?opgeslagen.map(m=>`<div class="rij"><span><b>${esc(m.naam)}</b><br><small>${(m.regels||[]).length} · ${esc(String(m.bijgewerktOp||"").slice(0,10))}</small></span><span><button data-act="laden" data-id="${esc(m.id)}">${t("v2_laad")}</button> <button class="nee" data-act="wis" data-id="${esc(m.id)}" aria-label="${t("v2_wis")} ${esc(m.naam)}">✕</button></span></div>`).join(""):`<p class="klein">${t("v2_geen_opgeslagen")}</p>`;
+}
+async function slaMandOp(){
+if(!mand.regels.length)return toast(t("v2_leeg_opslaan"));
+const naam=($("mk-naam").value.trim()||"Mijn mandje").slice(0,60);
+const data={naam,regels:mand.regels.map(r=>({productId:r.productId,aantal:r.aantal,modus:r.modus})),budgetCenten:mand.budgetCenten,bijgewerktOp:new Date().toISOString()};
+const bestaand=opgeslagen.find(x=>x.naam===naam);
+try{
+if(huidigeGebruiker&&db&&!TEST){
+if(bestaand)await F.setDoc(F.doc(db,"mandjes",bestaand.id),{uid:huidigeGebruiker.uid,...data});
+else await F.addDoc(F.collection(db,"mandjes"),{uid:huidigeGebruiker.uid,...data});
+}else{
+const l=lokaleMandjes().filter(x=>x.naam!==naam);
+l.push({id:bestaand?bestaand.id:"l"+Date.now(),...data});
+bewaar(LK,JSON.stringify(l));opgeslagen=l;renderOpgeslagen();
+}
+$("mk-naam").value="";toast(t("v2_opgeslagen_ok"));
+}catch(e){toast(t("v2_doorgeef_fout"))}
+}
+function laadOpgeslagen(id){
+const m=opgeslagen.find(x=>x.id===id);if(!m)return;
+mand.regels=schoonRegels(m.regels);mand.budgetCenten=Number.isInteger(m.budgetCenten)&&m.budgetCenten>=0?m.budgetCenten:null;
+mandGewijzigd();
+}
+async function wisOpgeslagen(id){
+const m=opgeslagen.find(x=>x.id===id);if(!m||!confirm(t("v2_wis")+": "+m.naam+"?"))return;
+try{
+if(huidigeGebruiker&&db&&!TEST)await F.deleteDoc(F.doc(db,"mandjes",id));
+else{const l=lokaleMandjes().filter(x=>x.id!==id);bewaar(LK,JSON.stringify(l));opgeslagen=l;renderOpgeslagen()}
+}catch(e){toast(t("v2_doorgeef_fout"))}
+}
+function renderAccount(){
+const el=$("mk-account");if(!el)return;
+if(TEST||!db||!auth){el.innerHTML=`<h3>${t("v2_account")}</h3><p class="klein">${t("v2_geen_acc")}</p>`;return}
+if(huidigeGebruiker){el.innerHTML=`<h3>${t("v2_account")}</h3><p class="klein">${t("v2_ingelogd")} ${esc(huidigeGebruiker.email||"")}</p><button class="knop zacht" data-act="logout">${t("v2_uitloggen")}</button>`;return}
+el.innerHTML=`<h3>${t("v2_account")}</h3><p class="klein">${t("v2_account_uitleg")}</p>
+<label for="ac-mail">${t("v2_email")}</label><input id="ac-mail" type="email" autocomplete="username">
+<label for="ac-pw">${t("v2_wachtwoord")}</label><input id="ac-pw" type="password" autocomplete="current-password">
+<div class="knoppen"><button class="knop hoofd" data-act="login">${t("v2_inloggen")}</button><button class="knop zacht" data-act="registreer">${t("v2_registreren")}</button></div>
+<p><button class="linkknop" data-act="reset">${t("v2_vergeten")}</button></p>`;
+}
+async function accountActie(a){
+if(TEST||!db||!auth)return toast(t("v2_geen_acc"));
+const em=($("ac-mail")||{}).value,pw=($("ac-pw")||{}).value;
+try{
+if(a==="login")await F.signInWithEmailAndPassword(auth,String(em).trim(),pw);
+else if(a==="registreer")await F.createUserWithEmailAndPassword(auth,String(em).trim(),pw);
+else if(a==="reset"){if(!em)return toast(t("v2_vul_mail"));await F.sendPasswordResetEmail(auth,String(em).trim());toast(t("v2_reset_ok"))}
+else if(a==="logout")await F.signOut(auth);
+}catch(e){toast(t("v2_acc_fout"))}
+}
+// Wordt aangeroepen zodra iemand in- of uitlogt
+function accountChanged(u){
+huidigeGebruiker=u;
+if(stopMandjes){stopMandjes();stopMandjes=null}
+if(u&&db&&!TEST){
+opgeslagen=[];
+stopMandjes=F.onSnapshot(F.query(F.collection(db,"mandjes"),F.where("uid","==",u.uid)),s=>{opgeslagen=[];s.forEach(d=>opgeslagen.push({id:d.id,...d.data()}));renderOpgeslagen()},()=>{opgeslagen=[];renderOpgeslagen()});
+}else opgeslagen=lokaleMandjes();
+renderOpgeslagen();renderAccount();
+}
+
+// ---------- Gebeurtenissen ----------
+$("pagina-mandje").addEventListener("click",e=>{
+const b=e.target.closest("[data-act]");if(!b)return;
+const a=b.dataset.act,i=+b.dataset.i;
+if(a==="cat"){UI.cat=b.dataset.v;renderFilters();renderCatalogus()}
+else if(a==="add")voegToe(b.dataset.id);
+else if(a==="detail")openDetail(b.dataset.id);
+else if(a==="plus")wijzigAantal(i,1);
+else if(a==="min")wijzigAantal(i,-1);
+else if(a==="del"){mand.regels.splice(i,1);mandGewijzigd()}
+else if(a==="modus"){if(mand.regels[i]){mand.regels[i].modus=b.dataset.v;mandGewijzigd()}}
+else if(a==="kopieer")kopieer(b.dataset.v);
+else if(a==="opslaan")slaMandOp();
+else if(a==="laden")laadOpgeslagen(b.dataset.id);
+else if(a==="wis")wisOpgeslagen(b.dataset.id);
+else if(["login","registreer","reset","logout"].includes(a))accountActie(a);
+});
+let zoekTimer=null;
+$("mk-zoek").addEventListener("input",e=>{clearTimeout(zoekTimer);zoekTimer=setTimeout(()=>{UI.q=e.target.value;renderCatalogus()},150)});
+$("mk-metprijs").onchange=e=>{UI.metPrijs=e.target.checked;renderCatalogus()};
+$("mk-aanbod").onchange=e=>{UI.aanbod=e.target.checked;renderCatalogus()};
+$("mk-winkel").onchange=e=>{UI.winkel=e.target.value;renderCatalogus()};
+$("mk-sort").onchange=e=>{UI.sort=e.target.value;renderCatalogus()};
+$("mk-budget").onchange=e=>{
+const txt=e.target.value.trim();
+if(!txt){mand.budgetCenten=null;mandGewijzigd();return}
+const c=parseCenten(txt,9999999);
+if(c===null){toast(t("v2_budget_fout"));e.target.value=mand.budgetCenten==null?"":fmtC(mand.budgetCenten).slice(1);return}
+mand.budgetCenten=c;mandGewijzigd();
+};
+$("mfab").onclick=()=>zetScherm(UI.scherm==="catalogus"?"mandje":"catalogus");
+opgeslagen=lokaleMandjes();
+laadV2();
 
 // ---------- Prijzenpagina ----------
 function toonPrijzen(){
@@ -785,7 +1367,7 @@ function pasTaalToe(){
 document.documentElement.lang=lang=="pap"?"pap":lang;
 $("taal").value=lang;
 document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
-vulSelects();toonMandTegels();toonPrijzen();toonDaghappen();
+vulSelects();renderMandjeV2();toonPrijzen();toonDaghappen();
 ["ad0","ad1","ad2","ad3","ad4"].forEach(id=>{const e=$(id);if(e)e.innerHTML=adHtml()});
 if(inResultaat)toonPlan();else toonStap();
 }
@@ -822,18 +1404,22 @@ try{await F.signInWithEmailAndPassword(auth,$("amail").value.trim(),$("awacht").
 catch(e){$("inlogfout").textContent="Inloggen mislukt. Controleer je e-mailadres en wachtwoord."}
 };
 $("uitloggen").onclick=()=>F.signOut(auth);
-F.onAuthStateChanged(auth,u=>{
+F.onAuthStateChanged(auth,async u=>{
+let admin=false;
+if(u){try{await F.getDocs(F.query(F.collection(db,"voorstellen"),F.limit(1)));admin=true}catch(e){admin=false}}
+isAdmin=admin;
 $("inlog").style.display=u?"none":"block";
-$("beheer").style.display=u?"block":"none";
+$("geenbeheer").style.display=(u&&!admin)?"block":"none";
+$("beheer").style.display=admin?"block":"none";
 if(stopVoorstellen){stopVoorstellen();stopVoorstellen=null}
-if(u){
+stopAdminV2();
+if(admin){
 $("wieben").textContent="Ingelogd als "+u.email;
 bouwSnel();
-stopVoorstellen=F.onSnapshot(F.collection(db,"voorstellen"),snap=>{
-const lijst=[];snap.forEach(d=>lijst.push({id:d.id,...d.data()}));
-toonVoorstellen(lijst);
-},e=>{$("voorstellen").textContent="Geen toegang: "+e.message});
+stopVoorstellen=F.onSnapshot(F.collection(db,"voorstellen"),snap=>{const lijst=[];snap.forEach(d=>lijst.push({id:d.id,...d.data()}));toonVoorstellen(lijst)},e=>{$("voorstellen").textContent="Geen toegang: "+e.message});
+startAdminV2();
 }else{$("voorstellen").innerHTML=""}
+accountChanged(u);
 });
 }else{
 $("inloggen").onclick=()=>{$("inlogfout").textContent="Geen verbinding met de database."};
@@ -945,6 +1531,208 @@ dagh=[];s.forEach(d=>dagh.push({id:d.id,...d.data()}));
 toonDaghappen();toonAdminDagh();
 },e=>{$("daghappenlijst").innerHTML="<p>"+t("dh_geen")+"</p>"});
 }
+
+// ---------- Beheer: catalogus en prijzen (project 02) ----------
+// Starter-catalogus: algemene producten zonder merk en zonder prijzen. De pakgroottes komen overeen met de
+// eenheden die in de oude app werden gebruikt (per kilo, per liter, per doos van 12 enzovoort).
+const STARTER=[
+["melk-1l","Melk","🥛","Zuivel en eieren","ml",1000,"melk","Melk"],["eieren-12","Eieren","🥚","Zuivel en eieren","stuk",12,"eieren","Eieren"],
+["kaas-1kg","Kaas","🧀","Zuivel en eieren","g",1000,"","Kaas"],["boter-250g","Boter","🧈","Zuivel en eieren","g",250,"boter","Boter"],
+["brood","Brood","🍞","Brood en ontbijt","stuk",1,"brood","Brood"],["rijst-1kg","Rijst","🍚","Houdbaar","g",1000,"rijst","Rijst"],
+["pasta-500g","Pasta","🍝","Houdbaar","g",500,"pasta","Pasta"],["bonen-400g","Bonen (blik)","🫘","Houdbaar","g",400,"","Bonen"],
+["suiker-1kg","Suiker","🍬","Houdbaar","g",1000,"","Suiker"],["meel-1kg","Meel","🌾","Houdbaar","g",1000,"","Meel"],
+["olie-1l","Olie","🫒","Houdbaar","ml",1000,"olie","Olie"],["kip-1kg","Kip","🍗","Vlees en vis","g",1000,"","Kip"],
+["rundvlees-1kg","Rundvlees","🥩","Vlees en vis","g",1000,"","Rundvlees"],["vis-1kg","Vis","🐟","Vlees en vis","g",1000,"","Vis"],
+["bananen-1kg","Bananen","🍌","Groente en fruit","g",1000,"","Bananen"],["appels-1kg","Appels","🍎","Groente en fruit","g",1000,"","Appels"],
+["sinaasappels-1kg","Sinaasappels","🍊","Groente en fruit","g",1000,"","Sinaasappels"],["tomaten-1kg","Tomaten","🍅","Groente en fruit","g",1000,"","Tomaten"],
+["aardappelen-1kg","Aardappelen","🥔","Groente en fruit","g",1000,"","Aardappelen"],["uien-1kg","Uien","🧅","Groente en fruit","g",1000,"","Uien"],
+["wortels-1kg","Wortels","🥕","Groente en fruit","g",1000,"","Wortels"],["water-1-5l","Water","💧","Dranken","ml",1500,"water","Water"],
+["frisdrank-1-5l","Frisdrank","🥤","Dranken","ml",1500,"frisdrank","Frisdrank"],["bier-330ml","Bier","🍺","Dranken","ml",330,"bier","Bier"],
+["koffie-250g","Koffie","☕","Dranken","g",250,"koffie","Koffie"],["toiletpapier","Toiletpapier (pak)","🧻","Huishouden","stuk",1,"","Toiletpapier"]
+].map(x=>({id:x[0],naam:x[1],emoji:x[2],categorie:x[3],eenheid:x[4],pakGrootte:x[5],algemeenId:x[6],oud:x[7]}));
+const OUDE_WINKEL_ID={"Van den Tweel":"van-den-tweel","Warehouse":"warehouse","Bondigro":"bondigro"};
+
+function adminOk(){
+if(TEST){alert("Testmodus: er wordt niets opgeslagen.");return false}
+if(!db||!isAdmin){alert("Geen verbinding of geen beheerrechten.");return false}
+return true;
+}
+async function schrijfBatch(ops){
+for(let i=0;i<ops.length;i+=400){const b=F.writeBatch(db);ops.slice(i,i+400).forEach(o=>o(b));await b.commit()}
+}
+const vulOpties=(id,html)=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML=html;if(v&&[...el.options].some(o=>o.value===v))el.value=v};
+function startAdminV2(){
+stopAdminV2();
+stopVoorstellenV2=F.onSnapshot(F.collection(db,"prijsvoorstellen"),s=>{V.voorstellen=[];s.forEach(d=>V.voorstellen.push({id:d.id,...d.data()}));renderVoorstellenV2()},()=>{});
+renderAdminV2();
+}
+function stopAdminV2(){if(stopVoorstellenV2){stopVoorstellenV2();stopVoorstellenV2=null}V.voorstellen=[]}
+
+function renderAdminV2(){
+if(!$("av")||!isAdmin)return;
+const ctx=bouwCtx();
+$("av-info").textContent=`Supermarkten: ${V.supermarkten.length} · Producten: ${V.producten.length} · Prijzen: ${Object.keys(V.prijzen).length} · Aanbiedingen: ${V.aanbiedingen.length}`;
+const wopt=ctx.winkels.map(w=>`<option value="${esc(w.id)}">${esc(w.naam)}</option>`).join("");
+const popt=V.producten.map(p=>`<option value="${esc(p.id)}">${esc(prodNaam(p))} ${fmtPak(p.eenheid,p.pakGrootte)}</option>`).join("");
+vulOpties("av-pwinkel",wopt);vulOpties("av-awinkel",wopt);vulOpties("av-aprod",popt);
+$("av-cats").innerHTML=[...new Set(V.producten.map(p=>p.categorie))].map(c=>`<option value="${esc(c)}">`).join("");
+$("av-algs").innerHTML=[...new Set(V.producten.map(p=>p.algemeenId).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");
+$("av-wlijst").innerHTML=V.supermarkten.length?V.supermarkten.map(w=>`<div class="rij"><span>${esc(w.naam)}${w.actief?"":" (verborgen)"}</span><button data-w="${esc(w.id)}" data-a="wissel">${w.actief?"Verberg":"Toon"}</button></div>`).join(""):'<p class="klein">Nog geen supermarkten in de database. De app gebruikt tot die tijd Van den Tweel, BonDiGro en Warehouse.</p>';
+$("av-wlijst").querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+if(!adminOk())return;
+const w=V.supermarkten.find(x=>x.id===b.dataset.w);
+try{await F.updateDoc(F.doc(db,"supermarkten",w.id),{actief:!w.actief})}catch(e){alert("Mislukt: "+e.message)}
+});
+$("av-plijst").innerHTML=V.producten.map(p=>`<div class="rij"><span>${esc(p.emoji)} ${esc(prodNaam(p))}<br><small>${esc(p.categorie)} · ${fmtPak(p.eenheid,p.pakGrootte)}${p.algemeenId?" · groep "+esc(p.algemeenId):""}${p.actief?"":" · verborgen"}</small></span><span><button data-p="${esc(p.id)}" data-a="edit" aria-label="Bewerk ${esc(prodNaam(p))}">✏️</button> <button data-p="${esc(p.id)}" data-a="wissel">${p.actief?"Verberg":"Toon"}</button></span></div>`).join("")||'<p class="klein">Nog geen producten.</p>';
+$("av-plijst").querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+const p=V.producten.find(x=>x.id===b.dataset.p);if(!p)return;
+if(b.dataset.a==="edit"){
+$("av-pid").value=p.id;$("av-pnaam").value=p.naam;$("av-pmerk").value=p.merk;$("av-pcat").value=p.categorie;$("av-pemoji").value=p.emoji;
+$("av-peenh").value=p.eenheid;$("av-ppak").value=p.pakGrootte;$("av-palg").value=p.algemeenId;$("av-pnaam").focus();
+}else{
+if(!adminOk())return;
+try{await F.updateDoc(F.doc(db,"producten",p.id),{actief:!p.actief})}catch(e){alert("Mislukt: "+e.message)}
+}
+});
+renderPrijsGrid();renderAanbodLijst();renderVoorstellenV2();
+}
+function renderPrijsGrid(){
+const w=$("av-pwinkel").value;
+if(!w){$("av-pgrid").innerHTML="";return}
+$("av-pgrid").innerHTML=V.producten.filter(p=>p.actief!==false).map(p=>{
+const r=V.prijzen[p.id+"|"+w];
+return`<div class="rij"><label for="avp-${esc(p.id)}"><span>${esc(p.emoji)} ${esc(prodNaam(p))}</span><br><small>${fmtPak(p.eenheid,p.pakGrootte)}${r?" · "+esc(r.gecontroleerdOp||""):""}</small></label><input class="avpi" id="avp-${esc(p.id)}" data-id="${esc(p.id)}" type="text" inputmode="decimal" value="${r?fmtC(r.prijsCenten).slice(1):""}" placeholder="$"></div>`;
+}).join("");
+}
+function renderAanbodLijst(){
+const v=vandaag(),ctx=bouwCtx();
+const l=[...V.aanbiedingen].sort((a,b)=>String(b.geldigTot).localeCompare(String(a.geldigTot)));
+$("av-alijst").innerHTML=l.length?l.map(a=>{
+const p=V.producten.find(x=>x.id===a.productId),w=ctx.winkels.find(x=>x.id===a.winkelId);
+const status=geldigeAanbieding(a,v)?"geldig":(a.geldigTot<v?"verlopen":"nog niet begonnen");
+return`<div class="rij"><span>${p?esc(prodNaam(p)):esc(a.productId)} · ${w?esc(w.naam):esc(a.winkelId)}<br><b>${fmtC(a.prijsCenten)}</b> <small>${esc(a.geldigVan)} t/m ${esc(a.geldigTot)} · ${status}</small></span><button class="nee" data-id="${esc(a.id)}" aria-label="Verwijder aanbieding">✕</button></div>`;
+}).join(""):'<p class="klein">Nog geen aanbiedingen.</p>';
+$("av-alijst").querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+if(!adminOk()||!confirm("Aanbieding verwijderen?"))return;
+try{await F.deleteDoc(F.doc(db,"aanbiedingen",b.dataset.id))}catch(e){alert("Mislukt: "+e.message)}
+});
+}
+function renderVoorstellenV2(){
+const el=$("av-voorstellen");if(!el)return;
+const ctx=bouwCtx();
+const l=[...V.voorstellen].sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));
+el.innerHTML=l.length?l.map((v,i)=>{
+const p=V.producten.find(x=>x.id===v.productId),w=ctx.winkels.find(x=>x.id===v.winkelId),nu=V.prijzen[v.productId+"|"+v.winkelId];
+return`<div class="rij"><span>${p?esc(prodNaam(p)):esc(v.productId)} · ${w?esc(w.naam):esc(v.winkelId)}<br><b>${Number.isInteger(v.prijsCenten)?fmtC(v.prijsCenten):"?"}</b> <small>${esc(v.datum)}${nu?" · nu "+fmtC(nu.prijsCenten):""}</small></span><span><button class="ok" data-i="${i}" data-a="ja" aria-label="Goedkeuren">✔</button> <button class="nee" data-i="${i}" data-a="nee" aria-label="Weigeren">✖</button></span></div>`;
+}).join(""):'<p class="klein">Geen nieuwe prijzen.</p>';
+el.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+if(!adminOk())return;
+const v=l[+b.dataset.i];
+try{
+if(b.dataset.a==="ja"){
+const c=ctx.winkels.some(x=>x.id===v.winkelId)&&V.producten.some(x=>x.id===v.productId)&&Number.isInteger(v.prijsCenten)&&v.prijsCenten>0&&v.prijsCenten<=MAX_CENTEN;
+if(!c)return alert("Onbekend product of supermarkt, of een ongeldige prijs. Weiger deze prijs.");
+const d=vandaag();
+await schrijfBatch([
+b=>b.set(F.doc(db,"winkelprijzen",v.productId+"__"+v.winkelId),{productId:v.productId,winkelId:v.winkelId,prijsCenten:v.prijsCenten,bron:"gebruiker (gecontroleerd)",gecontroleerdOp:d,bijgewerktOp:d}),
+b=>b.set(F.doc(F.collection(db,"prijshistorie")),{productId:v.productId,winkelId:v.winkelId,prijsCenten:v.prijsCenten,bron:"gebruiker (gecontroleerd)",gecontroleerdOp:d}),
+b=>b.delete(F.doc(db,"prijsvoorstellen",v.id))]);
+}else await F.deleteDoc(F.doc(db,"prijsvoorstellen",v.id));
+}catch(e){alert("Mislukt: "+e.message)}
+});
+}
+
+// ---------- Beheer: knoppen ----------
+$("av-import").onclick=async()=>{
+if(!adminOk())return;
+const nw=STANDAARD_WINKELS.filter(w=>!V.supermarkten.some(x=>x.id===w.id));
+const np=STARTER.filter(p=>!V.producten.some(x=>x.id===p.id));
+if(!nw.length&&!np.length)return alert("Er is niets nieuws om te importeren.");
+if(!confirm(`Toevoegen: ${nw.length} supermarkten en ${np.length} producten, zonder prijzen. Bestaande gegevens worden niet overschreven. Doorgaan?`))return;
+const ops=[];
+nw.forEach((w,i)=>ops.push(b=>b.set(F.doc(db,"supermarkten",w.id),{naam:w.naam,actief:true,volgorde:V.supermarkten.length+i})));
+np.forEach(p=>ops.push(b=>b.set(F.doc(db,"producten",p.id),{naam:p.naam,merk:"",emoji:p.emoji,categorie:p.categorie,eenheid:p.eenheid,pakGrootte:p.pakGrootte,algemeenId:p.algemeenId,actief:true})));
+try{await schrijfBatch(ops);alert("Klaar.")}catch(e){alert("Mislukt: "+e.message)}
+};
+$("av-wvoeg").onclick=async()=>{
+if(!adminOk())return;
+const naam=$("av-wnaam").value.trim(),id=slug(naam);
+if(!naam||!id)return alert("Vul een naam in.");
+if(V.supermarkten.some(w=>w.id===id))return alert("Deze supermarkt bestaat al.");
+try{await F.setDoc(F.doc(db,"supermarkten",id),{naam:naam.slice(0,40),actief:true,volgorde:V.supermarkten.length});$("av-wnaam").value=""}catch(e){alert("Mislukt: "+e.message)}
+};
+const wisProductForm=()=>{["av-pid","av-pnaam","av-pmerk","av-pcat","av-pemoji","av-ppak","av-palg"].forEach(i=>$(i).value="");$("av-peenh").value="g"};
+$("av-preset").onclick=wisProductForm;
+$("av-psave").onclick=async()=>{
+if(!adminOk())return;
+const naam=$("av-pnaam").value.trim(),pak=parseInt($("av-ppak").value,10),eenh=$("av-peenh").value;
+if(!naam||!(pak>0)||pak>100000||!["g","ml","stuk"].includes(eenh))return alert("Vul een naam en een geldige pakgrootte in.");
+const merk=$("av-pmerk").value.trim().slice(0,40),id=$("av-pid").value||slug(naam+" "+merk+" "+pak+eenh);
+if(!id)return alert("Ongeldige naam.");
+try{
+await F.setDoc(F.doc(db,"producten",id),{naam:naam.slice(0,60),merk,emoji:($("av-pemoji").value.trim()||"🛒").slice(0,4),categorie:($("av-pcat").value.trim()||"Overig").slice(0,40),eenheid:eenh,pakGrootte:pak,algemeenId:slug($("av-palg").value),actief:true});
+wisProductForm();
+}catch(e){alert("Mislukt: "+e.message)}
+};
+$("av-pwinkel").onchange=renderPrijsGrid;
+$("av-popslaan").onclick=async()=>{
+if(!adminOk())return;
+const w=$("av-pwinkel").value,bron=$("av-pbron").value,d=vandaag(),ops=[];
+let fout=0;
+document.querySelectorAll(".avpi").forEach(i=>{
+const txt=i.value.trim();
+if(!txt){i.removeAttribute("aria-invalid");return}
+const c=parseCenten(txt);
+if(c===null){i.setAttribute("aria-invalid","true");fout++;return}
+i.removeAttribute("aria-invalid");
+const id=i.dataset.id,bestaand=V.prijzen[id+"|"+w];
+ops.push(b=>b.set(F.doc(db,"winkelprijzen",id+"__"+w),{productId:id,winkelId:w,prijsCenten:c,bron,gecontroleerdOp:d,bijgewerktOp:d}));
+if(!bestaand||bestaand.prijsCenten!==c)ops.push(b=>b.set(F.doc(F.collection(db,"prijshistorie")),{productId:id,winkelId:w,prijsCenten:c,bron,gecontroleerdOp:d}));
+});
+if(fout)return alert(fout+" prijs(zen) zijn ongeldig en gemarkeerd. Gebruik bijvoorbeeld 3,50.");
+if(!ops.length)return alert("Er is niets ingevuld.");
+try{await schrijfBatch(ops);alert("Prijzen opgeslagen.")}catch(e){alert("Mislukt: "+e.message)}
+};
+$("av-avoeg").onclick=async()=>{
+if(!adminOk())return;
+const pid=$("av-aprod").value,wid=$("av-awinkel").value,c=parseCenten($("av-aprijs").value),van=$("av-avan").value,tot=$("av-atot").value;
+if(!pid||!wid||c===null||!van||!tot||tot<van)return alert("Vul product, supermarkt, prijs en een geldige periode in.");
+try{
+await F.addDoc(F.collection(db,"aanbiedingen"),{productId:pid,winkelId:wid,prijsCenten:c,geldigVan:van,geldigTot:tot,bron:$("av-abron").value,gecontroleerdOp:vandaag()});
+$("av-aprijs").value="";
+}catch(e){alert("Mislukt: "+e.message)}
+};
+// Migratie van de oude prijzen (collectie "prijzen") naar het nieuwe model. Doet niets zonder jouw bevestiging.
+let migratiePlan=[];
+$("av-mcheck").onclick=()=>{
+const plan=[],onbekend=new Set();let bestaand=0;
+Object.entries(prijzen).forEach(([oudNaam,wo])=>{
+const sp=STARTER.find(s=>s.oud===oudNaam);
+if(!sp){onbekend.add(oudNaam);return}
+Object.entries(wo).forEach(([wn,d])=>{
+const wid=OUDE_WINKEL_ID[wn],c=d&&Math.round(d.prijs*100);
+if(!wid||!(c>0&&c<=MAX_CENTEN))return;
+if(V.prijzen[sp.id+"|"+wid]){bestaand++;return}
+plan.push({productId:sp.id,winkelId:wid,prijsCenten:c,datum:/^\d{4}-\d{2}-\d{2}$/.test(d.datum)?d.datum:vandaag()});
+});
+});
+migratiePlan=plan;
+const mist=STARTER.filter(s=>plan.some(x=>x.productId===s.id)&&!V.producten.some(p=>p.id===s.id));
+$("av-minfo").innerHTML=`<p>Te migreren prijzen: <b>${plan.length}</b>. Al aanwezig in het nieuwe systeem (worden overgeslagen): ${bestaand}. Onbekende producten: ${onbekend.size?esc([...onbekend].join(", ")):"geen"}.</p>`
++(mist.length?`<p class="oudtekst">Importeer eerst de starter-catalogus: ${mist.length} product(en) bestaan nog niet in het nieuwe systeem.</p>`:"");
+$("av-mdoe").hidden=!(plan.length&&!mist.length);
+};
+$("av-mdoe").onclick=async()=>{
+if(!adminOk()||!migratiePlan.length)return;
+if(!confirm(`${migratiePlan.length} prijzen kopiëren naar het nieuwe systeem? De oude prijzen blijven ongewijzigd bestaan.`))return;
+const ops=[];
+migratiePlan.forEach(m=>{
+ops.push(b=>b.set(F.doc(db,"winkelprijzen",m.productId+"__"+m.winkelId),{productId:m.productId,winkelId:m.winkelId,prijsCenten:m.prijsCenten,bron:"migratie uit oud systeem",gecontroleerdOp:m.datum,bijgewerktOp:vandaag()}));
+ops.push(b=>b.set(F.doc(F.collection(db,"prijshistorie")),{productId:m.productId,winkelId:m.winkelId,prijsCenten:m.prijsCenten,bron:"migratie uit oud systeem",gecontroleerdOp:m.datum}));
+});
+try{await schrijfBatch(ops);migratiePlan=[];$("av-mdoe").hidden=true;$("av-minfo").innerHTML="<p>Gemigreerd.</p>"}catch(e){alert("Mislukt: "+e.message)}
+};
+$("uitloggen2").onclick=()=>{if(auth)F.signOut(auth)};
 
 // ---------- Start ----------
 pasTaalToe();
