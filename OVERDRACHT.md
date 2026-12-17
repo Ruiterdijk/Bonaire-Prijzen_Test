@@ -26,3 +26,13 @@ De catalogus en de winkelmand gebruiken dezelfde Firebase-abonnementen, prijsber
 Getest in WebKit op schermbreedtes van 390 en 1200 pixels met de bestaande testcatalogus. De controle omvatte de link vanaf de homepage, zoeken op merk, geldige en verlopen aanbiedingen, productdetails, geschiedenis, mandje, winkelprofielen, taalwissel, lokale bonfoto en barcodes. EAN-8 en EAN-13 zijn ook met onafhankelijk gegenereerde patronen getest.
 
 Voor ingebruikname: een echte actie invoeren via **Beheer → Catalogus en prijzen → Aanbiedingen** en de daadwerkelijke Firebase-beheerrechten controleren. Er is geen automatische winkelimport of centrale opslag van bonfoto’s ingericht. De publicatie van deze versie vereist schrijftoegang tot de GitHub-repository. De drie eerdere ontwikkelcommits horen mee als de versie vanaf `development` naar `main` gaat.
+
+## Project 04 · Weekplanner
+
+Open `#weekplanner` voor de planner of `?test=1#weekplanner` voor de versie met testprijzen. De bestaande homepage en navigatie openen dezelfde planner. De bezoeker kiest in drie stappen budget, personen, dagen, maaltijden, keukenapparatuur, dieet, allergenen, supermarkt en voorraad.
+
+`weekplanner.js` koppelt receptingrediënten aan actieve producten met een passende identiteit en eenheid. De planner telt ingrediënten over het hele menu op en berekent hoeveel verpakkingen nodig zijn. Per ingrediënt kiest hij één verpakkingsvariant met de laagste aankoopkosten bij de geselecteerde winkel. Daarna vergelijkt hij hetzelfde menu bij de andere winkels. De keukenvoorraad telt mee als reeds aanwezig. Bij ontbrekende winkelprijzen gebruikt hij de bestaande oude prijs of een gemarkeerde richtprijs. De planner bouwt het menu dag voor dag op. Als het budget te krap is, geeft hij het haalbare aantal dagen aan. Dit is een menuvoorstel, geen garantie op het goedkoopst mogelijke receptenrooster.
+
+Het resultaat toont recepten, een boodschappenlijst en de prijsindicatie. Catalogusproducten kunnen in één keer bij het actieve mandje van Project 02. Eventuele ingrediënten zonder catalogusproduct blijven apart zichtbaar. De limiet van 99 verpakkingen per mandregel wordt vóór de overdracht gecontroleerd. De planner schrijft geen nieuwe prijzen of persoonsgegevens naar Firebase.
+
+Getest met testprijzen in WebKit bij 390 en 1200 pixels, met onder meer vegetarische gerechten, voorraad, een krap budget en de overdracht aan het mandje. De recepten en hun bereidingsstappen zijn Nederlandstalig, zoals in de vorige versie.
