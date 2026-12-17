@@ -1,0 +1,28 @@
+# Bonaire Prijzen · Project 03
+
+## Basis en starten
+
+Deze versie bouwt voort op de tak `development` bij commit `ace63b3f327bcd043eb44a25ffdd24b3b3eaf79e`. Daar staan de vernieuwde homepage, Project 02, het beheerportaal, de app-iconen en het manifest. De tak `main` liep bij het bouwen drie commits achter.
+
+Start vanuit deze map met `python3 -m http.server 8000`. Open `http://localhost:8000/#boodschappen` voor de echte catalogus of `http://localhost:8000/?test=1#boodschappen` om dezelfde interface met de bestaande testgegevens van Project 02 te gebruiken.
+
+## Werking
+
+- De homepage en de desktop- en mobiele navigatie openen **Boodschappen & aanbiedingen**. Desktop toont filters, catalogus en mandje naast elkaar. Mobiel heeft uitklapbare filters en een uitklapbaar mandje.
+- Producten zijn doorzoekbaar op naam, merk en categorie. De productkaart toont de verpakking, winkelprijs en eenheidsprijs wanneer beschikbaar. De winkel- en categoriefilters en de lokaal bewaarde favorieten kunnen worden gecombineerd.
+- Het overzicht met aanbiedingen toont per product en supermarkt de laagste actieve actie en de einddatum. De filter volgt de geldigheid op Bonaire. De winkelprofielen leiden naar de eigen prijsselectie. Er zijn bronlinks voor Van den Tweel (Weekknallers), Warehouse (winkelinformatie) en BonDiGro (winkelwebsite).
+- Hetzelfde product-ID, dezelfde winkelprijzen en hetzelfde actieve mandje worden gebruikt als in Project 02. Toevoegen, verwijderen, vergelijken, budgetten en opgeslagen mandjes lopen daardoor via de bestaande functies.
+- Productdetails tonen de winkelvergelijking, herkomst, controledatum en beschikbare prijshistorie. Bij een prijsinzending kan de bezoeker een bonfoto openen, de datum en de prijs voor de getoonde verpakking overnemen en deze ter controle versturen. De foto blijft op het apparaat.
+- Het productbeheer ondersteunt een optionele barcode. De scanner accepteert getypte codes of foto’s. Naast de ingebouwde detector is er een lokale lezer voor rechte EAN-8/EAN-13- en UPC-A-barcodes. Een onbekende code kan de bezoeker op het eigen apparaat koppelen aan de juiste merk- en verpakkingsvariant.
+
+## Gegevens en beheer
+
+De bestaande collecties blijven leidend: `producten` (optioneel tekstveld `barcode`), `supermarkten`, `winkelprijzen`, `aanbiedingen`, `prijshistorie` en `prijsvoorstellen`. Bedragen worden in gehele centen bewaard. Producten zonder prijs krijgen geen fictief winkelbedrag. Gegevens uit de testmodus zijn als testdata gemarkeerd.
+
+De catalogus en de winkelmand gebruiken dezelfde Firebase-abonnementen, prijsberekening en prijsdetails uit `index.html`. Nieuwe bestanden zijn `boodschappen.js`, `boodschappen.css` en `barcode.js`. Lege catalogi bieden een route naar het oude prijzenoverzicht en de demo.
+
+## Status bij overdracht
+
+Getest in WebKit op schermbreedtes van 390 en 1200 pixels met de bestaande testcatalogus. De controle omvatte de link vanaf de homepage, zoeken op merk, geldige en verlopen aanbiedingen, productdetails, geschiedenis, mandje, winkelprofielen, taalwissel, lokale bonfoto en barcodes. EAN-8 en EAN-13 zijn ook met onafhankelijk gegenereerde patronen getest.
+
+Voor ingebruikname: een echte actie invoeren via **Beheer → Catalogus en prijzen → Aanbiedingen** en de daadwerkelijke Firebase-beheerrechten controleren. Er is geen automatische winkelimport of centrale opslag van bonfoto’s ingericht. De publicatie van deze versie vereist schrijftoegang tot de GitHub-repository. De drie eerdere ontwikkelcommits horen mee als de versie vanaf `development` naar `main` gaat.
