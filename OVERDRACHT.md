@@ -29,7 +29,7 @@ Voor ingebruikname: een echte actie invoeren via **Beheer → Catalogus en prijz
 
 ## Project 04 · Weekplanner
 
-Open `#weekplanner` voor de planner of `?test=1#weekplanner` voor de versie met testprijzen. De bestaande homepage en navigatie openen dezelfde planner. De bezoeker kiest in drie stappen budget, personen, dagen, maaltijden, keukenapparatuur, dieet, allergenen, supermarkt en voorraad.
+Open `#weekplanner` voor de planner of `?test=1#weekplanner` voor de versie met testprijzen. De bestaande homepage en navigatie openen dezelfde planner. De bezoeker kiest in de oorspronkelijke negen stappen, met één vraag per scherm, schuifregelaars en keuzetegels, budget, personen, dagen, maaltijden, keukenapparatuur, dieet, allergenen, supermarkt en voorraad.
 
 `weekplanner.js` koppelt receptingrediënten aan actieve producten met een passende identiteit en eenheid. De planner telt ingrediënten over het hele menu op en berekent hoeveel verpakkingen nodig zijn. Per ingrediënt kiest hij één verpakkingsvariant met de laagste aankoopkosten bij de geselecteerde winkel. Daarna vergelijkt hij hetzelfde menu bij de andere winkels. De keukenvoorraad telt mee als reeds aanwezig. Bij ontbrekende winkelprijzen gebruikt hij de bestaande oude prijs of een gemarkeerde richtprijs. De planner bouwt het menu dag voor dag op. Als het budget te krap is, geeft hij het haalbare aantal dagen aan. Dit is een menuvoorstel, geen garantie op het goedkoopst mogelijke receptenrooster.
 
