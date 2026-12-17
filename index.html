@@ -228,14 +228,6 @@ input[type=search]{width:100%;font:inherit;padding:12px;margin:6px 0 8px;border:
 .opsl #mk-naam,.opsl #pd-prijs{margin:0}
 details>summary{cursor:pointer;font-weight:700;padding:10px 0}
 label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
-#week-settings{display:grid;gap:1rem}#week-settings fieldset{min-width:0;margin:0;padding:.85rem;border:1px solid #c6dbd6;border-radius:14px}
-#week-settings legend{font-weight:700;padding:0 .35rem}#week-settings small{display:block;margin-bottom:.6rem}
-.week-choices{display:flex;gap:.45rem;flex-wrap:wrap}.week-choices button{font:inherit;color:inherit;border:1px solid #b4ccbf;background:#fff;border-radius:12px;padding:.5rem .75rem;cursor:pointer}
-.week-choices [aria-pressed=true]{background:#d5f5e9;border-color:#007767;box-shadow:inset 0 0 0 1px #007767}
-.week-track{font-weight:600;color:#27685d}.week-summary{background:#e4f5ec;border-radius:16px;padding:1rem;margin-bottom:1rem}.week-summary h2{margin:0 0 .5rem}
-.week-layout .kaart{min-width:0}.week-layout ul{padding-left:1.25rem}.week-layout li{margin-bottom:.45rem}
-@media(min-width:860px){#week-settings{grid-template-columns:repeat(2,minmax(0,1fr))}#week-settings fieldset:only-child,#week-settings fieldset:last-child:nth-child(odd){grid-column:1/-1}
-.week-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:1rem}}
 </style>
 <link rel="stylesheet" href="boodschappen.css">
 </head>
@@ -687,16 +679,20 @@ $("titel").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();naarH
 
 // ---------- Weekplanner: stappen ----------
 const weekText=(nl,en,pap)=>({nl,en,pap}[lang]||nl);
-const weekSteps=()=>[
-weekText("Budget en huishouden","Budget and household","Presupuesto i famia"),
-weekText("Maaltijden en voorkeuren","Meals and preferences","Kuminda i preferensia"),
-weekText("Supermarkt en voorraad","Store and pantry","Supermerkado i provisheu")];
+function tegel(i,aan){
+const [w,e,naam,kleur,img]=i;
+const plaat=img?`<img src="${img}" alt="${esc(naam)}">`:e;
+return`<button class="tegel${aan?" aan":""}" aria-pressed="${aan}" data-w="${esc(w)}"><div class="plaat" style="${kleur?"background:"+kleur:""}">${plaat}</div><div class="naam">${esc(naam)}</div></button>`;
+}
 function stappen(){return[
 {t:t("s_budget"),s:t("s_budget_s"),type:"slider",k:"budget",min:10,max:300,step:5,fmt:v=>"$"+v,em:v=>v<40?"🪙":v<100?"💵":"💰"},
 {t:t("s_pers"),s:t("s_pers_s"),type:"slider",k:"pers",min:1,max:10,step:1,fmt:v=>v+" "+t(v==1?"persoon":"personen"),em:v=>mensen.slice(0,v).join("")},
 {t:t("s_dagen"),s:t("s_dagen_s"),type:"slider",k:"dagen",min:1,max:14,step:1,fmt:v=>v+" "+t(v==1?"dagen1":"dagen"),em:v=>Array.from({length:v},(_,i)=>i%2?"🌙":"☀️").join("")},
 {t:t("s_maal"),s:t("s_maal_s"),type:"meer",k:"maal",items:[["ontbijt","🌅",t("ontbijt")],["lunch","🥪",t("lunch")],["avond","🍽️",t("avond")]]},
-{t:t("s_winkel"),s:t("s_winkel_s"),type:"een",k:"winkel",items:[["","🏆",t("s_auto"),"#ffd9e2",""],...bouwCtx().winkels.map(w=>[w.id,"🛒",w.naam])]},
+{t:t("s_winkel"),s:t("s_winkel_s"),type:"een",k:"winkel",items:[["","🏆",t("s_auto"),"#ffd9e2",""],...bouwCtx().winkels.map(w=>{
+const bekend=winkels.find(x=>OUDE_WINKEL_ID[x.n]===w.id);
+return [w.id,bekend?.e||"🛒",w.naam,bekend?.kleur||"",bekend?.img||""];
+})]},
 {t:t("s_app"),s:t("s_app_s"),type:"meer",k:"app",items:[["gas","🍳🔥",t("a_gas")],["oven","🍞🔥",t("a_oven")],["magnetron","🍿⚡",t("a_magnetron")],["airfryer","🍗💨",t("a_airfryer")]]},
 {t:t("s_dieet"),s:t("s_dieet_s"),type:"meer",k:"dieet",items:[["vegetarisch","🥗",t("di_vegetarisch")],["veganistisch","🌱",t("di_veganistisch")],["pescotarisch","🐠",t("di_pescotarisch")],["geenrood","🐄",t("di_geenrood")],["koolhydraatarm","🥑",t("di_koolhydraatarm")],["kind","🧒",t("di_kind")]]},
 {t:t("s_all"),s:t("s_all_s"),type:"meer",k:"all",items:[["gluten","🌾"],["lactose","🥛"],["ei","🥚"],["vis","🐟"],["schaaldieren","🦐"],["pinda","🥜"],["noten","🌰"],["soja","🌿"],["sesam","🫓"]].map(x=>[x[0],x[1],t("al_"+x[0])])},
@@ -705,45 +701,45 @@ function stappen(){return[
 
 function toonStap(){
 inResultaat=false;
-const fields=stappen(),groups=[["budget","pers","dagen"],["maal","app","dieet","all"],["winkel","huis"]];
-const sections=groups[stap].map(key=>{
-const field=fields.find(f=>f.k===key);
-let content;
-if(field.type==="slider"){
-content=`<output for="week-${key}">${esc(field.fmt(S[key]))}</output><input id="week-${key}" type="range" data-key="${key}" aria-label="${esc(field.t)}" min="${field.min}" max="${field.max}" step="${field.step}" value="${S[key]}">`;
+const lijst=stappen(),st=lijst[stap],w=$("wizard");
+const bal=lijst.map((_,i)=>`<i class="${i<stap?"klaar":i==stap?"nu":""}"></i>`).join("");
+let body="";
+if(st.type=="slider"){
+body=`<div class="emojirij" id="em"></div><div class="groot-getal" id="gt"></div><input type="range" id="sl" min="${st.min}" max="${st.max}" step="${st.step}" value="${S[st.k]}" aria-label="${esc(st.t)}">`;
 }else{
-content='<div class="week-choices">'+field.items.map(([v,emoji,label])=>{
-const selected=field.type==="een"?S[key]===v:v==="__niks"?!S[key].length:S[key].includes(v);
-return `<button type="button" data-key="${key}" data-value="${esc(v)}" aria-pressed="${selected}">${emoji} ${esc(label)}</button>`;
+body='<div class="tegels">'+st.items.map(i=>{
+let aan;
+if(st.type=="een")aan=S[st.k]==i[0];
+else if(i[0]=="__niks")aan=S[st.k].length==0;
+else aan=S[st.k].includes(i[0]);
+return tegel(i,aan);
 }).join("")+"</div>";
 }
-return `<fieldset><legend>${esc(field.t)}</legend><small>${esc(field.s)}</small>${content}</fieldset>`;
-});
-const w=$("wizard");
-w.innerHTML=`<div class="kaart"><p class="week-track">${t("nav_week")} · ${stap+1} / 3</p><h2>${weekSteps()[stap]}</h2><div id="week-settings">${sections.join("")}</div>
-<div class="knoppen">${stap?`<button class="knop zacht" id="terug">${t("terug")}</button>`:""}<button class="knop hoofd" id="verder">${stap===2?t("maak"):t("volgende")}</button></div></div>`;
-const form=$("week-settings");
-form.oninput=e=>{
-const key=e.target.dataset.key;if(e.target.type!=="range")return;
-S[key]=Number(e.target.value);
-e.target.previousElementSibling.textContent=fields.find(f=>f.k===key).fmt(S[key]);
-};
-form.onclick=e=>{
-const b=e.target.closest("button");if(!b)return;
-const key=b.dataset.key,v=b.dataset.value;
-if(key==="winkel")S.winkel=v;
-else if(v==="__niks")S[key]=[];
-else if(S[key].includes(v))S[key]=S[key].filter(x=>x!==v);
-else S[key].push(v);
-for(const button of b.parentElement.children){
-const value=button.dataset.value;
-button.setAttribute("aria-pressed",key==="winkel"?S.winkel===value:value==="__niks"?!S[key].length:S[key].includes(value));
+const laatste=stap==lijst.length-1;
+w.innerHTML=`<div class="kaart"><div class="voortgang">${bal}</div><h2>${st.t}</h2><p class="sub">${st.s}</p>${body}
+<div class="knoppen">${stap>0?`<button class="knop zacht" id="terug">${t("terug")}</button>`:""}<button class="knop hoofd" id="verder">${laatste?t("maak"):t("volgende")}</button></div></div>`;
+if(st.type=="slider"){
+const upd=()=>{S[st.k]=+$("sl").value;$("gt").textContent=st.fmt(S[st.k]);$("em").textContent=st.em(S[st.k])};
+$("sl").oninput=upd;upd();
+}else{
+const tegels=[...w.querySelectorAll(".tegel")];
+tegels.forEach(b=>b.onclick=()=>{
+const v=b.dataset.w;
+if(st.type=="een"){S[st.k]=v;tegels.forEach(x=>x.classList.toggle("aan",x==b))}
+else if(v=="__niks"){S[st.k]=[];tegels.forEach(x=>x.classList.toggle("aan",x==b))}
+else{
+const a=S[st.k],ix=a.indexOf(v);ix<0?a.push(v):a.splice(ix,1);b.classList.toggle("aan");
+const niks=tegels.find(x=>x.dataset.w=="__niks");
+if(niks)niks.classList.toggle("aan",a.length==0);
 }
-$("verder").disabled=stap===1&&!S.maal.length;
-};
-$("verder").disabled=stap===1&&!S.maal.length;
+tegels.forEach(x=>x.setAttribute("aria-pressed",String(x.classList.contains("aan"))));
+});
+}
 if($("terug"))$("terug").onclick=()=>{stap--;toonStap()};
-$("verder").onclick=()=>{if(stap===2)toonPlan();else{stap++;toonStap();}};
+$("verder").onclick=()=>{
+if(st.k=="maal"&&!S.maal.length)S.maal=["avond"];
+if(laatste)toonPlan();else{stap++;toonStap()}
+};
 }
 
 // ---------- Weekplanner: rekenen ----------
@@ -811,12 +807,12 @@ else{
 const recipes=res.dagen.flat().map(x=>x.r);
 const comparison=stores.map(w=>({w,list:pricing.list(recipes,S,w.id)})).sort((a,b)=>a.list.cents-b.list.cents || Number(a.list.estimated)-Number(b.list.estimated));
 if(!S.winkel){res.w=comparison[0].w;res.lijst=comparison[0].list;}
-h+=`<div class="week-summary"><h2>${t("r_menu")}</h2><strong>${esc(res.w.naam)}</strong> · ${res.dagen.length} / ${S.dagen} ${t("dagen")} · ${S.pers} ${t(S.pers===1?"persoon":"personen")}<br>${t("r_totaal")} ≈ ${fmtC(res.lijst.cents)} / ${fmtC(S.budget*100)}</div>`;
+h+=`<div class="winkelkeuze">🛒 <b>${esc(res.w.naam)}</b> · ${res.dagen.length} / ${S.dagen} ${t("dagen")} · ${S.pers} ${t(S.pers===1?"persoon":"personen")}</div>`;
 if(TEST)h+=`<p class="testbanner">${t("v2_test")}</p>`;
 if(res.dagen.length<S.dagen)h+=`<div class="waarschuwing">${t("r_deel",{b:S.budget,n:res.dagen.length,m:S.dagen})}</div>`;
 if(res.gemist.length)h+=`<div class="waarschuwing">${t("r_mist")} ${res.gemist.map(m=>t(m)).join(", ")}</div>`;
 if(res.lijst.old)h+=`<div class="waarschuwing">${t("r_oud")}</div>`;
-h+=`<div class="week-layout"><div class="kaart"><h2>${t("nav_week")}</h2><p class="sub">${t("r_tik")}${t("r_receptnl")?" "+t("r_receptnl"):""}</p>`;
+h+=`<div class="kaart"><h2>${t("r_menu")}</h2><p class="sub">${t("r_tik")}${t("r_receptnl")?" "+t("r_receptnl"):""}</p>`;
 res.dagen.forEach((dag,di)=>{
 h+=`<h3>${t("dag")} ${di+1}</h3>`;
 dag.forEach((x,mi)=>{
@@ -826,19 +822,19 @@ const stp=x.r.st.map(s=>`<li>${s}</li>`).join("");
 h+=`<details class="dag"${di==0&&mi==0?" open":""}><summary>${maalEmoji[x.m]} ${t(x.m)}: ${x.r.emoji} ${x.r.naam} <small>≈ ${fmtC(recipeCost)}</small></summary><ul>${ing}</ul><ol>${stp}</ol></details>`;
 });
 });
-h+="</div><div>";
-h+=`<div class="kaart"><h2>${t("r_boodschappen")} ${esc(res.w.naam)}</h2><ul>`+res.lijst.items.map(item=>{
+h+="</div>";
+h+=`<div class="kaart"><h2>🛒 ${t("r_boodschappen")} ${esc(res.w.naam)}</h2><ul>`+res.lijst.items.map(item=>{
 const ingredient=prod(item.name);
 if(item.home)return `<li>${tp(ingredient)} · ${t("r_huis")}</li>`;
 const label=item.product?`${esc(prodNaam(item.product))} · ${fmtPak(item.product.eenheid,item.product.pakGrootte)}`:`${tp(ingredient)} (${te(ingredient)})`;
 return `<li>${fmtGetal(item.packs)} × ${label} · ${fmtC(item.cents)}${item.estimated?" *":""}${item.offer?" · "+t("v2_aanbieding"):""}</li>`;
-}).join("")+`</ul><strong>${t("r_totaal")} ≈ ${fmtC(res.lijst.cents)}</strong></div>`;
+}).join("")+`</ul><div class="kosten">${t("r_totaal")} ≈ ${fmtC(res.lijst.cents)} ${t("r_van")} ${fmtC(S.budget*100)}</div></div>`;
 h+=`<div class="kaart"><h3>${weekText("Dit menu per supermarkt","This menu by store","E menú aki pa supermerkado")}</h3><ul>${comparison.map(({w,list})=>`<li>${esc(w.naam)} · ${fmtC(list.cents)}${list.estimated?" *":""}</li>`).join("")}</ul>`;
 if(comparison.some(x=>x.list.estimated))h+=`<p>* ${weekText("Inclusief geschatte prijzen.","Includes estimated prices.","Ta inkluí preis estimá.")}</p>`;
 const missing=res.lijst.items.filter(x=>!x.product&&!x.home);
 if(missing.length)h+=`<p>${weekText("Zelf op je lijst zetten","Add to your list separately","Pone riba bo lista separá")}: ${missing.map(x=>tp(prod(x.name))).join(", ")}.</p>`;
 if(res.lijst.items.some(x=>x.product))h+=`<button class="knop hoofd" id="week-cart">${weekText("Voeg verpakkingen toe aan mijn mandje","Add packs to my basket","Agregá paketenan na mi makutu")}</button>`;
-h+=`<div class="knoppen"><button class="knop zacht" id="deelmenu">${t("r_deelmenu")}</button></div></div></div></div>${opnieuw}`;
+h+=`<div class="knoppen"><button class="knop zacht" id="deelmenu">📲 ${t("r_deelmenu")}</button></div></div>${opnieuw}`;
 }
 $("wizard").innerHTML=h;
 if($("opnieuw"))$("opnieuw").onclick=()=>{stap=0;toonStap()};
