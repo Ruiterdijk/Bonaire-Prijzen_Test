@@ -7,17 +7,18 @@
 <meta name="theme-color" content="#205B4D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="google-adsense-account" content="ca-pub-2931961095951078">
 <script>
 (() => {
-  // Vul bij publicatie de openbare ca-pub-ID en de exacte productiehost in.
-  const client = "";
-  const host = "";
-  if (!/^ca-pub-[0-9]{16}$/.test(client) || !host || location.hostname !== host ||
-      location.protocol !== "https:" || new URLSearchParams(location.search).get("test") === "1") return;
+  const url = new URL(location.href);
+  if (url.origin !== "https://ruiterdijk.github.io" ||
+      !url.pathname.startsWith("/Bonaire-Prijzen_Test/") ||
+      url.searchParams.get("test") === "1") return;
   const script = document.createElement("script");
   script.async = true;
   script.crossOrigin = "anonymous";
-  script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + client;
+  script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+    document.querySelector('meta[name="google-adsense-account"]').content;
   document.head.appendChild(script);
 })();
 </script>
