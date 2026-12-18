@@ -46,3 +46,9 @@ De homepage en navigatie hebben één ingang voor **Producten vergelijken**. Van
 Bezoekers openen de pagina via de homepage, de navigatie of `#daghappen`. De datum volgt Bonaire. De filters voor restaurant of gerecht en maximumprijs werken samen. De homepage toont maximaal drie specials van vandaag, op prijs gesorteerd. In `?test=1#daghappen` komen de gemarkeerde voorbeelden uit de browser.
 
 Beheer gebruikt de bestaande Firestore-collectie `daghappen`. Restaurant, gerecht, omschrijving, prijs in dollars en datum blijven compatibel met bestaande documenten. Nieuw zijn de optionele tekstvelden `allergenen`, `foto` en `reserveringslink`. De laatste twee bevatten een volledige HTTPS-link. Reserveren gaat via het restaurant zelf. Plaatsen en verwijderen verlopen via de bestaande beheerderslogin. Zelfserviceaccounts voor restaurants horen bij het ondernemersportaal.
+
+## Project 07 · Google AdSense Auto ads
+
+De homepage laadt het officiële Auto ads-script één keer per document. Vul in de head van index.html de openbare uitgevers-ID (`ca-pub-` gevolgd door zestien cijfers) en de exacte productiehost in. Lege instellingen, andere hosts, lokaal geopende bestanden en `?test=1` laden geen advertenties. De site bevat geen handmatige advertentieblokken. Google bepaalt de plaatsing via de instellingen van de uitgever.
+
+Voor livegang: koppel het domein in AdSense en verifieer het met de code of metatag uit het account. Publiceer op de hoofdpagina van het aangemelde domein. Vraag de beoordeling aan, configureer de toepasselijke toestemmingsmelding onder Privacy en berichten en zet Automatische advertenties aan onder Advertenties. Gebruik de AdSense-preview om de plaatsing rond de vergelijker en Weekplanner te controleren. Gebruik voor ads.txt op het hoofddomein de exacte regel uit het uitgeversaccount.
