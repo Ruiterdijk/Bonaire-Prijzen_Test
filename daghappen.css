@@ -1,0 +1,18 @@
+#pagina-daghappen .dh-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 18px;align-items:end;margin:14px 0}
+#pagina-daghappen label{display:block;margin:0}
+#pagina-daghappen input,#pagina-daghappen select{width:100%;min-width:0;margin:5px 0 0}
+.dh-days{display:flex;gap:8px;flex-wrap:wrap}
+.dh-days button,#dh-reset{font:inherit;font-weight:600;cursor:pointer;padding:8px 15px;border:1px solid #adc8bb;background:white;color:#204b3c;border-radius:20px}
+.dh-days button[aria-pressed=true]{background:#204b3c;color:white}
+#dh-demo{color:#70441c}
+#dh-status:empty{display:none}
+#daghappenlijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px;margin-top:18px}
+.dh-special{overflow:hidden;border-radius:16px;border:1px solid #d9e6de;background:#fffdf9}
+.dh-special img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dh-body{padding:16px;border-top:4px solid #e8b875}
+.dh-line{display:flex;justify-content:space-between;gap:12px;color:#34584d}
+.dh-line strong{white-space:nowrap}
+.dh-body h3{margin:8px 0 4px}
+.dh-body p{margin:8px 0}
+.dh-body a{display:inline-block;margin-top:8px;color:#155642;font-weight:700}
+.dh-special{overflow-wrap:anywhere}

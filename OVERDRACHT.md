@@ -40,3 +40,9 @@ Getest met testprijzen in WebKit bij 390 en 1200 pixels, met onder meer vegetari
 ## Tijdelijke vergelijklijst
 
 De homepage en navigatie hebben één ingang voor **Producten vergelijken**. Vanuit de catalogus of de Weekplanner kan de bezoeker een lijst samenstellen en winkeltotalen vergelijken. De lijst en het budget blijven in sessionStorage voor dit tabblad. De site leest, schrijft en verwijdert geen persoonlijke lijstjes in Firestore. Er is geen bezoekersaccount nodig. De bestaande beheerderslogin blijft beschikbaar voor het modereren van productgegevens.
+
+## Project 05 · Daghappen Bonaire
+
+Bezoekers openen de pagina via de homepage, de navigatie of `#daghappen`. De datum volgt Bonaire. De filters voor restaurant of gerecht en maximumprijs werken samen. De homepage toont maximaal drie specials van vandaag, op prijs gesorteerd. In `?test=1#daghappen` komen de gemarkeerde voorbeelden uit de browser.
+
+Beheer gebruikt de bestaande Firestore-collectie `daghappen`. Restaurant, gerecht, omschrijving, prijs in dollars en datum blijven compatibel met bestaande documenten. Nieuw zijn de optionele tekstvelden `allergenen`, `foto` en `reserveringslink`. De laatste twee bevatten een volledige HTTPS-link. Reserveren gaat via het restaurant zelf. Plaatsen en verwijderen verlopen via de bestaande beheerderslogin. Zelfserviceaccounts voor restaurants horen bij het ondernemersportaal.
