@@ -7,7 +7,21 @@
 <meta name="theme-color" content="#205B4D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<!-- Google AdSense: zodra je site is goedgekeurd, plak hier de AdSense-code (het script uit je AdSense-account). -->
+<meta name="google-adsense-account" content="ca-pub-2931961095951078">
+<script>
+(() => {
+  const url = new URL(location.href);
+  if (url.origin !== "https://ruiterdijk.github.io" ||
+      !url.pathname.startsWith("/Bonaire-Prijzen_Test/") ||
+      url.searchParams.get("test") === "1") return;
+  const script = document.createElement("script");
+  script.async = true;
+  script.crossOrigin = "anonymous";
+  script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+    document.querySelector('meta[name="google-adsense-account"]').content;
+  document.head.appendChild(script);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -86,9 +100,6 @@ small{color:#456}
 .oud{color:#b25e00}
 input[type=number],input[type=email],input[type=password],select{width:100%;font:inherit;padding:12px;margin:6px 0 12px;border:2px solid var(--zee);border-radius:12px}
 #status{text-align:center;font-size:.85rem;margin-bottom:8px}
-.ad{background:repeating-linear-gradient(45deg,#fff,#fff 10px,#f6fbfb 10px,#f6fbfb 20px);border:2px dashed var(--lijn);border-radius:16px;padding:12px;margin-bottom:14px;text-align:center;font-size:.95rem}
-.ad small{display:block;margin-bottom:4px}
-.ad a{color:var(--navy);font-weight:600}
 footer{text-align:center;padding:0 14px 30px;font-size:.85rem;color:#456}
 footer button{font:inherit;background:none;border:0;color:#456;text-decoration:underline;cursor:pointer}
 .info h3{margin:18px 0 4px}
@@ -275,7 +286,7 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <button class="knop" onclick="toonPagina('daghappen')" data-i="c3l">Bekijk alle daghappen</button></div>
 <div class="ondernemers"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><div><b data-i="o_t">Voor ondernemers</b><br><span data-i="o_x">Supermarkt of restaurant? Word partner en bereik heel Bonaire.</span></div><button class="knop zacht" onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button></div>
 <button class="knop zacht" style="width:100%;margin-bottom:14px" id="deelapp" data-i="h_deel">Deel met een vriend</button>
-<div id="ad0"></div>
+
 </section>
 
 <section id="pagina-catalogus" class="pagina" aria-labelledby="shop-title">
@@ -316,12 +327,12 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <section id="pagina-daghappen" class="pagina">
 <div class="kaart"><h2 data-i="dh_titel">Daghappen</h2><p class="sub" data-i="dh_sub">Ontdek de restaurantspecials van vandaag.</p><div id="daghappenlijst"></div></div>
 <div class="partner"><div class="pt"><b data-i="partner_t">Samen maken we Bonaire voordeliger.</b><br><span data-i="dh_partner">Heb je een restaurant? Zet hier je daghap.</span></div><button onclick="partner()" data-i="partner_b">Word partner</button></div>
-<div id="ad4"></div>
+
 </section>
 
-<section id="pagina-planner" class="pagina"><div id="wizard"></div><div id="ad1"></div></section>
+<section id="pagina-planner" class="pagina"><div id="wizard"></div></section>
 
-<section id="pagina-prijzen" class="pagina"><div id="ad2"></div>
+<section id="pagina-prijzen" class="pagina">
 <div class="kaart"><h2 data-i="p_titel">Prijzen</h2><p class="sub" data-i="p_sub"></p>
 <div class="prijsraster" id="prijsraster"></div></div>
 <div class="kaart"><h3 data-i="aanb_t">Aanbiedingen</h3><p data-i="aanb_x">Aanbiedingen van supermarkten verschijnen hier zodra ze worden doorgegeven.</p></div>
@@ -341,7 +352,7 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <h3>Recepten en allergieën</h3><p>De recepten zijn algemene suggesties en de hoeveelheden zijn bij benadering. De app kent alleen de producten uit zijn eigen lijst. Lees bij een allergie altijd de verpakking en vraag bij een medisch dieet advies aan je arts of diëtist.</p>
 <h3>Auteursrecht en handelsnamen</h3><p>De namen van supermarkten zijn handelsnamen van hun eigenaren. Ze worden alleen genoemd om aan te geven waar een prijs geldt. Deze app heeft geen band met die supermarkten en wordt niet door hen gesponsord of goedgekeurd. De teksten, het ontwerp en de code van deze app zijn van de maker. Kopiëren of hergebruiken kan alleen met toestemming. Logo's, foto's of teksten van anderen worden alleen gebruikt met toestemming van de eigenaar.</p>
 <h3>Privacy</h3><p>Je hebt geen account nodig. Als je een prijs doorgeeft, slaan we alleen product, winkel, bedrag en datum op, in de database van Firebase (Google). Je keuzes in de planner worden niet opgeslagen. Je vergelijklijst blijft tijdelijk in dit browsertabblad. Je taalkeuze, tekstgrootte, favorieten, eigen barcodekoppelingen en een kopie van de catalogus en prijzen kunnen lokaal op je apparaat worden bewaard. Bij het laden van de app, het lettertype en de database kan Google technische gegevens zoals je IP-adres ontvangen. We vragen geen naam of e-mailadres.</p>
-<h3>Advertenties</h3><p>In de app staan advertenties, die altijd als "Advertentie" zijn gemarkeerd. Ze beïnvloeden de prijsvergelijking niet: de app kiest altijd de goedkoopste winkel op basis van de prijzen. Komen er advertenties van derden (zoals Google AdSense), dan kunnen die cookies gebruiken en passen we deze tekst aan.</p>
+<h3>Advertenties</h3><p>Op de publieke website kan Google AdSense automatisch advertenties plaatsen. Bij het tonen en meten van advertenties kunnen Google en zijn partners cookies gebruiken en gegevens zoals je IP-adres verwerken. De prijsvergelijker berekent de winkelvolgorde uit de productprijzen. <a href="https://policies.google.com/technologies/partner-sites" rel="external">Lees hoe Google gegevens gebruikt op partnersites.</a></p>
 <h3>Talen</h3><p>De knoppen en teksten van de app zijn beschikbaar in het Nederlands, Engels en Papiamentu. De recepten en deze informatiepagina zijn voorlopig alleen in het Nederlands.</p>
 <h3>Contact</h3><p id="contacttekst"></p></div></section>
 
@@ -454,14 +465,12 @@ db=FS.getFirestore(fbApp);auth=AU.getAuth(fbApp);F={...FS,...AU};
 
 // Contact voor vragen en adverteerders. Vul je eigen e-mailadres in tussen de aanhalingstekens.
 const contactMail="Support@BonairePrijzen.nl";
-// Lokale adverteerders, bijvoorbeeld {naam:"Restaurant X",tekst:"10% korting voor gebruikers van deze app",link:"https://voorbeeld.com"}
-const sponsors=[];
 
 // ---------- Talen ----------
 const T={
 nl:{nav_boodschappen:"Producten vergelijken",nav_daghappen:"Daghappen",h_kicker:"SLIM BESPAREN OP BONAIRE",h_titel:"Meer genieten. Minder betalen.",h_sub:"Ontdek waar jouw boodschappen het goedkoopst zijn.",h_cta:"Bekijk producten",h_help:"Waar kunnen we je mee helpen?",c1t:"Boodschappen",c1x:"Vergelijk prijzen van supermarkten.",c1l:"Bekijk producten →",c2t:"Weekplanner",c2x:"Plan je maaltijden en boodschappen.",c2l:"Plan mijn week →",c3t:"Daghappen",c3x:"Ontdek de restaurantspecials van vandaag.",c3l:"Bekijk daghappen →",partner_t:"Samen maken we Bonaire voordeliger.",partner_x:"Ben jij een lokale supermarkt of restauranteigenaar?",partner_b:"Word partner",dh_titel:"Daghappen",dh_sub:"Ontdek de restaurantspecials van vandaag.",dh_geen:"Er zijn voor vandaag nog geen daghappen.",dh_partner:"Heb je een restaurant? Zet hier je daghap.",nav_start:"Home",nav_mandje:"Mandje",nav_week:"Weekplanner",nav_meer:"Meer",nav_prijzen:"🏷️ Prijzen",nav_info:"ℹ️ Informatie",f_info:"Informatie en voorwaarden",f_beheer:"Beheer",
 h_welkom:"Welkom!",h_tekst:"Zoek de goedkoopste supermarkt op Bonaire.",h_mandje:"Waar is mijn mandje het goedkoopst?",h_week:"Maak een weekmenu",h_prijzen:"Bekijk alle prijzen",h_deel:"Deel met een vriend",
-deeltekst:"Gratis prijschecker voor Bonaire:",advertentie:"Advertentie",adtekst:"Hier kan jouw advertentie staan.",adcontact:"Neem contact op",
+deeltekst:"Gratis prijschecker voor Bonaire:",
 m_titel:"Mijn mandje",m_sub:"Kies wat je nodig hebt. Wij zoeken de goedkoopste supermarkt.",m_bereken:"Zoek de goedkoopste",m_leeg:"Kies eerst minstens één product.",m_goedkoopst:"Goedkoopste supermarkt",m_bespaar:"Je bespaart ${x} ten opzichte van de duurste.",m_deel:"Deel op WhatsApp",m_geschat:"{n} prijs(zen) geschat",
 volgende:"Volgende",terug:"Terug",maak:"Maak mijn weekmenu 🚀",opnieuw:"Opnieuw beginnen",
 s_budget:"Wat is je budget?",s_budget_s:"Hoeveel dollar heb je voor de boodschappen?",s_pers:"Voor hoeveel personen?",s_pers_s:"Samen aan tafel.",s_dagen:"Hoeveel dagen?",s_dagen_s:"Voor hoeveel dagen maken we een menu?",
@@ -480,7 +489,7 @@ st_ok:"Verbonden ✅",st_off:"Geen verbinding. Je ziet de laatst bekende prijzen
 u_kilo:"per kilo",u_liter:"per liter",u_brood:"per brood",u_doos:"per doos van 12",u_blik:"per blik",u_pak:"per pak",u_fles:"per fles",nav_mandje:"Winkelmandje",nav_boodschappen:"Producten vergelijken",nav_week:"Weekplanner",nav_daghappen:"Daghappen",p_titel:"Boodschappen en prijzen",h_titel:"Meer genieten. Minder betalen.",h_intro:"Vergelijk supermarktprijzen op Bonaire, plan je week en ontdek de daghappen.",hm_t:"Producten vergelijken",hm_x:"Zoek een product en bekijk de prijzen en aanbiedingen per supermarkt.",h_cta:"Bekijk producten",c1t:"Boodschappen en aanbiedingen",c1x:"Bekijk de prijzen per supermarkt en wanneer ze zijn bijgewerkt.",c1l:"Bekijk boodschappen",c2t:"Weekplanner",c2x:"Plan je maaltijden en boodschappen binnen je budget.",c2l:"Plan mijn week",c3t:"Daghappen Bonaire",c3x:"De restaurantspecials van vandaag.",c3l:"Bekijk alle daghappen",o_t:"Voor ondernemers",o_x:"Supermarkt of restaurant? Word partner en bereik heel Bonaire.",o_b:"Ondernemersportaal",o_titel:"Ondernemersportaal",o_tekst:"Het ondernemersportaal komt eraan. Supermarkten kunnen straks hun aanbiedingen beheren en restaurants hun daghap. Wil je als eerste meedoen? Neem contact op.",o_beheer:"Beheer (alleen beheerder)",bn_home:"Home",bn_mandje:"Mandje",bn_boodschappen:"Producten",bn_week:"Week",bn_dagh:"Daghappen",skip:"Naar de inhoud",aanb_t:"Aanbiedingen",aanb_x:"Aanbiedingen van supermarkten verschijnen hier zodra ze worden doorgegeven."},
 en:{nav_boodschappen:"Compare products",nav_daghappen:"Daily specials",h_kicker:"SMART SAVING ON BONAIRE",h_titel:"Enjoy more. Pay less.",h_sub:"Find out where your groceries are cheapest.",h_cta:"Browse products",h_help:"How can we help you?",c1t:"Groceries",c1x:"Compare supermarket prices.",c1l:"See products →",c2t:"Meal planner",c2x:"Plan your meals and groceries.",c2l:"Plan my week →",c3t:"Daily specials",c3x:"Discover today's restaurant specials.",c3l:"See specials →",partner_t:"Together we make Bonaire more affordable.",partner_x:"Do you own a local supermarket or restaurant?",partner_b:"Become a partner",dh_titel:"Daily specials",dh_sub:"Discover today's restaurant specials.",dh_geen:"No specials for today yet.",dh_partner:"Own a restaurant? Post your special here.",nav_start:"Home",nav_mandje:"Basket",nav_week:"Meal plan",nav_meer:"More",nav_prijzen:"🏷️ Prices",nav_info:"ℹ️ Information",f_info:"Information and terms",f_beheer:"Admin",
 h_welkom:"Welcome!",h_tekst:"Find the cheapest supermarket on Bonaire.",h_mandje:"Where is my basket cheapest?",h_week:"Make a weekly meal plan",h_prijzen:"See all prices",h_deel:"Share with a friend",
-deeltekst:"Free price checker for Bonaire:",advertentie:"Advertisement",adtekst:"Your ad could be here.",adcontact:"Get in touch",
+deeltekst:"Free price checker for Bonaire:",
 m_titel:"My basket",m_sub:"Pick what you need. We find the cheapest supermarket.",m_bereken:"Find the cheapest",m_leeg:"Please pick at least one product first.",m_goedkoopst:"Cheapest supermarket",m_bespaar:"You save ${x} compared to the most expensive.",m_deel:"Share on WhatsApp",m_geschat:"{n} price(s) estimated",
 volgende:"Next",terug:"Back",maak:"Make my meal plan 🚀",opnieuw:"Start again",
 s_budget:"What is your budget?",s_budget_s:"How many dollars do you have for groceries?",s_pers:"For how many people?",s_pers_s:"Around the table.",s_dagen:"How many days?",s_dagen_s:"For how many days should we plan?",
@@ -499,7 +508,7 @@ st_ok:"Connected ✅",st_off:"No connection. You see the last known prices.",
 u_kilo:"per kilo",u_liter:"per litre",u_brood:"per loaf",u_doos:"per box of 12",u_blik:"per can",u_pak:"per pack",u_fles:"per bottle",nav_mandje:"Basket",nav_boodschappen:"Compare products",nav_week:"Meal planner",nav_daghappen:"Daily specials",p_titel:"Groceries and prices",h_titel:"Enjoy more. Pay less.",h_intro:"Compare supermarket prices on Bonaire, plan your week and discover the daily specials.",hm_t:"Compare products",hm_x:"Find a product and compare supermarket prices and offers.",h_cta:"Browse products",c1t:"Groceries and offers",c1x:"See prices per supermarket and when they were last updated.",c1l:"See groceries",c2t:"Meal planner",c2x:"Plan your meals and groceries within your budget.",c2l:"Plan my week",c3t:"Daily specials Bonaire",c3x:"Today's restaurant specials.",c3l:"See all daily specials",o_t:"For businesses",o_x:"Supermarket or restaurant? Become a partner and reach all of Bonaire.",o_b:"Business portal",o_titel:"Business portal",o_tekst:"The business portal is coming. Supermarkets will be able to manage their offers and restaurants their daily special. Want to join first? Get in touch.",o_beheer:"Admin (administrator only)",bn_home:"Home",bn_mandje:"Basket",bn_boodschappen:"Products",bn_week:"Week",bn_dagh:"Specials",skip:"Skip to content",aanb_t:"Offers",aanb_x:"Supermarket offers will appear here as soon as they are submitted."},
 pap:{nav_boodschappen:"Kompará produkto",nav_daghappen:"Plato di dia",h_kicker:"AHORO INTELIGENTE NA BONEIRU",h_titel:"Goza mas. Paga ménos.",h_sub:"Deskubrí unda bo kumpra ta mas barata.",h_cta:"Wak produktonan",h_help:"Kon nos por yuda bo?",c1t:"Kumpra",c1x:"Kompará preis di supermerkado.",c1l:"Wak produktonan →",c2t:"Menu di siman",c2x:"Planiá bo kuminda i kumpra.",c2l:"Planiá mi siman →",c3t:"Plato di dia",c3x:"Deskubrí e platonan spesial di restorantnan di awe.",c3l:"Wak platonan →",partner_t:"Huntu nos ta hasi Boneiru mas barata.",partner_x:"Bo ta dunjo di un supermerkado of restorant local?",partner_b:"Bira sosio",dh_titel:"Plato di dia",dh_sub:"Deskubrí e platonan spesial di awe.",dh_geen:"Ainda no tin plato di dia pa awe.",dh_partner:"Bo tin un restorant? Pone bo plato di dia aki.",nav_start:"Inicio",nav_mandje:"Mi lista",nav_week:"Menu di siman",nav_meer:"Mas",nav_prijzen:"🏷️ Preis",nav_info:"ℹ️ Informashon",f_info:"Informashon i kondishon",f_beheer:"Beheer",
 h_welkom:"Bon bini!",h_tekst:"Hañ e supermerkado mas barata na Boneiru.",h_mandje:"Unda mi lista ta mas barata?",h_week:"Hasi un menu di siman",h_prijzen:"Wak tur preis",h_deel:"Kompartí ku un amigu",
-deeltekst:"Preischeker gratis pa Boneiru:",advertentie:"Anunsio",adtekst:"Aki por tin bo anunsio.",adcontact:"Tuma kontakto",
+deeltekst:"Preischeker gratis pa Boneiru:",
 m_titel:"Mi lista di kumpra",m_sub:"Skohe loke bo mester. Nos ta buska e supermerkado mas barata.",m_bereken:"Buska e mas barata",m_leeg:"Skohe prome por lo menos un produkto.",m_goedkoopst:"Supermerkado mas barata",m_bespaar:"Bo ta hasi ahorro di ${x} kompará ku e mas karu.",m_deel:"Kompartí riba WhatsApp",m_geschat:"{n} preis estimá",
 volgende:"Siguiente",terug:"Bèk",maak:"Hasi mi menu 🚀",opnieuw:"Kuminsá di nobo",
 s_budget:"Kuantu ta bo presupuesto?",s_budget_s:"Kuantu dòler bo tin pa kumpra?",s_pers:"Pa kuantu persona?",s_pers_s:"Hunto na mesa.",s_dagen:"Kuantu dia?",s_dagen_s:"Pa kuantu dia nos ta hasi un menu?",
@@ -628,17 +637,6 @@ const maalEmoji={ontbijt:"🌅",lunch:"🥪",avond:"🍽️"};
 let prijzen={};
 const S={budget:50,pers:2,dagen:7,maal:["avond"],winkel:"",app:["gas"],dieet:[],all:[],huis:[],mand:{}};
 let stap=0,inResultaat=false;
-
-// ---------- Advertenties ----------
-function adHtml(){
-if(sponsors.length){
-const s=sponsors[Math.floor(Math.random()*sponsors.length)];
-return`<div class="ad"><small>${t("advertentie")}</small><b>${s.naam}</b><br>${s.tekst}${s.link?` <a href="${s.link}" target="_blank" rel="noopener sponsored">Info</a>`:""}</div>`;
-}
-const c=contactMail?` <a href="mailto:${esc(contactMail)}">${t("adcontact")}</a>`:"";
-return`<div class="ad"><small>${t("advertentie")}</small>${t("adtekst")}${c}</div>`;
-}
-// Zodra Google AdSense is goedgekeurd: vervang de placeholder in adHtml() door je <ins class="adsbygoogle"> blok.
 
 // ---------- Prijzen ----------
 function prijsVan(naam,w){
@@ -1312,7 +1310,6 @@ document.documentElement.lang=lang=="pap"?"pap":lang;
 $("taal").value=lang;
 document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
 vulSelects();renderMandjeV2();toonPrijzen();toonDaghappen();
-["ad0","ad1","ad2","ad3","ad4"].forEach(id=>{const e=$(id);if(e)e.innerHTML=adHtml()});
 if(inResultaat)toonPlan();else toonStap();
 }
 $("taal").onchange=e=>{lang=e.target.value;bewaar("taal",lang);pasTaalToe()};
