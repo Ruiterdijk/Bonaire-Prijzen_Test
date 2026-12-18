@@ -49,6 +49,6 @@ Beheer gebruikt de bestaande Firestore-collectie `daghappen`. Restaurant, gerech
 
 ## Project 07 · Google AdSense Auto ads
 
-De homepage laadt het officiële Auto ads-script één keer per document. Vul in de head van index.html de openbare uitgevers-ID (`ca-pub-` gevolgd door zestien cijfers) en de exacte productiehost in. Lege instellingen, andere hosts, lokaal geopende bestanden en `?test=1` laden geen advertenties. De site bevat geen handmatige advertentieblokken. Google bepaalt de plaatsing via de instellingen van de uitgever.
+De homepage bevat de openbare verificatiemetatag voor AdSense en laadt het officiële Auto ads-script eenmaal per document op `https://ruiterdijk.github.io/Bonaire-Prijzen_Test/`. De demo (`?test=1`), lokale bestanden en andere hosts laden het script niet. Google bepaalt de plaatsing via de instellingen van de uitgever.
 
 Voor livegang: koppel het domein in AdSense en verifieer het met de code of metatag uit het account. Publiceer op de hoofdpagina van het aangemelde domein. Vraag de beoordeling aan, configureer de toepasselijke toestemmingsmelding onder Privacy en berichten en zet Automatische advertenties aan onder Advertenties. Gebruik de AdSense-preview om de plaatsing rond de vergelijker en Weekplanner te controleren. Gebruik voor ads.txt op het hoofddomein de exacte regel uit het uitgeversaccount.
