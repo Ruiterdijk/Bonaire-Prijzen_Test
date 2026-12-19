@@ -11,7 +11,7 @@ Start vanuit deze map met `python3 -m http.server 8000`. Open `http://localhost:
 - De homepage en de desktop- en mobiele navigatie openen **Boodschappen & aanbiedingen**. Desktop toont filters, catalogus en mandje naast elkaar. Mobiel heeft uitklapbare filters en een uitklapbaar mandje.
 - Producten zijn doorzoekbaar op naam, merk en categorie. De productkaart toont de verpakking, winkelprijs en eenheidsprijs wanneer beschikbaar. De winkel- en categoriefilters en de lokaal bewaarde favorieten kunnen worden gecombineerd.
 - Het overzicht met aanbiedingen toont per product en supermarkt de laagste actieve actie en de einddatum. De filter volgt de geldigheid op Bonaire. De winkelprofielen leiden naar de eigen prijsselectie. Er zijn bronlinks voor Van den Tweel (Weekknallers), Warehouse (winkelinformatie) en BonDiGro (winkelwebsite).
-- Hetzelfde product-ID, dezelfde winkelprijzen en hetzelfde actieve mandje worden gebruikt als in Project 02. Toevoegen, verwijderen, vergelijken, budgetten en opgeslagen mandjes lopen daardoor via de bestaande functies.
+- Hetzelfde product-ID, dezelfde winkelprijzen en hetzelfde actieve mandje worden gebruikt als in Project 02. Toevoegen, verwijderen, vergelijken en budgetten gebruiken dezelfde tijdelijke lijst.
 - Productdetails tonen de winkelvergelijking, herkomst, controledatum en beschikbare prijshistorie. Bij een prijsinzending kan de bezoeker een bonfoto openen, de datum en de prijs voor de getoonde verpakking overnemen en deze ter controle versturen. De foto blijft op het apparaat.
 - Het productbeheer ondersteunt een optionele barcode. De scanner accepteert getypte codes of foto’s. Naast de ingebouwde detector is er een lokale lezer voor rechte EAN-8/EAN-13- en UPC-A-barcodes. Een onbekende code kan de bezoeker op het eigen apparaat koppelen aan de juiste merk- en verpakkingsvariant.
 
@@ -26,3 +26,17 @@ De catalogus en de winkelmand gebruiken dezelfde Firebase-abonnementen, prijsber
 Getest in WebKit op schermbreedtes van 390 en 1200 pixels met de bestaande testcatalogus. De controle omvatte de link vanaf de homepage, zoeken op merk, geldige en verlopen aanbiedingen, productdetails, geschiedenis, mandje, winkelprofielen, taalwissel, lokale bonfoto en barcodes. EAN-8 en EAN-13 zijn ook met onafhankelijk gegenereerde patronen getest.
 
 Voor ingebruikname: een echte actie invoeren via **Beheer → Catalogus en prijzen → Aanbiedingen** en de daadwerkelijke Firebase-beheerrechten controleren. Er is geen automatische winkelimport of centrale opslag van bonfoto’s ingericht. De publicatie van deze versie vereist schrijftoegang tot de GitHub-repository. De drie eerdere ontwikkelcommits horen mee als de versie vanaf `development` naar `main` gaat.
+
+## Project 04 · Weekplanner
+
+Open `#weekplanner` voor de planner of `?test=1#weekplanner` voor de versie met testprijzen. De bestaande homepage en navigatie openen dezelfde planner. De bezoeker kiest in de oorspronkelijke negen stappen, met één vraag per scherm, schuifregelaars en keuzetegels, budget, personen, dagen, maaltijden, keukenapparatuur, dieet, allergenen, supermarkt en voorraad.
+
+`weekplanner.js` koppelt receptingrediënten aan actieve producten met een passende identiteit en eenheid. De planner telt ingrediënten over het hele menu op en berekent hoeveel verpakkingen nodig zijn. Per ingrediënt kiest hij één verpakkingsvariant met de laagste aankoopkosten bij de geselecteerde winkel. Daarna vergelijkt hij hetzelfde menu bij de andere winkels. De keukenvoorraad telt mee als reeds aanwezig. Bij ontbrekende winkelprijzen gebruikt hij de bestaande oude prijs of een gemarkeerde richtprijs. De planner bouwt het menu dag voor dag op. Als het budget te krap is, geeft hij het haalbare aantal dagen aan. Dit is een menuvoorstel, geen garantie op het goedkoopst mogelijke receptenrooster.
+
+Het resultaat toont recepten, een boodschappenlijst en de prijsindicatie. Catalogusproducten kunnen in één keer bij de actieve lijst van Project 02. Eventuele ingrediënten zonder catalogusproduct blijven apart zichtbaar. De limiet van 99 verpakkingen per mandregel wordt vóór de overdracht gecontroleerd. De planner schrijft geen nieuwe prijzen of persoonsgegevens naar Firebase.
+
+Getest met testprijzen in WebKit bij 390 en 1200 pixels, met onder meer vegetarische gerechten, voorraad, een krap budget en de overdracht aan het mandje. De recepten en hun bereidingsstappen zijn Nederlandstalig, zoals in de vorige versie.
+
+## Tijdelijke vergelijklijst
+
+De homepage en navigatie hebben één ingang voor **Producten vergelijken**. Vanuit de catalogus of de Weekplanner kan de bezoeker een lijst samenstellen en winkeltotalen vergelijken. De lijst en het budget blijven in sessionStorage voor dit tabblad. De site leest, schrijft en verwijdert geen persoonlijke lijstjes in Firestore. Er is geen bezoekersaccount nodig. De bestaande beheerderslogin blijft beschikbaar voor het modereren van productgegevens.
