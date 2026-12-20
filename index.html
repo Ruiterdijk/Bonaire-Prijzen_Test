@@ -258,8 +258,8 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <button class="logo" id="titel" aria-label="Bonaire Prijschecker, naar de startpagina"><span class="logo-b" aria-hidden="true">🦩</span><span class="logo-t"><b>Bonaire Prijschecker</b><small data-i="h_titel">Meer genieten. Minder betalen.</small></span></button>
 <div class="topnav" role="navigation" aria-label="Hoofdmenu">
 <button data-p="home" onclick="toonPagina('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i="nav_start">Home</span></button>
-<button data-p="catalogus" onclick="toonPagina('catalogus')"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i="nav_boodschappen">Producten vergelijken</span></button>
 <button data-p="planner" onclick="startWeek()"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i="nav_week">Weekplanner</span></button>
+<button data-p="catalogus" onclick="toonPagina('catalogus')"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i="nav_boodschappen">Producten vergelijken</span></button>
 <button data-p="daghappen" onclick="toonPagina('daghappen')"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg><span data-i="nav_daghappen">Daghappen</span></button>
 </div>
 <div class="tools">
@@ -273,14 +273,14 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 
 <section id="pagina-home" class="pagina zichtbaar">
 <div class="intro"><h1 class="slogan" data-i="h_titel">Meer genieten. Minder betalen.</h1><p data-i="h_intro">Vergelijk supermarktprijzen op Bonaire, plan je week en ontdek de daghappen.</p></div>
-<button class="hoofdkaart" onclick="toonPagina('catalogus')">
-<span class="hk-tekst"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span>
-<b data-i="hm_t">Producten vergelijken</b><span data-i="hm_x">Kies wat je nodig hebt en zie meteen in welke supermarkt je het goedkoopst uit bent.</span>
-<span class="hk-cta"><span data-i="h_cta">Bekijk producten</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></span>
-<span class="foto"><span aria-hidden="true">🛍️</span><img src="fotos/hero.jpg" alt="" onerror="this.remove()"></span>
+<button class="hoofdkaart" onclick="startWeek()">
+<span class="hk-tekst"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span>
+<b data-i="c2t">Weekplanner</b><span data-i="c2x">Plan je maaltijden en boodschappen binnen je budget.</span>
+<span class="hk-cta"><span data-i="c2l">Plan mijn week</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></span>
+<span class="foto" aria-hidden="true">🍽️</span>
 </button>
 <div class="twee">
-<button class="kk2" onclick="startWeek()"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span><b data-i="c2t">Weekplanner</b><span class="tx" data-i="c2x">Plan je maaltijden en boodschappen binnen je budget.</span><span class="lnk"><span data-i="c2l">Plan mijn week</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></button>
+<button class="kk2" onclick="toonPagina('catalogus')"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span><b data-i="hm_t">Producten vergelijken</b><span class="tx" data-i="hm_x">Zoek een product en bekijk de prijzen en aanbiedingen per supermarkt.</span><span class="lnk"><span data-i="h_cta">Bekijk producten</span><svg class="ic" aria-hidden="true"><use href="#i-pijl"/></svg></span></button>
 </div>
 <div class="dhkaart"><div class="dhkop"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg></span><div><b data-i="c3t">Daghappen Bonaire</b><span data-i="c3x">De restaurantspecials van vandaag.</span></div></div>
 <div id="dhvoorproef"></div>
@@ -444,8 +444,8 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <footer><span>© 2026 Bonaire Prijschecker</span><span><button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button><button onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button><button onclick="toonPagina('admin')" data-i="f_beheer">Beheer</button></span></footer>
 <div class="bottomnav" role="navigation" aria-label="Snelmenu">
 <button data-p="home" onclick="toonPagina('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i="bn_home">Home</span></button>
-<button data-p="catalogus" onclick="toonPagina('catalogus')"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i="bn_boodschappen">Producten</span></button>
 <button data-p="planner" onclick="startWeek()"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i="bn_week">Week</span></button>
+<button data-p="catalogus" onclick="toonPagina('catalogus')"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i="bn_boodschappen">Producten</span></button>
 <button data-p="daghappen" onclick="toonPagina('daghappen')"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg><span data-i="bn_dagh">Daghappen</span></button>
 </div>
 
