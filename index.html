@@ -240,6 +240,7 @@ details>summary{cursor:pointer;font-weight:700;padding:10px 0}
 label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 </style>
 <link rel="stylesheet" href="boodschappen.css">
+<link rel="stylesheet" href="daghappen.css">
 </head>
 <body>
 <a class="skip" href="#hoofd" data-i="skip">Naar de inhoud</a>
@@ -325,7 +326,19 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 </section>
 
 <section id="pagina-daghappen" class="pagina">
-<div class="kaart"><h2 data-i="dh_titel">Daghappen</h2><p class="sub" data-i="dh_sub">Ontdek de restaurantspecials van vandaag.</p><div id="daghappenlijst"></div></div>
+<div class="kaart">
+<h2 data-special-text="title">Daghappen Bonaire</h2>
+<p class="sub" data-special-text="intro">Ontdek wat restaurants op Bonaire serveren en voor welke prijs.</p>
+<p id="dh-demo" data-special-text="demo" hidden></p>
+<div class="dh-days"><button type="button" data-special-day="today" data-special-text="today">Vandaag</button>
+<button type="button" data-special-day="tomorrow" data-special-text="tomorrow">Morgen</button></div>
+<div class="dh-filters">
+<label><span data-special-text="date">Kies een datum</span><input id="dh-date" type="date"></label>
+<label><span data-special-text="search">Zoek een restaurant of gerecht</span><input id="dh-search" type="search"></label>
+<label><span data-special-text="budget">Prijs per persoon</span><select id="dh-budget"><option value=""></option><option value="15"></option><option value="20"></option><option value="25"></option></select></label>
+</div>
+<button type="button" id="dh-reset" data-special-text="reset" hidden>Wis filters</button>
+<p id="dh-status" role="status"></p><div id="daghappenlijst"></div></div>
 <div class="partner"><div class="pt"><b data-i="partner_t">Samen maken we Bonaire voordeliger.</b><br><span data-i="dh_partner">Heb je een restaurant? Zet hier je daghap.</span></div><button onclick="partner()" data-i="partner_b">Word partner</button></div>
 
 </section>
@@ -409,11 +422,14 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <div class="knoppen"><button class="knop hoofd" id="av-mdoe" hidden>Migreer nu</button></div></details>
 </div>
 <div class="kaart"><h2>Daghappen</h2><p class="sub">Voeg de daghap van een restaurant toe. Hij staat op de gekozen datum in de app.</p>
-<label>Restaurant</label><input id="dr" type="text" maxlength="60">
-<label>Gerecht</label><input id="dg" type="text" maxlength="80">
-<label>Omschrijving (optioneel)</label><input id="do" type="text" maxlength="140">
-<label>Prijs in dollars</label><input id="dp" type="number" step="0.01" min="0" max="500">
-<label>Datum</label><input id="dd" type="date">
+<label for="dr">Restaurant</label><input id="dr" type="text" maxlength="60">
+<label for="dg">Gerecht</label><input id="dg" type="text" maxlength="80">
+<label for="do">Omschrijving (optioneel)</label><input id="do" type="text" maxlength="140">
+<label for="dh-allergenen">Allergenen (optioneel)</label><input id="dh-allergenen" maxlength="140">
+<label for="dh-foto">Fotolink (optioneel, https)</label><input id="dh-foto" type="url">
+<label for="dh-link">Reserveringslink van het restaurant (optioneel, https)</label><input id="dh-link" type="url">
+<label for="dp">Prijs per persoon in dollars</label><input id="dp" type="number" step="0.01" min="0" max="500">
+<label for="dd">Datum</label><input id="dd" type="date">
 <div class="knoppen"><button class="knop hoofd" id="dhopslaan">Toevoegen</button></div>
 <h3>Alle daghappen</h3><div id="dhlijst"></div></div>
 <div class="kaart"><h2>Eén prijs aanpassen</h2>
@@ -437,6 +453,7 @@ label[for=mk-budget]{display:block;margin-top:14px;font-weight:600}
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 import {plannerPrices,addPlanToCart} from "./weekplanner.js";
+import {startDaghappen, specialUrl} from "./daghappen.js";
 import {startCatalogus} from "./boodschappen.js";
 import {validCode} from "./barcode.js";
 const $=id=>document.getElementById(id);
@@ -658,8 +675,9 @@ b.classList.toggle("actief",a);
 if(a)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
 });
 window.scrollTo(0,0);
-$("hoofd").classList.toggle("breed",n==="mandje"||n==="catalogus");
+$("hoofd").classList.toggle("breed",n==="mandje"||n==="catalogus"||n==="daghappen");
 if(n==="catalogus")catalogus.language();
+if(n==="daghappen")specials.render();
 $("hoofd").focus({preventScroll:true});
 };
 window.startWeek=()=>{stap=0;inResultaat=false;toonStap();toonPagina("planner")};
@@ -1309,7 +1327,7 @@ function pasTaalToe(){
 document.documentElement.lang=lang=="pap"?"pap":lang;
 $("taal").value=lang;
 document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
-vulSelects();renderMandjeV2();toonPrijzen();toonDaghappen();
+vulSelects();renderMandjeV2();toonPrijzen();specials.render();
 if(inResultaat)toonPlan();else toonStap();
 }
 $("taal").onchange=e=>{lang=e.target.value;bewaar("taal",lang);pasTaalToe()};
@@ -1438,38 +1456,35 @@ if($("beheer").style.display!="none")bouwSnel();
 // ---------- Daghappen en partners ----------
 window.partner=()=>{if(contactMail)location.href="mailto:"+contactMail+"?subject=Partner%20Bonaire%20Prijschecker";else toonPagina("info")};
 let dagh=[];
-function toonDaghappen(){
-const el=$("daghappenlijst");
-const nu=dagh.filter(d=>d.datum==vandaag());
-const vp=$("dhvoorproef");
-if(vp)vp.innerHTML=nu.length?nu.slice(0,3).map(d=>`<div class="dh"><span><b>${esc(d.restaurant)}</b> · ${esc(d.gerecht)}</span><span class="kosten">$${Number(d.prijs).toFixed(2)}</span></div>`).join(""):`<p class="klein">${t("dh_geen")}</p>`;
-if(!nu.length){el.innerHTML=`<p>${t("dh_geen")}</p>`;return}
-el.innerHTML=nu.map(d=>`<div class="dh"><div><b>${esc(d.restaurant)}</b><br>${esc(d.gerecht)}${d.omschrijving?`<br><small>${esc(d.omschrijving)}</small>`:""}</div><div class="kosten">$${Number(d.prijs).toFixed(2)}</div></div>`).join("");
-}
+const specials=startDaghappen({getLang:()=>lang,esc,test:TEST,connected:!!db});
 function toonAdminDagh(){
 const el=$("dhlijst");if(!el)return;
 const l=[...dagh].sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));
 el.innerHTML=l.length?l.map(d=>`<div class="rij"><span><b>${esc(d.restaurant)}</b> · ${esc(d.gerecht)}<br><small>${esc(d.datum)} · $${Number(d.prijs).toFixed(2)}</small></span><button data-id="${esc(d.id)}">🗑️</button></div>`).join(""):'<p class="klein">Nog geen daghappen.</p>';
 el.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
-if(!confirm("Deze daghap verwijderen?"))return;
+if(!adminOk() || !confirm("Deze daghap verwijderen?"))return;
 try{await F.deleteDoc(F.doc(db,"daghappen",b.dataset.id))}catch(e){alert("Verwijderen mislukt: "+e.message)}
 });
 }
 $("dd").value=vandaag();
 $("dhopslaan").onclick=async()=>{
+if(!adminOk())return;
 const r=$("dr").value.trim(),g=$("dg").value.trim(),o=$("do").value.trim(),p=parseFloat($("dp").value),d=$("dd").value||vandaag();
 if(!r||!g||isNaN(p)||p<0||p>500)return alert("Vul restaurant, gerecht en een prijs in.");
-if(!db)return;
+const foto=$("dh-foto").value.trim(),reserveringslink=$("dh-link").value.trim(),allergenen=$("dh-allergenen").value.trim();
+if((foto && !specialUrl(foto)) || (reserveringslink && !specialUrl(reserveringslink)))return alert("Gebruik een volledige https-link.");
+if(d < vandaag())return alert("Kies vandaag of een toekomstige datum.");
+$("dhopslaan").disabled=true;
 try{
-await F.addDoc(F.collection(db,"daghappen"),{restaurant:r.slice(0,60),gerecht:g.slice(0,80),omschrijving:o.slice(0,140),prijs:Math.round(p*100)/100,datum:d});
-["dg","do","dp"].forEach(i=>$(i).value="");
-}catch(e){alert("Toevoegen mislukt: "+e.message)}
+await F.addDoc(F.collection(db,"daghappen"),{restaurant:r.slice(0,60),gerecht:g.slice(0,80),omschrijving:o.slice(0,140),prijs:Math.round(p*100)/100,datum:d,...(foto?{foto}:{}),...(reserveringslink?{reserveringslink}:{}),...(allergenen?{allergenen}:{})});
+["dg","do","dp","dh-foto","dh-link","dh-allergenen"].forEach(i=>$(i).value="");
+}catch(e){alert("Toevoegen mislukt: "+e.message)}finally{$("dhopslaan").disabled=false}
 };
-if(db){
+if(db && !TEST){
 F.onSnapshot(F.collection(db,"daghappen"),s=>{
 dagh=[];s.forEach(d=>dagh.push({id:d.id,...d.data()}));
-toonDaghappen();toonAdminDagh();
-},e=>{$("daghappenlijst").innerHTML="<p>"+t("dh_geen")+"</p>"});
+specials.update(dagh,"ready");toonAdminDagh();
+},()=>{dagh=[];specials.update(dagh,"offline");toonAdminDagh()});
 }
 
 // ---------- Beheer: catalogus en prijzen (project 02) ----------
@@ -1683,6 +1698,7 @@ lang:()=>lang,go:toonPagina,showCart:()=>{toonPagina("mandje");zetScherm("mandje
 $("pdlg").addEventListener("close",catalogus.clearReceipt);
 // ---------- Start ----------
 pasTaalToe();
+if(location.hash==="#daghappen")toonPagina("daghappen");
 if(location.hash==="#weekplanner")startWeek();
 if(location.hash==="#boodschappen")toonPagina("catalogus");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
