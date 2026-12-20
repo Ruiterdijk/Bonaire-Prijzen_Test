@@ -8,16 +8,16 @@ const bronnen = {
   "Bondigro":["BonDiGro","https://www.bondigro.com/"]
 };
 const labels = {
-  title:["Boodschappen & aanbiedingen","Groceries & offers","Kompras i oferta"],
-  intro:["Vergelijk producten en vul je mandje voor je volgende winkelbezoek.","Compare products and fill your basket for your next shop.","Kompará produktonan i yena bo makutu pa bo siguiente kompra."],
+  title:["Producten vergelijken","Compare products","Kompará produkto"],
+  intro:["Bekijk prijzen per supermarkt. Zet producten op je lijst om ook het totaal te vergelijken.","Compare store prices. Add products to your list to compare totals.","Kompará preis di supermerkado. Agregá produkto na bo lista pa kompará e total."],
   products:["Producten","Products","Produktonan"], offers:["Aanbiedingen","Offers","Oferta"], stores:["Winkels & folders","Stores & flyers","Tiendanan i foyeto"],
   search:["Zoek een product","Find a product","Buska un produkto"], filter:["Filters","Filters","Filtronan"], group:["Categorie","Category","Kategoria"],
   all:["Alles","All","Tur"],store:["Supermarkt","Supermarket","Supermerkado"], reset:["Wis filters","Clear filters","Kita filtronan"],
   empty:["Geen producten gevonden.","No products found.","No a haña produkto."],
   noOffers:["Geen bevestigde aanbiedingen voor deze selectie.","No confirmed offers for this selection.","No tin oferta konfirmá pa e selekshon aki."],
-  cart:["Mijn mandje","My basket","Mi makutu"],emptyCart:["Je mandje is leeg.","Your basket is empty.","Bo makutu ta bashí."],
-  estimate:["Richtprijs","Estimate","Estimashon"],from:["Vanaf","From","For di"],add:["Toevoegen","Add","Agregá"],less:["Minder","Remove one step","Ménos"],
-  details:["Vergelijk prijzen","Compare prices","Kompará preis"],compare:["Vergelijk mijn mandje","Compare my basket","Kompará mi makutu"],
+  cart:["Mijn lijst","My list","Mi lista"],emptyCart:["Je lijst is leeg.","Your list is empty.","Bo lista ta bashí."],
+  estimate:["Richtprijs","Estimate","Estimashon"],from:["Vanaf","From","For di"],add:["Zet op mijn lijst","Add to my list","Pone riba mi lista"],less:["Minder","Remove one step","Ménos"],
+  details:["Vergelijk prijzen","Compare prices","Kompará preis"],compare:["Vergelijk mijn lijst","Compare my list","Kompará mi lista"],
   submit:["Prijs doorgeven","Submit a price","Manda un preis"],source:["Bekijk bron","View source","Wak fuente"],
   until:["t/m","through","te ku"],none:["Nog geen winkelprijs","No store price yet","Ainda no tin preis di tienda"],
   history:["Prijshistorie","Price history","Historia di preis"],noHistory:["Nog geen eerdere metingen.","No earlier prices yet.","Ainda no tin preis anterior."],
