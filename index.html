@@ -247,6 +247,14 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 
 #pagina-home .sunset-second .sunset-card-art{width:clamp(64px,13vw,112px);height:auto;flex:none;display:block}
 #pagina-home .hoofdkaart .foto .sunset-card-art{max-width:340px}
+#pagina-admin .beheer-frame{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+#pagina-admin .beheer-nav{position:sticky;top:14px;display:flex;flex-direction:column;gap:6px;padding:10px;background:#403185;color:white;border-radius:18px}
+#pagina-admin .beheer-nav button{border:0;background:transparent;color:inherit;text-align:left;padding:10px;border-radius:10px;cursor:pointer;font:inherit;white-space:nowrap}
+#pagina-admin .beheer-nav button[aria-pressed="true"]{background:#f3b63e;color:#241a49;font-weight:800}
+#pagina-admin .beheer-panel[hidden]{display:none}
+#pagina-admin .beheer-waarschuwing{background:#fff0ca;color:#39294d;padding:12px;border-radius:9px}
+#pagina-admin .beheer-panel .kaart{margin-bottom:12px}
+@media(max-width:700px){#pagina-admin .beheer-frame{grid-template-columns:minmax(0,1fr);gap:10px}#pagina-admin .beheer-nav{position:relative;top:auto;flex-direction:row;overflow-x:auto}}
 </style>
 <link rel="stylesheet" href="boodschappen.css">
 <link rel="stylesheet" href="daghappen.css">
@@ -294,7 +302,6 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <div class="dhkaart"><div class="dhkop"><svg class="sunset-card-art" viewBox="0 0 140 100" aria-hidden="true" focusable="false"><ellipse cx="80" cy="86" rx="53" ry="8" fill="#e7d4ef"/><path d="M19 34v18q0 7 8 7t8-7V34m-8 1v47" fill="none" stroke="#593586" stroke-width="5" stroke-linecap="round"/><ellipse cx="83" cy="72" rx="43" ry="18" fill="#5b348d"/><ellipse cx="83" cy="68" rx="38" ry="13" fill="#fff8ee"/><path d="M53 66q4-14 14-9 5-12 13-4 10-5 12 9l-10 11z" fill="#5d9444"/><path d="M66 70q8-16 19-7 10-9 18 2 4 12-16 12-15 4-21-7z" fill="#f3b63e"/><path d="M97 63q10-9 16 0 4 8-9 12-8 1-7-12" fill="#ea9637"/><path d="M65 45q-7-7 0-14t0-13m17 23q-6-6 0-13t0-13m17 30q-7-7 0-14t0-13" fill="none" stroke="#eba62b" stroke-width="4" stroke-linecap="round"/></svg><div><b data-i="c3t">Daghappen Bonaire</b><span data-i="c3x">De restaurantspecials van vandaag.</span></div></div>
 <div id="dhvoorproef"></div>
 <button class="knop" onclick="toonPagina('daghappen')" data-i="c3l">Bekijk alle daghappen</button></div></div>
-<div class="ondernemers"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><div><b data-i="o_t">Voor ondernemers</b><br><span data-i="o_x">Supermarkt of restaurant? Word partner en bereik heel Bonaire.</span></div><button class="knop zacht" onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button></div>
 <button class="knop zacht" style="width:100%;margin-bottom:14px" id="deelapp" data-i="h_deel">Deel met een vriend</button>
 
 </section>
@@ -366,7 +373,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 </section>
 
 <section id="pagina-ondernemers" class="pagina"><div class="kaart"><h2 data-i="o_titel">Ondernemersportaal</h2><p data-i="o_tekst">Het ondernemersportaal komt eraan.</p>
-<div class="knoppen"><button class="knop hoofd" onclick="partner()" data-i="partner_b">Word partner</button><button class="knop zacht" onclick="toonPagina('admin')" data-i="o_beheer">Beheer</button></div></div></section>
+<div class="knoppen"><button class="knop hoofd" onclick="partner()" data-i="partner_b">Word partner</button></div></div></section>
 
 <section id="pagina-info" class="pagina"><div class="kaart info"><h2>Informatie</h2>
 <h3>Over deze app</h3><p>Bonaire Prijschecker vergelijkt supermarktprijzen op Bonaire, maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt je boodschappen het goedkoopst zijn.</p>
@@ -385,18 +392,19 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <button class="knop hoofd" style="width:100%" id="inloggen">Inloggen</button><p id="inlogfout" class="klein"></p></div>
 <div class="kaart" id="geenbeheer" style="display:none"><h2>Beheer</h2><p>Je bent ingelogd, maar dit account is geen beheerder.</p><button class="knop zacht" id="uitloggen2">Uitloggen</button></div>
 <div id="beheer" style="display:none">
-<div class="kaart"><div class="rij"><span id="wieben"></span><button id="uitloggen">Uitloggen</button></div></div>
-<div class="kaart"><h2>Doorgegeven prijzen</h2><p class="sub">Controleer en keur goed (✔) of weiger (✖).</p><div id="voorstellen"></div></div>
-<div class="kaart"><h2>Snel invoeren</h2><p class="sub">Kies een supermarkt en vul alle prijzen in die je hebt gezien. Lege vakjes worden overgeslagen. Alles wat je invult krijgt de datum van vandaag.</p>
-<select id="swinkel"></select><div id="snel"></div>
-<div class="knoppen"><button class="knop hoofd" id="snelopslaan">Alles opslaan</button></div></div>
-<div class="kaart" id="av"><h2>Catalogus en prijzen (nieuw)</h2>
-<p class="sub">Dit is de catalogus achter de productvergelijker. Het gebruikt eigen collecties en raakt de oude prijzen niet aan.</p>
-<p id="av-info" class="klein"></p>
-<div class="knoppen"><button class="knop zacht" id="av-import">Starter-catalogus importeren</button><a class="knop zacht" href="?test=1" style="text-align:center;text-decoration:none;color:inherit">Open testomgeving</a></div>
-<details><summary>Supermarkten</summary>
-<div class="opsl"><input id="av-wnaam" type="text" maxlength="40" placeholder="Naam van de supermarkt" aria-label="Naam van de supermarkt"><button class="knop hoofd" id="av-wvoeg">Toevoegen</button></div><div id="av-wlijst"></div></details>
-<details><summary>Producten</summary>
+<div class="beheer-frame"><nav class="beheer-nav" aria-label="Beheeronderdelen"><button type="button" data-beheer-nav="overzicht" aria-controls="beheer-overzicht" aria-pressed="true">Overzicht</button><button type="button" data-beheer-nav="prijzen" aria-controls="beheer-prijzen" aria-pressed="false">Prijzen invoeren</button><button type="button" data-beheer-nav="producten" aria-controls="beheer-producten" aria-pressed="false">Producten</button><button type="button" data-beheer-nav="winkels" aria-controls="beheer-winkels" aria-pressed="false">Supermarkten</button><button type="button" data-beheer-nav="aanbiedingen" aria-controls="beheer-aanbiedingen" aria-pressed="false">Aanbiedingen</button><button type="button" data-beheer-nav="daghappen" aria-controls="beheer-daghappen" aria-pressed="false">Daghappen</button><button type="button" data-beheer-nav="voorstellen" aria-controls="beheer-voorstellen" aria-pressed="false">Voorstellen</button><button type="button" data-beheer-nav="migratie" aria-controls="beheer-migratie" aria-pressed="false">Geavanceerd</button></nav><div class="beheer-inhoud"><section class="beheer-panel" id="beheer-overzicht"><div class="kaart"><div class="rij"><span id="wieben"></span><button id="uitloggen">Uitloggen</button></div></div><div class="kaart"><h2>Beheercentrum</h2><p>Beheer de catalogus, winkelprijzen, aanbiedingen en daghappen. Kies links een onderdeel.</p><p class="beheer-waarschuwing"><strong>Alleen actuele prijzen.</strong> Deze formulieren gebruiken de datum van vandaag. Voer hier geen oudere kassabonnen in. Bij de catalogusprijzen krijgen ook vooringevulde, niet-lege velden bij opslaan de datum en bron van vandaag; controleer elk veld.</p></div></section>
+
+
+
+
+
+<section class="beheer-panel" id="beheer-prijzen" hidden><div class="kaart"><h2>Prijzen invoeren</h2><p class="beheer-waarschuwing"><strong>Alleen actuele prijzen.</strong> Deze formulieren gebruiken de datum van vandaag. Voer hier geen oudere kassabonnen in. Bij de catalogusprijzen krijgen ook vooringevulde, niet-lege velden bij opslaan de datum en bron van vandaag; controleer elk veld.</p>
+<label for="av-pwinkel">Supermarkt</label><select id="av-pwinkel"></select>
+<label for="av-pbron">Bron van deze prijzen</label><select id="av-pbron"><option value="schap">Prijs in de winkel (schap)</option><option value="kassabon">Kassabon</option><option value="website supermarkt">Website van de supermarkt</option><option value="foto">Foto</option><option value="beheerder">Beheerder</option></select>
+<p class="klein">Vul de prijs in dollars in, bijvoorbeeld 3,50. Lege vakjes worden overgeslagen. Alles wat je invult krijgt de controledatum van vandaag.</p>
+<div id="av-pgrid"></div>
+<div class="knoppen"><button class="knop hoofd" id="av-popslaan">Alles opslaan</button></div></div></section>
+<section class="beheer-panel" id="beheer-producten" hidden><div class="kaart"><h2>Producten</h2>
 <input id="av-pid" type="hidden">
 <label for="av-pnaam">Naam</label><input id="av-pnaam" type="text" maxlength="60">
 <label for="av-ean">Barcode (optioneel)</label><input id="av-ean" inputmode="numeric" maxlength="14">
@@ -407,14 +415,10 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <label for="av-ppak">Pakgrootte (in gram, milliliter of stuks)</label><input id="av-ppak" type="number" min="1" max="100000" step="1">
 <label for="av-palg">Groep voor vergelijkbare producten</label><input id="av-palg" type="text" list="av-algs" maxlength="40"><datalist id="av-algs"></datalist>
 <div class="knoppen"><button class="knop hoofd" id="av-psave">Opslaan</button><button class="knop zacht" id="av-preset">Leegmaken</button></div>
-<div id="av-plijst"></div></details>
-<details><summary>Prijzen invoeren</summary>
-<label for="av-pwinkel">Supermarkt</label><select id="av-pwinkel"></select>
-<label for="av-pbron">Bron van deze prijzen</label><select id="av-pbron"><option value="schap">Prijs in de winkel (schap)</option><option value="kassabon">Kassabon</option><option value="website supermarkt">Website van de supermarkt</option><option value="foto">Foto</option><option value="beheerder">Beheerder</option></select>
-<p class="klein">Vul de prijs in dollars in, bijvoorbeeld 3,50. Lege vakjes worden overgeslagen. Alles wat je invult krijgt de controledatum van vandaag.</p>
-<div id="av-pgrid"></div>
-<div class="knoppen"><button class="knop hoofd" id="av-popslaan">Alles opslaan</button></div></details>
-<details><summary>Aanbiedingen</summary>
+<div id="av-plijst"></div></div></section>
+<section class="beheer-panel" id="beheer-winkels" hidden><div class="kaart"><h2>Supermarkten</h2>
+<div class="opsl"><input id="av-wnaam" type="text" maxlength="40" placeholder="Naam van de supermarkt" aria-label="Naam van de supermarkt"><button class="knop hoofd" id="av-wvoeg">Toevoegen</button></div><div id="av-wlijst"></div></div></section>
+<section class="beheer-panel" id="beheer-aanbiedingen" hidden><div class="kaart"><h2>Aanbiedingen</h2>
 <label for="av-aprod">Product</label><select id="av-aprod"></select>
 <label for="av-awinkel">Supermarkt</label><select id="av-awinkel"></select>
 <label for="av-aprijs">Aanbiedingsprijs in dollars</label><input id="av-aprijs" type="text" inputmode="decimal" placeholder="2,79">
@@ -422,15 +426,8 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <label for="av-atot">Geldig tot en met</label><input id="av-atot" type="date">
 <label for="av-abron">Bron</label><select id="av-abron"><option value="folder">Folder</option><option value="schap">Schap in de winkel</option><option value="website supermarkt">Website van de supermarkt</option><option value="beheerder">Beheerder</option></select>
 <div class="knoppen"><button class="knop hoofd" id="av-avoeg">Aanbieding toevoegen</button></div>
-<div id="av-alijst"></div></details>
-<details><summary>Prijzen doorgegeven door bezoekers</summary><div id="av-voorstellen"></div></details>
-<details><summary>Oude prijzen migreren</summary>
-<p class="klein">Kopieert prijzen uit het oude systeem (collectie "prijzen") naar het nieuwe model. Er gebeurt niets voordat je bevestigt, en de oude prijzen blijven bestaan. Dit werkt voor producten uit de starter-catalogus.</p>
-<div class="knoppen"><button class="knop zacht" id="av-mcheck">Controleer wat er gemigreerd zou worden</button></div>
-<div id="av-minfo"></div>
-<div class="knoppen"><button class="knop hoofd" id="av-mdoe" hidden>Migreer nu</button></div></details>
-</div>
-<div class="kaart"><h2>Daghappen</h2><p class="sub">Voeg de daghap van een restaurant toe. Hij staat op de gekozen datum in de app.</p>
+<div id="av-alijst"></div></div></section>
+<section class="beheer-panel" id="beheer-daghappen" hidden><div class="kaart"><h2>Daghappen</h2><p class="sub">Voeg de daghap van een restaurant toe. Hij staat op de gekozen datum in de app.</p>
 <label for="dr">Restaurant</label><input id="dr" type="text" maxlength="60">
 <label for="dg">Gerecht</label><input id="dg" type="text" maxlength="80">
 <label for="do">Omschrijving (optioneel)</label><input id="do" type="text" maxlength="140">
@@ -440,17 +437,33 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <label for="dp">Prijs per persoon in dollars</label><input id="dp" type="number" step="0.01" min="0" max="500">
 <label for="dd">Datum</label><input id="dd" type="date">
 <div class="knoppen"><button class="knop hoofd" id="dhopslaan">Toevoegen</button></div>
-<h3>Alle daghappen</h3><div id="dhlijst"></div></div>
-<div class="kaart"><h2>Eén prijs aanpassen</h2>
+<h3>Alle daghappen</h3><div id="dhlijst"></div></div></section>
+<section class="beheer-panel" id="beheer-voorstellen" hidden><div class="kaart"><h2>Prijzen doorgegeven door bezoekers</h2><div id="av-voorstellen"></div></div><div class="kaart"><p>Controleer alleen recente voorstellen. Een oudere observatie hoort niet als actuele prijs in het systeem.</p></div><div class="kaart"><h2>Doorgegeven prijzen</h2><p class="sub">Controleer en keur goed (✔) of weiger (✖).</p><div id="voorstellen"></div></div></section>
+<section class="beheer-panel" id="beheer-migratie" hidden><div class="kaart" id="av"><h2>Catalogus en prijzen (nieuw)</h2>
+<p class="sub">Dit is de catalogus achter de productvergelijker. Het gebruikt eigen collecties en raakt de oude prijzen niet aan.</p>
+<p id="av-info" class="klein"></p>
+<div class="knoppen"><button class="knop zacht" id="av-import">Starter-catalogus importeren</button><a class="knop zacht" href="?test=1" style="text-align:center;text-decoration:none;color:inherit">Open testomgeving</a></div>
+
+
+
+
+
+
+</div><div class="kaart"><h2>Oude prijzen migreren</h2>
+<p class="klein">Kopieert prijzen uit het oude systeem (collectie "prijzen") naar het nieuwe model. Er gebeurt niets voordat je bevestigt, en de oude prijzen blijven bestaan. Dit werkt voor producten uit de starter-catalogus.</p>
+<div class="knoppen"><button class="knop zacht" id="av-mcheck">Controleer wat er gemigreerd zou worden</button></div>
+<div id="av-minfo"></div>
+<div class="knoppen"><button class="knop hoofd" id="av-mdoe" hidden>Migreer nu</button></div></div><div class="kaart"><h2>Oud prijssysteem</h2><p class="beheer-waarschuwing"><strong>Alleen actuele prijzen.</strong> Deze formulieren gebruiken de datum van vandaag. Voer hier geen oudere kassabonnen in. Bij de catalogusprijzen krijgen ook vooringevulde, niet-lege velden bij opslaan de datum en bron van vandaag; controleer elk veld.</p></div><div class="kaart"><h2>Snel invoeren</h2><p class="sub">Kies een supermarkt en vul alle prijzen in die je hebt gezien. Lege vakjes worden overgeslagen. Alles wat je invult krijgt de datum van vandaag.</p>
+<select id="swinkel"></select><div id="snel"></div>
+<div class="knoppen"><button class="knop hoofd" id="snelopslaan">Alles opslaan</button></div></div><div class="kaart"><h2>Eén prijs aanpassen</h2>
 <label>Product</label><select id="anaam"></select>
 <label>Supermarkt</label><select id="awinkel"></select>
 <label>Prijs in dollars</label><input id="aprijs" type="number" step="0.01" min="0.1" max="500">
-<div class="knoppen"><button class="knop hoofd" id="aopslaan">Opslaan</button><button class="knop zacht" id="averwijder">Verwijderen</button></div></div>
-<div class="kaart"><h2>Alle prijzen</h2><p class="sub">✏️ vult het formulier hierboven, 🗑️ verwijdert de prijs.</p><div id="allePrijzen"></div></div>
-</div>
+<div class="knoppen"><button class="knop hoofd" id="aopslaan">Opslaan</button><button class="knop zacht" id="averwijder">Verwijderen</button></div></div><div class="kaart"><h2>Alle prijzen</h2><p class="sub">✏️ vult het formulier hierboven, 🗑️ verwijdert de prijs.</p><div id="allePrijzen"></div></div></section>
+</div></div></div>
 </section>
 </main>
-<footer><span>© 2026 Bonaire Prijschecker</span><span><button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button><button onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button><button onclick="toonPagina('admin')" data-i="f_beheer">Beheer</button></span></footer>
+<footer><span>© 2026 Bonaire Prijschecker</span><span><button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button><button onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button></span></footer>
 <div class="bottomnav" role="navigation" aria-label="Snelmenu">
 <button data-p="home" onclick="toonPagina('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i="bn_home">Home</span></button>
 <button data-p="planner" onclick="startWeek()"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i="bn_week">Week</span></button>
@@ -1708,6 +1721,11 @@ lang:()=>lang,go:toonPagina,showCart:()=>{toonPagina("mandje");zetScherm("mandje
 $("pdlg").addEventListener("close",catalogus.clearReceipt);
 // ---------- Start ----------
 pasTaalToe();
+document.querySelectorAll("[data-beheer-nav]").forEach(knop=>knop.addEventListener("click",()=>{
+  document.querySelectorAll("[data-beheer-nav]").forEach(k=>k.setAttribute("aria-pressed",String(k===knop)));
+  document.querySelectorAll("#pagina-admin .beheer-panel").forEach(p=>p.hidden=p.id!=="beheer-"+knop.dataset.beheerNav);
+}));
+if(location.hash==="#admin")toonPagina("admin");
 if(location.hash==="#daghappen")toonPagina("daghappen");
 if(location.hash==="#weekplanner")startWeek();
 if(location.hash==="#boodschappen")toonPagina("catalogus");
