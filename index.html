@@ -255,6 +255,14 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 #pagina-admin .beheer-waarschuwing{background:#fff0ca;color:#39294d;padding:12px;border-radius:9px}
 #pagina-admin .beheer-panel .kaart{margin-bottom:12px}
 @media(max-width:700px){#pagina-admin .beheer-frame{grid-template-columns:minmax(0,1fr);gap:10px}#pagina-admin .beheer-nav{position:relative;top:auto;flex-direction:row;overflow-x:auto}}
+#pagina-catalogus .shop-card{background:#fffdf9;border-color:#e5d9ed;box-shadow:0 5px 15px #4031850e}
+#pagina-catalogus .shop-card h3,#pagina-catalogus .shop-price{color:#241a49}
+#pagina-catalogus .shop-add{background:#f3b63e;color:#241a49}
+#pagina-catalogus .shop-icon,#pagina-catalogus .shop-thumb{width:clamp(58px,8vw,76px);height:clamp(58px,8vw,76px);display:grid;place-items:center;background:#fff;border:1px solid #eee2ef;border-radius:11px;font-size:1.55rem;position:relative;overflow:hidden}
+#pagina-catalogus .shop-thumb .shop-icon{border:0;width:100%;height:100%}
+#pagina-catalogus .shop-thumb img:not([hidden]),#pagina-catalogus .shop-thumb svg{position:absolute;inset:0;width:100%;height:100%;padding:5px;object-fit:contain;background:#fff}
+#pagina-catalogus .shop-credit{display:block;color:#403185;font-size:.64rem;max-inline-size:80px;overflow-wrap:anywhere}
+#pagina-catalogus .shop-cardtop{align-items:flex-start}
 </style>
 <link rel="stylesheet" href="boodschappen.css">
 <link rel="stylesheet" href="daghappen.css">
@@ -408,7 +416,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <input id="av-pid" type="hidden">
 <label for="av-pnaam">Naam</label><input id="av-pnaam" type="text" maxlength="60">
 <label for="av-ean">Barcode (optioneel)</label><input id="av-ean" inputmode="numeric" maxlength="14">
-<label for="av-pmerk">Merk (leeg voor algemeen of huismerk)</label><input id="av-pmerk" type="text" maxlength="40">
+<label for="av-foto">Productfoto (optioneel, geverifieerde Open Food Facts-afbeeldingslink)</label><input id="av-foto" type="url" maxlength="800"><label for="av-fotocredit">Fotovermelding zoals bij de bron</label><input id="av-fotocredit" maxlength="120"><p class="klein">Gebruik uitsluitend een foto van de exacte barcode en noteer de maker of bronvermelding. Foto’s vallen onder CC BY-SA 3.0. Automatisch ophalen is nog niet actief; de app vraagt geen Open Food Facts-data op.</p><button type="button" class="knop zacht" id="av-fotozoek">Controleer barcode en fotobron</button><p id="av-fotostatus" class="klein" role="status"></p><label for="av-pmerk">Merk (leeg voor algemeen of huismerk)</label><input id="av-pmerk" type="text" maxlength="40">
 <label for="av-pcat">Categorie</label><input id="av-pcat" type="text" list="av-cats" maxlength="40"><datalist id="av-cats"></datalist>
 <label for="av-pemoji">Emoji</label><input id="av-pemoji" type="text" maxlength="4">
 <label for="av-peenh">Eenheid</label><select id="av-peenh"><option value="g">gram</option><option value="ml">milliliter</option><option value="stuk">stuks</option></select>
@@ -1104,7 +1112,35 @@ const w=V.supermarkten.filter(x=>x.actief!==false).sort((a,b)=>(a.volgorde||0)-(
 return{winkels:w.length?w:STANDAARD_WINKELS,producten:V.producten.filter(p=>p.actief!==false),prijzen:V.prijzen,aanbiedingen:V.aanbiedingen,vandaag:vandaag()};
 }
 const gebr=(ctx,id)=>ctx.producten.find(p=>p.id===id);
-const schoonProduct=(id,d)=>d&&typeof d.naam==="string"&&["g","ml","stuk"].includes(d.eenheid)&&Number.isInteger(d.pakGrootte)&&d.pakGrootte>0?{id,barcode:typeof d.barcode==="string"?d.barcode:"",naam:d.naam,merk:d.merk||"",emoji:d.emoji||"🛒",categorie:d.categorie||"Overig",eenheid:d.eenheid,pakGrootte:d.pakGrootte,algemeenId:d.algemeenId||"",actief:d.actief!==false}:null;
+// Photos are optional and bound to one exact barcode. Images and metadata are never used to infer prices.
+const fotolicentie="CC BY-SA 3.0";
+// Accept a single exact result from a future server-side reader; the reader is not configured here.
+async function zoekExacteFoto(code,leesKandidaten){
+ if(!validCode(code))return null;
+ const rows=await leesKandidaten(code);
+ const exact=(Array.isArray(rows)?rows:[]).filter(p=>p?.barcode===code);
+ return exact.length===1?schoonFoto(exact[0],code):null;
+}
+const demoFoto={barcode:"3017620422003",url:"https://images.openfoodfacts.org/images/products/301/762/042/2003/front_en.3.200.jpg",bron:"Open Food Facts",licentie:fotolicentie,credit:"Testvermelding, geen afbeelding geladen"};
+function schoonFoto(raw,barcode){
+ if(!raw||!validCode(barcode)||raw.barcode!==barcode||raw.bron!=="Open Food Facts"||raw.licentie!==fotolicentie)return null;
+ const credit=typeof raw.credit==="string"?raw.credit.trim().slice(0,120):"";if(!credit)return null;
+ try{const url=new URL(raw.url);
+ if(url.origin!=="https://images.openfoodfacts.org"||url.username||url.password||!/\.(?:jpe?g|png|webp)$/i.test(url.pathname))return null;
+ const pieces=url.pathname.split("/").filter(Boolean);
+ if(pieces[0]!=="images"||pieces[1]!=="products"||pieces.slice(2,-1).join("")!==barcode)return null;
+ return {url:url.origin+url.pathname,barcode,bron:"Open Food Facts",licentie:fotolicentie,credit};
+ }catch{return null}
+}
+function toonProductFoto(p){
+ const generic=`<span class="shop-icon" aria-hidden="true">${esc(p.emoji||"🛒")}</span>`;
+ if(TEST)return p.id==="rijst-1kg"?`<span class="shop-thumb" aria-hidden="true"><svg viewBox="0 0 60 60" focusable="false"><rect x="13" y="8" width="34" height="44" rx="6" fill="#eee3f7"/><path d="M14 38q13-12 32 0v12H14Z" fill="#f3b63e"/><path d="M22 21h17m-15 6h13" stroke="#403185" stroke-width="2" stroke-linecap="round"/></svg></span>`:generic;
+ const foto=schoonFoto(p.foto,p.barcode);
+ if(!foto)return generic;
+ return `<span class="shop-photo-wrap"><span class="shop-thumb">${generic}<img src="${esc(foto.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><a class="shop-credit" href="https://world.openfoodfacts.org/product/${encodeURIComponent(foto.barcode)}" target="_blank" rel="noopener noreferrer" title="${esc(foto.credit)}">${esc(foto.credit)} · OFF</a><a class="shop-credit" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">${fotolicentie}</a></span>`;
+}
+$("shop-results").addEventListener("error",e=>{if(e.target.matches?.(".shop-thumb img"))e.target.hidden=true},true);
+const schoonProduct=(id,d)=>d&&typeof d.naam==="string"&&["g","ml","stuk"].includes(d.eenheid)&&Number.isInteger(d.pakGrootte)&&d.pakGrootte>0?{id,barcode:typeof d.barcode==="string"?d.barcode:"",naam:d.naam,merk:d.merk||"",foto:schoonFoto(d.foto,d.barcode),emoji:d.emoji||"🛒",categorie:d.categorie||"Overig",eenheid:d.eenheid,pakGrootte:d.pakGrootte,algemeenId:d.algemeenId||"",actief:d.actief!==false}:null;
 const schoonPrijs=d=>d&&typeof d.productId==="string"&&typeof d.winkelId==="string"&&Number.isInteger(d.prijsCenten)&&d.prijsCenten>0&&d.prijsCenten<=MAX_CENTEN?d:null;
 
 function laadV2(){
@@ -1565,7 +1601,7 @@ $("av-plijst").innerHTML=V.producten.map(p=>`<div class="rij"><span>${esc(p.emoj
 $("av-plijst").querySelectorAll("button").forEach(b=>b.onclick=async()=>{
 const p=V.producten.find(x=>x.id===b.dataset.p);if(!p)return;
 if(b.dataset.a==="edit"){
-$("av-ean").value=p.barcode||"";$("av-pid").value=p.id;$("av-pnaam").value=p.naam;$("av-pmerk").value=p.merk;$("av-pcat").value=p.categorie;$("av-pemoji").value=p.emoji;
+$("av-ean").value=p.barcode||"";$("av-foto").value=p.foto?.url||"";$("av-fotocredit").value=p.foto?.credit||"";$("av-fotostatus").textContent="";$("av-pid").value=p.id;$("av-pnaam").value=p.naam;$("av-pmerk").value=p.merk;$("av-pcat").value=p.categorie;$("av-pemoji").value=p.emoji;
 $("av-peenh").value=p.eenheid;$("av-ppak").value=p.pakGrootte;$("av-palg").value=p.algemeenId;$("av-pnaam").focus();
 }else{
 if(!adminOk())return;
@@ -1639,8 +1675,16 @@ if(!naam||!id)return alert("Vul een naam in.");
 if(V.supermarkten.some(w=>w.id===id))return alert("Deze supermarkt bestaat al.");
 try{await F.setDoc(F.doc(db,"supermarkten",id),{naam:naam.slice(0,40),actief:true,volgorde:V.supermarkten.length});$("av-wnaam").value=""}catch(e){alert("Mislukt: "+e.message)}
 };
-const wisProductForm=()=>{["av-ean","av-pid","av-pnaam","av-pmerk","av-pcat","av-pemoji","av-ppak","av-palg"].forEach(i=>$(i).value="");$("av-peenh").value="g"};
+const wisProductForm=()=>{$("av-fotostatus").textContent="";["av-foto","av-fotocredit","av-ean","av-pid","av-pnaam","av-pmerk","av-pcat","av-pemoji","av-ppak","av-palg"].forEach(i=>$(i).value="");$("av-peenh").value="g"};
 $("av-preset").onclick=wisProductForm;
+$("av-fotozoek").onclick=async()=>{
+ const code=$("av-ean").value.trim(), status=$("av-fotostatus");status.textContent="";
+ if(!validCode(code)){status.textContent="Vul eerst een geldige exacte productbarcode in.";return}
+ if(TEST){const match=await zoekExacteFoto(code,async()=>[demoFoto]);status.textContent=match?"Demo: exacte barcode herkend. Geen API-verzoek uitgevoerd.":"Geen demo-match voor deze barcode.";return}
+ if(!adminOk())return;
+ status.append("Controleer merk en verpakking bij de bron. Automatisch ophalen is nog niet actief. ");
+ const bron=document.createElement("a");bron.href="https://world.openfoodfacts.org/product/"+encodeURIComponent(code);bron.target="_blank";bron.rel="noopener noreferrer";bron.textContent="Open Food Facts";status.append(bron);
+};
 $("av-psave").onclick=async()=>{
 if(!adminOk())return;
 const naam=$("av-pnaam").value.trim(),pak=parseInt($("av-ppak").value,10),eenh=$("av-peenh").value;
@@ -1651,7 +1695,10 @@ try{
 const barcode=$("av-ean").value.trim();
 if(barcode&&!validCode(barcode))return alert("Controleer de cijfers van de barcode.");
 if(barcode&&V.producten.some(p=>p.id!==id&&p.barcode===barcode))return alert("Deze barcode hoort al bij een ander product.");
-await F.setDoc(F.doc(db,"producten",id),{barcode,naam:naam.slice(0,60),merk,emoji:($("av-pemoji").value.trim()||"🛒").slice(0,4),categorie:($("av-pcat").value.trim()||"Overig").slice(0,40),eenheid:eenh,pakGrootte:pak,algemeenId:slug($("av-palg").value),actief:true});
+const fotoUrl=$("av-foto").value.trim(),fotoCredit=$("av-fotocredit").value.trim();
+const foto=fotoUrl?schoonFoto({url:fotoUrl,barcode,bron:"Open Food Facts",licentie:fotolicentie,credit:fotoCredit},barcode):null;
+if(fotoUrl&&!foto)return alert("Controleer barcode, bronvermelding en Open Food Facts-afbeeldingslink.");
+await F.setDoc(F.doc(db,"producten",id),{barcode,...(foto?{foto}:{}),naam:naam.slice(0,60),merk,emoji:($("av-pemoji").value.trim()||"🛒").slice(0,4),categorie:($("av-pcat").value.trim()||"Overig").slice(0,40),eenheid:eenh,pakGrootte:pak,algemeenId:slug($("av-palg").value),actief:true});
 wisProductForm();
 }catch(e){alert("Mislukt: "+e.message)}
 };
@@ -1717,7 +1764,7 @@ $("uitloggen2").onclick=()=>{if(auth)F.signOut(auth)};
 
 const catalogus=startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,
 geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,
-lang:()=>lang,go:toonPagina,showCart:()=>{toonPagina("mandje");zetScherm("mandje");$("mk-vergelijk").scrollIntoView({block:"center"});}});
+lang:()=>lang,go:toonPagina,toonProductFoto,showCart:()=>{toonPagina("mandje");zetScherm("mandje");$("mk-vergelijk").scrollIntoView({block:"center"});}});
 $("pdlg").addEventListener("close",catalogus.clearReceipt);
 // ---------- Start ----------
 pasTaalToe();
