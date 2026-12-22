@@ -37,7 +37,7 @@ const labels = {
   shopping:["Bekijk alle producten","View all products","Wak tur produkto"], favorite:["Favorieten","Favorites","Favoritonan"]
 };
 
-export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,lang,go,showCart}) {
+export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,lang,go,showCart,toonProductFoto}) {
   const el = id => document.getElementById(id);
   const langIndex = () => ({nl:0,en:1,pap:2}[lang()] ?? 0);
   const L = key => labels[key][langIndex()];
@@ -73,7 +73,7 @@ export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,fi
   function productCard(p,info) {
     const price=info?.prijs;
     const favorite=fav.has(p.id);
-    return `<article class="shop-card" data-product="${esc(p.id)}"><div class="shop-cardtop"><span class="shop-icon" aria-hidden="true">${esc(p.emoji)}</span><button data-op="fav" aria-label="${L("favorite")} · ${name(p)}" aria-pressed="${favorite}">${favorite?"★":"☆"}</button></div>
+    return `<article class="shop-card" data-product="${esc(p.id)}"><div class="shop-cardtop">${toonProductFoto?toonProductFoto(p):`<span class="shop-icon" aria-hidden="true">${esc(p.emoji)}</span>`}<button data-op="fav" aria-label="${L("favorite")} · ${name(p)}" aria-pressed="${favorite}">${favorite?"★":"☆"}</button></div>
       <h3>${name(p)}</h3><small>${esc(fmtPak(p.eenheid,p.pakGrootte))}</small>
       ${price?`<p class="shop-price"><b>${fmtC(price.prijsCenten)}</b></p><small>${esc(info.winkel.naam)} · ${fmtEenh(eenheidsprijs(p,price.prijsCenten))}</small>
       ${price.type==="aanbieding"?`<small>${L("offers")} · ${L("until")} ${esc(price.geldigTot)}</small>`:""}`:`<small>${L("none")}</small>`}
