@@ -6,6 +6,7 @@
 <title>BonScout – Bonaire</title>
 <meta name="theme-color" content="#403185">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="bonscout.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,14 +385,14 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <div class="knoppen"><button class="knop hoofd" onclick="partner()" data-i="partner_b">Word partner</button></div></div></section>
 
 <section id="pagina-info" class="pagina"><div class="kaart info"><h2>Informatie</h2>
-<h3>Over deze app</h3><p>Bonaire Prijschecker vergelijkt supermarktprijzen op Bonaire, maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt je boodschappen het goedkoopst zijn.</p>
+<h3>Over deze app</h3><p>BonScout vergelijkt supermarktprijzen op Bonaire, maakt een weekmenu binnen jouw budget en zoekt uit in welke supermarkt je boodschappen het goedkoopst zijn.</p>
 <h3>Prijzen</h3><p>De prijzen komen van gebruikers en worden gecontroleerd door de beheerder voordat ze verschijnen. Prijzen kunnen veranderen of fout zijn, en waar nog geen prijs is gebruikt de app een standaardprijs. Zie het dus als een schatting en controleer het in de winkel. Aan de getoonde prijzen en berekeningen kunnen geen rechten worden ontleend.</p>
 <h3>Recepten en allergieën</h3><p>De recepten zijn algemene suggesties en de hoeveelheden zijn bij benadering. De app kent alleen de producten uit zijn eigen lijst. Lees bij een allergie altijd de verpakking en vraag bij een medisch dieet advies aan je arts of diëtist.</p>
 <h3>Auteursrecht en handelsnamen</h3><p>De namen van supermarkten zijn handelsnamen van hun eigenaren. Ze worden alleen genoemd om aan te geven waar een prijs geldt. Deze app heeft geen band met die supermarkten en wordt niet door hen gesponsord of goedgekeurd. De teksten, het ontwerp en de code van deze app zijn van de maker. Kopiëren of hergebruiken kan alleen met toestemming. Logo's, foto's of teksten van anderen worden alleen gebruikt met toestemming van de eigenaar.</p>
 <h3>Privacy</h3><p>Je hebt geen account nodig. Als je een prijs doorgeeft, slaan we alleen product, winkel, bedrag en datum op, in de database van Firebase (Google). Je keuzes in de planner worden niet opgeslagen. Je vergelijklijst blijft tijdelijk in dit browsertabblad. Je taalkeuze, tekstgrootte, favorieten, eigen barcodekoppelingen en een kopie van de catalogus en prijzen kunnen lokaal op je apparaat worden bewaard. Bij het laden van de app, het lettertype en de database kan Google technische gegevens zoals je IP-adres ontvangen. We vragen geen naam of e-mailadres.</p>
 <h3>Advertenties</h3><p>In deze versie laden we geen advertenties.</p>
 <h3>Talen</h3><p>De knoppen en teksten van de app zijn beschikbaar in het Nederlands, Engels en Papiamentu. De recepten en deze informatiepagina zijn voorlopig alleen in het Nederlands.</p>
-<h3>Contact</h3><p id="contacttekst"></p></div></section>
+<h3>Contact</h3><p id="contacttekst"></p><p><a href="https://www.instagram.com/bonscout/" target="_blank" rel="noopener noreferrer">Instagram · @bonscout</a></p></div></section>
 
 <section id="pagina-admin" class="pagina">
 <div class="kaart" id="inlog"><h2>Beheer</h2><p class="sub">Alleen voor de beheerder.</p>
@@ -471,7 +472,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 </div></div></div>
 </section>
 </main>
-<footer><span>© 2026 Bonaire Prijschecker</span><span><button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button><button onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button></span></footer>
+<footer><span>© 2026 BonScout</span><span><button onclick="toonPagina('info')" data-i="f_info">Informatie en voorwaarden</button><button onclick="toonPagina('ondernemers')" data-i="o_b">Ondernemersportaal</button></span></footer>
 <div class="bottomnav" role="navigation" aria-label="Snelmenu">
 <button data-p="home" onclick="toonPagina('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i="bn_home">Home</span></button>
 <button data-p="planner" onclick="startWeek()"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-i="bn_week">Week</span></button>
@@ -512,7 +513,7 @@ db=FS.getFirestore(fbApp);auth=AU.getAuth(fbApp);F={...FS,...AU};
 }catch(e){db=null}
 
 // Contact voor vragen en adverteerders. Vul je eigen e-mailadres in tussen de aanhalingstekens.
-const contactMail="Support@BonairePrijzen.nl";
+const contactMail="bonscoutbonaire@gmail.com";
 
 // ---------- Talen ----------
 const T={
@@ -1040,7 +1041,7 @@ return lijst;
 const prodNaam=p=>p.naam+(p.merk?" "+p.merk:"");
 const itemTekst=it=>`${it.res.packs}× ${prodNaam(it.res.product)} (${fmtPak(it.res.product.eenheid,it.res.product.pakGrootte)}) – ${fmtC(it.res.totaalCenten)}`;
 function lijstTekst(titel,groepen,totaalC,budgetC,noten){
-const r=["Bonaire Prijschecker – "+titel];
+const r=["BonScout – "+titel];
 groepen.forEach(g=>{r.push("",String(g.naam).toUpperCase());g.regels.forEach(x=>r.push("- "+x))});
 r.push("","Totaal: "+fmtC(totaalC));
 if(budgetC!=null)r.push(budgetC>=totaalC?`Budget ${fmtC(budgetC)}: nog ${fmtC(budgetC-totaalC)} over`:`Budget ${fmtC(budgetC)}: ${fmtC(totaalC-budgetC)} boven budget`);
@@ -1513,7 +1514,7 @@ if($("beheer").style.display!="none")bouwSnel();
 }
 
 // ---------- Daghappen en partners ----------
-window.partner=()=>{if(contactMail)location.href="mailto:"+contactMail+"?subject=Partner%20Bonaire%20Prijschecker";else toonPagina("info")};
+window.partner=()=>{if(contactMail)location.href="mailto:"+contactMail+"?subject=Partner%20BonScout";else toonPagina("info")};
 let dagh=[];
 const specials=startDaghappen({getLang:()=>lang,esc,test:TEST,connected:!!db});
 function toonAdminDagh(){

@@ -1,15 +1,28 @@
 {
-  "name": "Bonaire Prijschecker",
-  "short_name": "Prijschecker",
-  "description": "Vind de goedkoopste supermarkt op Bonaire.",
+  "name": "BonScout",
+  "short_name": "BonScout",
+  "description": "Vergelijk supermarktprijzen en plan je week op Bonaire.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F6F7F2",
-  "theme_color": "#205B4D",
+  "background_color": "#FFF7E4",
+  "theme_color": "#403185",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
