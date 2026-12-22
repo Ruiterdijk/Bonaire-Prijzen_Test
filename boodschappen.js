@@ -200,7 +200,16 @@ export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,fi
       b.onclick=()=>{b.dataset.open=String(b.dataset.open!=="true");sync();};sync();
     }
   }
-  desktop.addEventListener("change",panels);
+  function layoutSearch(){
+    const field=el("shop-search-field"),input=el("shop-search");
+    const target=el(desktop.matches?"shop-search-desktop":"shop-search-mobile");
+    if(field.parentElement===target)return;
+    const hadFocus=document.activeElement===input;
+    target.append(field);
+    if(hadFocus)input.focus({preventScroll:true});
+  }
+  desktop.addEventListener("change",()=>{layoutSearch();panels()});
+  layoutSearch();
   function language() {
     el("shop-title").textContent=L("title");el("shop-intro").textContent=L("intro");
     el("shop-scan").textContent=L("scan");el("filter-toggle").textContent=L("filter");

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BonScout – Bonaire</title>
 <meta name="theme-color" content="#403185">
 <link rel="manifest" href="manifest.webmanifest">
@@ -264,8 +264,32 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 #pagina-catalogus .shop-thumb img:not([hidden]),#pagina-catalogus .shop-thumb svg{position:absolute;inset:0;width:100%;height:100%;padding:5px;object-fit:contain;background:#fff}
 #pagina-catalogus .shop-credit{display:block;color:#403185;font-size:.64rem;max-inline-size:80px;overflow-wrap:anywhere}
 #pagina-catalogus .shop-cardtop{align-items:flex-start}
+/* Phone shell: keep every visible control inside the viewport without masking overflow. */
+@media(max-width:819px){
+  :root{--phone-nav:78px}
+  main{padding-bottom:calc(var(--phone-nav) + 24px + env(safe-area-inset-bottom,0px))}
+  footer{padding-bottom:calc(var(--phone-nav) + 20px + env(safe-area-inset-bottom,0px))}
+  header{padding-top:env(safe-area-inset-top,0px)}
+  .hb{gap:6px;min-width:0;flex-wrap:wrap;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .hb .logo{min-height:44px;flex:0 1 auto;gap:6px}
+  .hb .logo svg{width:40px;height:40px;flex:none}
+  .hb .logo-t b{font-size:clamp(1.12rem,5vw,1.4rem)}
+  .hb .tools{gap:5px;min-width:0;max-width:100%}
+  .hb .tools select{max-width:9rem;min-width:0;min-height:44px;padding-inline:7px}
+  .hb .tools button{min-width:44px;min-height:44px;padding-inline:7px;flex:none}
+  .bottomnav{width:auto;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px max(3px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(3px,env(safe-area-inset-left,0px));max-height:none}
+  .bottomnav button{min-height:54px;padding:4px 2px;justify-content:center;white-space:normal;overflow:visible;line-height:1.14;font-size:.7rem}
+  .bottomnav button span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .bottomnav .ic{flex:none}
+  .mfab{bottom:calc(var(--phone-nav) + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){
+ .hb .logo svg{width:34px;height:34px}
+ .hb .logo-t b{font-size:1.08rem}
+ .hb .tools select{max-width:7.6rem}
+}
 </style>
-<link rel="stylesheet" href="boodschappen.css">
+<link rel="stylesheet" href="boodschappen.css?v=mobile-1">
 <link rel="stylesheet" href="daghappen.css">
 </head>
 <body>
@@ -318,9 +342,10 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <section id="pagina-catalogus" class="pagina" aria-labelledby="shop-title">
 <p class="testbanner" id="shop-test" hidden data-i="v2_test"></p><div class="shop-head"><div><h2 id="shop-title"></h2><p id="shop-intro"></p></div>
 <button id="shop-scan"></button></div>
+<div id="shop-search-mobile"></div>
 <div id="shop-tabs" class="shop-tabs"></div>
 <div class="shop-layout"><aside id="shop-filters" class="shop-panel"><button class="shop-toggle" id="filter-toggle" aria-controls="filter-body"></button><div id="filter-body"></div></aside>
-<div class="shop-center"><label for="shop-search" id="shop-search-label"></label><input id="shop-search" type="search" autocomplete="off"><p id="shop-count" role="status"></p><div id="shop-results"></div></div>
+<div class="shop-center"><div id="shop-search-desktop"><div id="shop-search-field"><label for="shop-search" id="shop-search-label"></label><input id="shop-search" type="search" autocomplete="off"></div></div><p id="shop-count" role="status"></p><div id="shop-results"></div></div>
 <aside class="shop-panel shop-basket"><button class="shop-toggle" id="cart-toggle" aria-controls="cart-body"></button><div id="cart-body"></div></aside></div>
 <dialog id="shop-dialog" aria-labelledby="detail-title"><button class="shop-close" autofocus>×</button><div id="shop-detail"></div></dialog>
 </section>
@@ -485,7 +510,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <script type="module">
 import {plannerPrices,addPlanToCart,repeatPlan} from "./weekplanner.js?v=week-budget-1";
 import {startDaghappen, specialUrl} from "./daghappen.js";
-import {startCatalogus} from "./boodschappen.js?v=price-reliability-1";
+import {startCatalogus} from "./boodschappen.js?v=mobile-1";
 import {validCode} from "./barcode.js";
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
