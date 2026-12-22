@@ -342,7 +342,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 </section>
 <aside class="mk-mand kaart" aria-label="Mijn lijst">
 <h3 id="mk-mandtitel"></h3>
-<div id="mk-regels"></div>
+<div id="mk-regels"></div><div id="week-extra"></div>
 <label for="mk-budget" data-i="v2_budget">Budget in dollars</label><input id="mk-budget" type="text" inputmode="decimal">
 <div id="mk-vergelijk"></div>
 </aside>
@@ -483,7 +483,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <dialog id="pdlg" aria-labelledby="pdlg-t"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import {plannerPrices,addPlanToCart} from "./weekplanner.js";
+import {plannerPrices,addPlanToCart,repeatPlan} from "./weekplanner.js?v=week-budget-1";
 import {startDaghappen, specialUrl} from "./daghappen.js";
 import {startCatalogus} from "./boodschappen.js?v=price-reliability-1";
 import {validCode} from "./barcode.js";
@@ -551,7 +551,7 @@ m_titel:"Mijn mandje",m_sub:"Kies wat je nodig hebt. Wij zoeken de goedkoopste s
 volgende:"Volgende",terug:"Terug",maak:"Maak mijn weekmenu 🚀",opnieuw:"Opnieuw beginnen",
 s_budget:"Wat is je budget?",s_budget_s:"Hoeveel dollar heb je voor de boodschappen?",s_pers:"Voor hoeveel personen?",s_pers_s:"Samen aan tafel.",s_dagen:"Hoeveel dagen?",s_dagen_s:"Voor hoeveel dagen maken we een menu?",
 s_maal:"Welke maaltijden?",s_maal_s:"Kies wat we voor je plannen.",ontbijt:"Ontbijt",lunch:"Lunch",avond:"Avondeten",
-s_winkel:"Waar ben je nu?",s_winkel_s:"Kies je supermarkt, of laat de app de goedkoopste uitzoeken.",s_auto:"Goedkoopste kiezen",
+s_winkel:"Waar ben je nu?",s_winkel_s:"Kies je supermarkt, of laat de app een budgetoptie voorstellen.",s_auto:"Laat planner kiezen",
 s_app:"Welke kookapparaten gebruik je deze week?",s_app_s:"Tik alles aan wat je gaat gebruiken.",a_gas:"Gas of kookplaat",a_oven:"Oven",a_magnetron:"Magnetron",a_airfryer:"Airfryer",
 s_dieet:"Volg je een dieet?",s_dieet_s:"Recepten die niet passen vallen af. Geen dieet? Ga gewoon verder.",di_vegetarisch:"Vegetarisch",di_veganistisch:"Veganistisch",di_pescotarisch:"Pescotarisch (wel vis)",di_geenrood:"Geen rood vlees",di_koolhydraatarm:"Koolhydraatarm",di_kind:"Kindvriendelijk",
 s_all:"Heb je allergieën?",s_all_s:"De app kent alleen de producten uit zijn eigen lijst. Lees altijd de verpakking.",al_gluten:"Gluten",al_lactose:"Melk of lactose",al_ei:"Ei",al_vis:"Vis",al_schaaldieren:"Schaaldieren",al_pinda:"Pinda's",al_noten:"Noten",al_soja:"Soja",al_sesam:"Sesam",
@@ -570,7 +570,7 @@ m_titel:"My basket",m_sub:"Pick what you need. We find the cheapest supermarket.
 volgende:"Next",terug:"Back",maak:"Make my meal plan 🚀",opnieuw:"Start again",
 s_budget:"What is your budget?",s_budget_s:"How many dollars do you have for groceries?",s_pers:"For how many people?",s_pers_s:"Around the table.",s_dagen:"How many days?",s_dagen_s:"For how many days should we plan?",
 s_maal:"Which meals?",s_maal_s:"Pick what we plan for you.",ontbijt:"Breakfast",lunch:"Lunch",avond:"Dinner",
-s_winkel:"Where are you now?",s_winkel_s:"Pick your supermarket, or let the app find the cheapest one.",s_auto:"Pick the cheapest",
+s_winkel:"Where are you now?",s_winkel_s:"Pick your supermarket, or let the app suggest a budget option.",s_auto:"Let planner choose",
 s_app:"Which cooking appliances will you use this week?",s_app_s:"Tap everything you will use.",a_gas:"Gas or stove",a_oven:"Oven",a_magnetron:"Microwave",a_airfryer:"Air fryer",
 s_dieet:"Do you follow a diet?",s_dieet_s:"Recipes that do not fit are left out. No diet? Just continue.",di_vegetarisch:"Vegetarian",di_veganistisch:"Vegan",di_pescotarisch:"Pescatarian (fish ok)",di_geenrood:"No red meat",di_koolhydraatarm:"Low carb",di_kind:"Child friendly",
 s_all:"Do you have allergies?",s_all_s:"The app only knows the products in its own list. Always read the packaging.",al_gluten:"Gluten",al_lactose:"Milk or lactose",al_ei:"Egg",al_vis:"Fish",al_schaaldieren:"Shellfish",al_pinda:"Peanuts",al_noten:"Nuts",al_soja:"Soy",al_sesam:"Sesame",
@@ -589,7 +589,7 @@ m_titel:"Mi lista di kumpra",m_sub:"Skohe loke bo mester. Nos ta buska e superme
 volgende:"Siguiente",terug:"Bèk",maak:"Hasi mi menu 🚀",opnieuw:"Kuminsá di nobo",
 s_budget:"Kuantu ta bo presupuesto?",s_budget_s:"Kuantu dòler bo tin pa kumpra?",s_pers:"Pa kuantu persona?",s_pers_s:"Hunto na mesa.",s_dagen:"Kuantu dia?",s_dagen_s:"Pa kuantu dia nos ta hasi un menu?",
 s_maal:"Ki kuminda?",s_maal_s:"Skohe ki kuminda nos mester planiá.",ontbijt:"Desayuno",lunch:"Almuerso",avond:"Sena",
-s_winkel:"Unda bo ta awor?",s_winkel_s:"Skohe bo supermerkado, of laga e app buska e mas barata.",s_auto:"Skohe e mas barata",
+s_winkel:"Unda bo ta awor?",s_winkel_s:"Skohe bo supermerkado, of laga e app proponé un opshon pa presupuesto.",s_auto:"Laga e planifikadó skohe",
 s_app:"Ki aparato di kushiná bo ta usa e siman aki?",s_app_s:"Primi tur loke bo ta usa.",a_gas:"Gas of kushina",a_oven:"Horno",a_magnetron:"Magnetron",a_airfryer:"Airfryer",
 s_dieet:"Bo ta sigui un dieta?",s_dieet_s:"Resèpt ku no ta bai ta kai afó. Ningun dieta? Sigui no mas.",di_vegetarisch:"Vegetariano",di_veganistisch:"Vegano",di_pescotarisch:"Pesketariano (ku piská)",di_geenrood:"Ningun karni kòrá",di_koolhydraatarm:"Poko karbohidrato",di_kind:"Bon pa mucha",
 s_all:"Bo tin alergia?",s_all_s:"E app ta konosé so e produktonan den su lista. Lesa semper e pakete.",al_gluten:"Gluten",al_lactose:"Lechi of laktosa",al_ei:"Webo",al_vis:"Piská",al_schaaldieren:"Marisko",al_pinda:"Pinda",al_noten:"Nòt",al_soja:"Soya",al_sesam:"Sesam",
@@ -703,7 +703,19 @@ ingr:[["Brood",0,4,"sneetjes"],["Kaas",0,100,"g"],["Boter",0,1,"el"]],
 st:["Beboter de buitenkant van het brood en leg de kaas tussen twee sneetjes.","Bak 3 minuten per kant in een pan op middelhoog vuur, of 6 minuten in de airfryer (180 °C), tot de kaas gesmolten is."]},
 {naam:"Fruitschaal",emoji:"🍉",soort:["ontbijt","lunch"],kind:1,app:[],
 ingr:[["Bananen",0,2,"stuks"],["Appels",0,2,"stuks"],["Sinaasappels",0,1,"stuks"]],
-st:["Was het fruit en schil de sinaasappel.","Snijd alles in stukjes en meng in een kom. Geen apparaat nodig."]}
+st:["Was het fruit en schil de sinaasappel.","Snijd alles in stukjes en meng in een kom. Geen apparaat nodig."]},
+{"naam":"Appel-banaanpannenkoekjes","soort":["ontbijt"],"app":["gas"],"min":20,"l":"m","kind":true,"emoji":"🥣","ingr":[["Bananen",0,2,"stuks"],["Appels",0,1,"stuks"],["Eieren",0,2,"stuks"],["Meel",0,120,"g"],["Melk",0,100,"ml"],["Olie",0,1,"el"]],"st":["Prak banaan, rasp appel en klop met ei, melk en meel.","Bak kleine pannenkoekjes in olie tot ze aan beide kanten goudbruin en vanbinnen gaar zijn."]},
+{"naam":"Bananenrijstepap","soort":["ontbijt"],"app":["gas"],"min":30,"l":"m","kind":true,"emoji":"🥣","ingr":[["Bananen",0,2,"stuks"],["Rijst",0,120,"g"],["Melk",0,500,"ml"]],"st":["Spoel rijst en laat met melk op laag vuur circa 25 minuten zacht koken. Roer geregeld en voeg zo nodig water toe.","Serveer warm met plakjes banaan."]},
+{"naam":"Tomaten-eierbroodjes","soort":["ontbijt","lunch"],"app":["gas"],"min":15,"l":"m","kind":true,"emoji":"🥣","ingr":[["Brood",0,4,"sneetjes"],["Eieren",0,4,"stuks"],["Tomaten",0,200,"g"],["Olie",0,1,"el"]],"st":["Bak tomaat in blokjes kort in olie.","Giet geklopt ei erbij, roer tot het gaar is en verdeel over het brood."]},
+{"naam":"Bananenbrood","soort":["ontbijt","lunch"],"app":["oven"],"min":50,"l":"i","kind":true,"emoji":"🥣","ingr":[["Bananen",0,3,"stuks"],["Meel",0,180,"g"],["Eieren",0,2,"stuks"],["Olie",0,2,"el"],["Melk",0,80,"ml"]],"st":["Verwarm voor op 175 °C. Prak banaan en meng met ei, melk, olie en meel.","Bak 35–40 minuten in een kleine vorm, tot een prikker zonder nat beslag uit het brood komt. Laat afkoelen."]},
+{"naam":"Brood met bonensalade","soort":["lunch"],"app":[],"min":10,"l":"m","kind":true,"emoji":"🥗","ingr":[["Bonen",0,1,"blik"],["Tomaten",0,250,"g"],["Uien",0,1,"stuks"],["Brood",0,4,"sneetjes"],["Olie",0,1,"el"]],"st":["Spoel uitgelekte bonen en snijd tomaat en ui fijn.","Schep om met olie en serveer met brood."]},
+{"naam":"Kaas-tomaatpasta uit de oven","soort":["lunch","avond"],"app":["oven"],"min":45,"l":"i","kind":true,"emoji":"🍽️","ingr":[["Pasta",0,200,"g"],["Tomaten",0,450,"g"],["Kaas",0,150,"g"],["Uien",0,1,"stuks"],["Olie",0,1,"el"]],"st":["Bak droge pasta, fijngesneden tomaat en ui, olie en 350 ml water afgedekt 30 minuten op 200 °C; roer halverwege.","Voeg zo nodig water en extra tijd toe. Strooi kaas erover en gratineer 10 minuten."]},
+{"naam":"Aardappelkoekjes met bonen","soort":["lunch","avond"],"app":["gas"],"min":30,"l":"i","kind":true,"emoji":"🍽️","ingr":[["Aardappelen",0,450,"g"],["Wortels",0,2,"stuks"],["Eieren",0,2,"stuks"],["Meel",0,60,"g"],["Bonen",0,1,"blik"],["Olie",0,2,"el"]],"st":["Rasp aardappel en wortel, knijp droog en meng met ei en meel.","Bak kleine platte koekjes tot aardappel en ei gaar zijn, circa 5 minuten per kant. Serveer met warme bonen."]},
+{"naam":"Gestoofde tomaat en bonen","soort":["avond"],"app":["gas"],"min":25,"l":"m","kind":true,"emoji":"🍽️","ingr":[["Bonen",0,2,"blik"],["Tomaten",0,350,"g"],["Uien",0,1,"stuks"],["Olie",0,1,"el"],["Brood",0,4,"sneetjes"]],"st":["Fruit de gesnipperde ui in olie en stoof met blokjes tomaat 10 minuten.","Voeg de afgespoelde bonen toe, verwarm 5 minuten en serveer met brood."]},
+{"naam":"Ovenvis met tomaat","soort":["avond"],"app":["oven"],"min":35,"l":"i","kind":true,"emoji":"🍽️","ingr":[["Vis",0,400,"g"],["Tomaten",0,300,"g"],["Uien",0,1,"stuks"],["Aardappelen",0,500,"g"],["Olie",0,2,"el"]],"st":["Rooster kleine blokjes aardappel met olie 15 minuten op 200 °C.","Voeg vis, tomaat en ui toe en bak tot vis en aardappelen helemaal gaar zijn."]},
+{"naam":"Kipstoof met banaan en rijst","soort":["avond"],"app":["gas"],"min":40,"l":"i","kind":true,"emoji":"🍽️","ingr":[["Kip",0,400,"g"],["Rijst",0,160,"g"],["Tomaten",0,300,"g"],["Uien",0,1,"stuks"],["Bananen",0,1,"stuks"],["Olie",0,1,"el"]],"st":["Kook de rijst. Bak stukjes kip en ui, voeg blokjes tomaat en een scheut water toe en stoof tot de kip volledig gaar is.","Voeg plakjes banaan de laatste 3 minuten toe. Serveer met rijst."]},
+{"naam":"Bonaire-geïnspireerde vleesstoof","soort":["avond"],"app":["gas"],"min":100,"l":"u","kind":false,"emoji":"🍽️","ingr":[["Rundvlees",0,450,"g"],["Tomaten",0,300,"g"],["Uien",0,2,"stuks"],["Wortels",0,2,"stuks"],["Aardappelen",0,400,"g"],["Olie",0,2,"el"]],"st":["Braad blokjes rundvlees bruin. Voeg ui, tomaat en 300 ml water toe en stoof 60 minuten afgedekt.","Voeg wortel en aardappel toe en stoof nog 25–35 minuten tot het vlees mals is."]},
+{"naam":"Gevulde tomaten met kip en rijst","soort":["avond"],"app":["oven"],"min":60,"l":"u","kind":false,"emoji":"🍽️","ingr":[["Tomaten",0,500,"g"],["Kip",0,300,"g"],["Rijst",0,100,"g"],["Kaas",0,100,"g"],["Uien",0,1,"stuks"],["Olie",0,1,"el"]],"st":["Hol grote tomaten uit. Meng vruchtvlees met fijngehakte kip en ui, rijst en 250 ml water.","Bak de vulling afgedekt op 200 °C tot de kip gaar en rijst zacht is. Vul de tomaten, strooi kaas erop en bak nog 10–15 minuten."]}
 ];
 
 const dieetMap={vegetarisch:["vlees","vis"],veganistisch:["vlees","vis","lactose","ei"],pescotarisch:["vlees"],geenrood:["rood"],koolhydraatarm:["koolhydraat"]};
@@ -746,6 +758,15 @@ $("titel").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();naarH
 
 // ---------- Weekplanner: stappen ----------
 const weekText=(nl,en,pap)=>({nl,en,pap}[lang]||nl);
+const weekEstimate=()=>weekText("Schatprijs","Estimated price","Preis estimá");
+const statusWeek=i=>i.status==="estimate"?weekEstimate():i.status==="unknown"?prijsLabel("unknown"):[i.status==="stale"?prijsLabel("stale"):prijsLabel("checked"),i.date,i.source].filter(Boolean).join(" · ");
+const weekLine=i=>i.product?fmtGetal(i.packs)+" × "+prodNaam(i.product)+" · "+fmtPak(i.product.eenheid,i.product.pakGrootte):prod(i.name).los?fmtGetal(i.packs)+" kg "+tp(prod(i.name)):fmtGetal(i.packs)+" × "+tp(prod(i.name))+" ("+te(prod(i.name))+")";
+function renderWeekExtra(){
+ const out=$("week-extra");
+ let rows=[];try{const v=JSON.parse(sessionStorage.getItem(listKey+"-week-extra")||"[]");if(Array.isArray(v))rows=v.filter(x=>typeof x.label==="string").slice(-50)}catch{}
+ out.innerHTML=rows.length?`<section class="kaart"><h3>${weekText("Zelf controleren","Check separately","Kontrolá aparte")}</h3><p>${weekText("Niet inbegrepen in de vergelijking. Check prijs en verpakking in de winkel.","Not included in comparisons. Check prices and packs at the store.","No inkluí den komparashon. Kontrolá preis i pakete na tienda.")}</p><ul>${rows.map((x,i)=>`<li><label><input type="checkbox" data-wcheck="${i}" ${x.done?"checked":""}> ${esc(x.label)}</label></li>`).join("")}</ul></section>`:"";
+ out.querySelectorAll("[data-wcheck]").forEach(el=>el.onchange=()=>{rows[+el.dataset.wcheck].done=el.checked;try{sessionStorage.setItem(listKey+"-week-extra",JSON.stringify(rows))}catch{}});
+}
 function tegel(i,aan){
 const [w,e,naam,kleur,img]=i;
 const plaat=img?`<img src="${img}" alt="${esc(naam)}">`:e;
@@ -851,7 +872,7 @@ if(!ok)break;
 dag.forEach(x=>gebruikt[x.r.naam]=(gebruikt[x.r.naam]||0)+1);
 alles=tijdelijk;dagen.push(dag);
 }
-return{dagen,lijst:pricing.list(alles,S,w.id),w,gemist};
+return{dagen,lijst:pricing.list(alles,S,w.id),...repeatPlan(Object.fromEntries(actief.map(m=>[m,perSoort[m]])),S.dagen,S.budget*100,recepten=>pricing.list(recepten,S,w.id),dagen.length),w,gemist};
 }
 
 function deel(tekst){window.open("https://wa.me/?text="+encodeURIComponent(tekst),"_blank","noopener")}
@@ -860,11 +881,11 @@ function toonPlan(){
 inResultaat=true;
 const ctx=bouwCtx(),stores=ctx.winkels;
 if(S.winkel&&!stores.some(w=>w.id===S.winkel))S.winkel="";
-const pricing=plannerPrices({context:ctx,starters:STARTER,ingredients:new Map(P.map(p=>[p.naam,p])),currentPrice:actuelePrijs,isOld:isOud,
+const pricing=plannerPrices({context:ctx,starters:STARTER,ingredients:new Map(P.map(p=>[p.naam,p])),currentPrice:actuelePrijs,priceStatus:prijsStatus,
 legacyPrice:(name,store)=>{const legacy=Object.keys(OUDE_WINKEL_ID).find(n=>OUDE_WINKEL_ID[n]===store.id);
 return !TEST&&legacy?prijsVan(name,legacy):{prijs:prod(name).schat,geschat:true,oud:false};}});
 const plans=stores.filter(w=>!S.winkel||w.id===S.winkel).map(w=>bouw(w,pricing)).filter(Boolean);
-plans.sort((a,b)=>b.dagen.length-a.dagen.length || a.lijst.cents-b.lijst.cents);
+plans.sort((a,b)=>b.dagen.length-a.dagen.length || Number(a.lijst.uncertain)-Number(b.lijst.uncertain)||a.lijst.cents-b.lijst.cents);
 const res=plans[0];
 const opnieuw=`<div class="knoppen"><button class="knop hoofd" id="opnieuw">${t("opnieuw")}</button></div>`;
 let h="";
@@ -873,12 +894,13 @@ else if(!res.dagen.length)h=`<div class="kaart"><div class="waarschuwing">${t("r
 else{
 const recipes=res.dagen.flat().map(x=>x.r);
 const comparison=stores.map(w=>({w,list:pricing.list(recipes,S,w.id)})).sort((a,b)=>a.list.cents-b.list.cents || Number(a.list.estimated)-Number(b.list.estimated));
-if(!S.winkel){res.w=comparison[0].w;res.lijst=comparison[0].list;}
+
 h+=`<div class="winkelkeuze">🛒 <b>${esc(res.w.naam)}</b> · ${res.dagen.length} / ${S.dagen} ${t("dagen")} · ${S.pers} ${t(S.pers===1?"persoon":"personen")}</div>`;
 if(TEST)h+=`<p class="testbanner">${t("v2_test")}</p>`;
 if(res.dagen.length<S.dagen)h+=`<div class="waarschuwing">${t("r_deel",{b:S.budget,n:res.dagen.length,m:S.dagen})}</div>`;
 if(res.gemist.length)h+=`<div class="waarschuwing">${t("r_mist")} ${res.gemist.map(m=>t(m)).join(", ")}</div>`;
-if(res.lijst.old)h+=`<div class="waarschuwing">${t("r_oud")}</div>`;
+if(res.repeat)h+=`<p class="waarschuwing">${weekText("Maaltijden worden herhaald om meer dagen binnen je budget te plannen.","Meals repeat to fit more days in your budget.","Kuminda ta ripití pa mas dia den bo presupuesto.")}</p>`;
+if(res.lijst.uncertain)h+=`<p class="waarschuwing">${weekText("Budgetindicatie, niet alle prijzen zijn recent gecontroleerd. Geen bevestiging van de goedkoopste winkel.","Indicative budget: some prices are not recently verified. This is not a cheapest-store claim.","Presupuesto indikativo: no tur preis ta kontrolá resientemente.")}</p>`;
 h+=`<div class="kaart"><h2>${t("r_menu")}</h2><p class="sub">${t("r_tik")}${t("r_receptnl")?" "+t("r_receptnl"):""}</p>`;
 res.dagen.forEach((dag,di)=>{
 h+=`<h3>${t("dag")} ${di+1}</h3>`;
@@ -886,7 +908,7 @@ dag.forEach((x,mi)=>{
 const ing=x.r.ingr.map(([n,,q,u])=>`<li>${hoeveel(q,u,n)}${S.huis.includes(n)?" ("+t("r_huis")+")":""}</li>`).join("");
 const recipeCost=pricing.list([x.r],S,res.w.id).items.reduce((sum,item)=>sum+(item.usedCents||0),0);
 const stp=x.r.st.map(s=>`<li>${s}</li>`).join("");
-h+=`<details class="dag"${di==0&&mi==0?" open":""}><summary>${maalEmoji[x.m]} ${t(x.m)}: ${x.r.emoji} ${x.r.naam} <small>≈ ${fmtC(recipeCost)}</small></summary><ul>${ing}</ul><ol>${stp}</ol></details>`;
+h+=`<details class="dag"${di==0&&mi==0?" open":""}><summary>${maalEmoji[x.m]} ${t(x.m)}: ${x.r.emoji} ${x.r.naam}${x.r.min?` <small>· ${x.r.min} min · ${x.r.l==="u"?weekText("Uitgebreid","Advanced","Avansá"):x.r.l==="i"?weekText("Gemiddeld","Intermediate","Intermedio"):weekText("Makkelijk","Easy","Fásil")}</small>`:""} <small>≈ ${fmtC(recipeCost)}</small></summary><ul>${ing}</ul><ol>${stp}</ol></details>`;
 });
 });
 h+="</div>";
@@ -894,13 +916,13 @@ h+=`<div class="kaart"><h2>🛒 ${t("r_boodschappen")} ${esc(res.w.naam)}</h2><u
 const ingredient=prod(item.name);
 if(item.home)return `<li>${tp(ingredient)} · ${t("r_huis")}</li>`;
 const label=item.product?`${esc(prodNaam(item.product))} · ${fmtPak(item.product.eenheid,item.product.pakGrootte)}`:`${tp(ingredient)} (${te(ingredient)})`;
-return `<li>${fmtGetal(item.packs)} × ${label} · ${fmtC(item.cents)}${item.estimated?" *":""}${item.offer?" · "+t("v2_aanbieding"):""}</li>`;
+return `<li>${esc(weekLine(item))} · ${fmtC(item.cents)} <small>· ${esc(statusWeek(item))}</small>${item.offer?" · "+t("v2_aanbieding"):""}</li>`;
 }).join("")+`</ul><div class="kosten">${t("r_totaal")} ≈ ${fmtC(res.lijst.cents)} ${t("r_van")} ${fmtC(S.budget*100)}</div></div>`;
-h+=`<div class="kaart"><h3>${weekText("Dit menu per supermarkt","This menu by store","E menú aki pa supermerkado")}</h3><ul>${comparison.map(({w,list})=>`<li>${esc(w.naam)} · ${fmtC(list.cents)}${list.estimated?" *":""}</li>`).join("")}</ul>`;
+h+=`<div class="kaart"><h3>${weekText("Dit menu per supermarkt","This menu by store","E menú aki pa supermerkado")}</h3><ul>${comparison.map(({w,list})=>`<li>${esc(w.naam)} · ${fmtC(list.cents)} · ${list.uncertain?weekText("indicatie","estimate","indikashon"):prijsLabel("confirmed")}</li>`).join("")}</ul>`;
 if(comparison.some(x=>x.list.estimated))h+=`<p>* ${weekText("Inclusief geschatte prijzen.","Includes estimated prices.","Ta inkluí preis estimá.")}</p>`;
 const missing=res.lijst.items.filter(x=>!x.product&&!x.home);
 if(missing.length)h+=`<p>${weekText("Zelf op je lijst zetten","Add to your list separately","Pone riba bo lista separá")}: ${missing.map(x=>tp(prod(x.name))).join(", ")}.</p>`;
-if(res.lijst.items.some(x=>x.product))h+=`<button class="knop hoofd" id="week-cart">${weekText("Zet de boodschappen op mijn lijst","Add groceries to my list","Agregá komestibel na mi lista")}</button>`;
+if(res.lijst.items.some(x=>!x.home))h+=`<button class="knop hoofd" id="week-cart">${weekText("Zet de boodschappen op mijn lijst","Add groceries to my list","Agregá komestibel na mi lista")}</button>`;
 h+=`<div class="knoppen"><button class="knop zacht" id="deelmenu">📲 ${t("r_deelmenu")}</button></div></div>${opnieuw}`;
 }
 $("wizard").innerHTML=h;
@@ -908,7 +930,7 @@ if($("opnieuw"))$("opnieuw").onclick=()=>{stap=0;toonStap()};
 if($("week-cart"))$("week-cart").onclick=()=>{
 const rows=addPlanToCart(mand.regels,res.lijst.items);
 if(!rows)return toast(weekText("Er passen maximaal 99 verpakkingen per product op de lijst.","The list holds up to 99 packs per product.","E lista por kontené un máksimo di 99 pakete pa produkto."));
-const b=$("week-cart");b.disabled=true;mand.regels=rows;mandGewijzigd();toonPagina("mandje");zetScherm("mandje");
+const b=$("week-cart");b.disabled=true;try{const key=listKey+"-week-extra";const prev=JSON.parse(sessionStorage.getItem(key)||"[]");const extra=res.lijst.items.filter(x=>!x.home&&(!x.product||x.status!=="fresh")).map(x=>({label:weekLine(x),done:false}));sessionStorage.setItem(key,JSON.stringify([...new Map([...prev,...extra].map(x=>[x.label,x])).values()].slice(-50)))}catch{}mand.regels=rows;mandGewijzigd();toonPagina("mandje");zetScherm("mandje");
 };
 if($("deelmenu"))$("deelmenu").onclick=()=>{
 const days=res.dagen.map((day,i)=>t("dag")+" "+(i+1)+": "+day.map(x=>x.r.naam).join(" · "));
@@ -1267,6 +1289,7 @@ return h;
 }
 function renderMand(){
 if(!$("mk-regels"))return;
+renderWeekExtra();
 const ctx=bouwCtx();
 const fa=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#mk-regels")?{a:document.activeElement.dataset.act,i:document.activeElement.dataset.i,v:document.activeElement.dataset.v}:null;
 const n=mand.regels.reduce((s,r)=>s+r.aantal,0);
