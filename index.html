@@ -508,7 +508,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <dialog id="pdlg" aria-labelledby="pdlg-t"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import {plannerPrices,addPlanToCart,repeatPlan} from "./weekplanner.js?v=week-budget-1";
+import {plannerPrices,addPlanToCart,repeatPlan,variedPlan,improveVariety} from "./weekplanner.js?v=week-variety-1";
 import {startDaghappen, specialUrl} from "./daghappen.js";
 import {startCatalogus} from "./boodschappen.js?v=mobile-1";
 import {validCode} from "./barcode.js";
@@ -861,25 +861,18 @@ return x+"× "+nm;
 
 function bouw(w,pricing){
 const alle=R.filter(toegestaan);
-const perSoort={};S.maal.forEach(m=>perSoort[m]=alle.filter(r=>r.soort.includes(m)));
-const actief=S.maal.filter(m=>perSoort[m].length);
-const gemist=S.maal.filter(m=>!perSoort[m].length);
-if(!actief.length)return null;
-const dagen=[],gebruikt={};let alles=[];
-for(let d=0;d<S.dagen;d++){
-const dag=[],tijdelijk=alles.slice();let ok=true;
-for(const m of actief){
-const kand=perSoort[m].map(r=>({r,kost:pricing.list(tijdelijk.concat(r),S,w.id).cents}))
-.filter(x=>x.kost<=S.budget*100)
-.sort((a,b)=>((gebruikt[a.r.naam]||0)-(gebruikt[b.r.naam]||0))||(a.kost-b.kost));
-if(!kand.length){ok=false;break}
-dag.push({m,r:kand[0].r});tijdelijk.push(kand[0].r);
+const opties=Object.fromEntries(S.maal.map(m=>[m,alle.filter(r=>r.soort.includes(m))]));
+const gemist=S.maal.filter(m=>!opties[m].length);
+const list=recepten=>pricing.list(recepten,S,w.id),budget=S.budget*100;
+const menu=variedPlan(opties,S.dagen,budget,list);
+if(gemist.length)return {...menu,w,gemist};
+// If the bounded varied search stops early, try complete repeatable days, still without duplicate meals.
+const repeat=repeatPlan(opties,S.dagen,budget,list,menu.dagen.length);
+if(repeat){
+const names=repeat.dagen.flat().map(x=>x.r.naam);
+return {...improveVariety({...repeat,herhalingen:names.length-new Set(names).size},opties,budget,list),w,gemist};
 }
-if(!ok)break;
-dag.forEach(x=>gebruikt[x.r.naam]=(gebruikt[x.r.naam]||0)+1);
-alles=tijdelijk;dagen.push(dag);
-}
-return{dagen,lijst:pricing.list(alles,S,w.id),...repeatPlan(Object.fromEntries(actief.map(m=>[m,perSoort[m]])),S.dagen,S.budget*100,recepten=>pricing.list(recepten,S,w.id),dagen.length),w,gemist};
+return {...improveVariety(menu,opties,budget,list),w,gemist};
 }
 
 function deel(tekst){window.open("https://wa.me/?text="+encodeURIComponent(tekst),"_blank","noopener")}
@@ -892,12 +885,12 @@ const pricing=plannerPrices({context:ctx,starters:STARTER,ingredients:new Map(P.
 legacyPrice:(name,store)=>{const legacy=Object.keys(OUDE_WINKEL_ID).find(n=>OUDE_WINKEL_ID[n]===store.id);
 return !TEST&&legacy?prijsVan(name,legacy):{prijs:prod(name).schat,geschat:true,oud:false};}});
 const plans=stores.filter(w=>!S.winkel||w.id===S.winkel).map(w=>bouw(w,pricing)).filter(Boolean);
-plans.sort((a,b)=>b.dagen.length-a.dagen.length || Number(a.lijst.uncertain)-Number(b.lijst.uncertain)||a.lijst.cents-b.lijst.cents);
+plans.sort((a,b)=>b.dagen.length-a.dagen.length || a.herhalingen-b.herhalingen || Number(a.lijst.uncertain)-Number(b.lijst.uncertain)||a.lijst.cents-b.lijst.cents);
 const res=plans[0];
 const opnieuw=`<div class="knoppen"><button class="knop hoofd" id="opnieuw">${t("opnieuw")}</button></div>`;
 let h="";
 if(!res)h=`<div class="kaart"><div class="waarschuwing">${t("r_geen")}</div>${opnieuw}</div>`;
-else if(!res.dagen.length)h=`<div class="kaart"><div class="waarschuwing">${t("r_geldgeen",{b:S.budget})}</div>${opnieuw}</div>`;
+else if(!res.dagen.length)h=`<div class="kaart"><div class="waarschuwing">${res.gemist.length?t("r_mist")+" "+res.gemist.map(m=>t(m)).join(", "):weekText("Met dit budget en deze keuzes is geen volledige dag gevonden zonder een gerecht op dezelfde dag te herhalen. Pas je maaltijden, filters of budget aan.","No complete day was found within this budget and these choices without repeating a dish on the same day. Adjust the meals, filters or budget.","No a haña un dia kompleto den e presupuesto i selekshonnan aki sin ripití un plato den e mesun dia. Kambia kuminda, filtro òf presupuesto.")}</div>${opnieuw}</div>`;
 else{
 const recipes=res.dagen.flat().map(x=>x.r);
 const comparison=stores.map(w=>({w,list:pricing.list(recipes,S,w.id)})).sort((a,b)=>a.list.cents-b.list.cents || Number(a.list.estimated)-Number(b.list.estimated));
@@ -906,7 +899,7 @@ h+=`<div class="winkelkeuze">🛒 <b>${esc(res.w.naam)}</b> · ${res.dagen.lengt
 if(TEST)h+=`<p class="testbanner">${t("v2_test")}</p>`;
 if(res.dagen.length<S.dagen)h+=`<div class="waarschuwing">${t("r_deel",{b:S.budget,n:res.dagen.length,m:S.dagen})}</div>`;
 if(res.gemist.length)h+=`<div class="waarschuwing">${t("r_mist")} ${res.gemist.map(m=>t(m)).join(", ")}</div>`;
-if(res.repeat)h+=`<p class="waarschuwing">${weekText("Maaltijden worden herhaald om meer dagen binnen je budget te plannen.","Meals repeat to fit more days in your budget.","Kuminda ta ripití pa mas dia den bo presupuesto.")}</p>`;
+if(res.herhalingen>0)h+=`<p class="waarschuwing">${weekText("Sommige gerechten komen op andere dagen terug. Met je budget en keuzes vond de planner geen even lang menu met meer afwisseling.","Some dishes repeat on different days. The planner did not find a plan of the same length with more variety within your budget and choices.","Algun plato ta ripití riba otro dia. E planifikadó no a haña un menú igual di largu ku mas variedat den bo presupuesto i selekshonnan.")}</p>`;
 if(res.lijst.uncertain)h+=`<p class="waarschuwing">${weekText("Budgetindicatie, niet alle prijzen zijn recent gecontroleerd. Geen bevestiging van de goedkoopste winkel.","Indicative budget: some prices are not recently verified. This is not a cheapest-store claim.","Presupuesto indikativo: no tur preis ta kontrolá resientemente.")}</p>`;
 h+=`<div class="kaart"><h2>${t("r_menu")}</h2><p class="sub">${t("r_tik")}${t("r_receptnl")?" "+t("r_receptnl"):""}</p>`;
 res.dagen.forEach((dag,di)=>{
