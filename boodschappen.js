@@ -37,7 +37,7 @@ const labels = {
   shopping:["Bekijk alle producten","View all products","Wak tur produkto"], favorite:["Favorieten","Favorites","Favoritonan"]
 };
 
-export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,lang,go,showCart,toonProductFoto}) {
+export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,lang,go,showCart,toonProductFoto,prijsDatumHtml,prijsStatus,prijsLabel}) {
   const el = id => document.getElementById(id);
   const langIndex = () => ({nl:0,en:1,pap:2}[lang()] ?? 0);
   const L = key => labels[key][langIndex()];
@@ -76,7 +76,7 @@ export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,fi
     return `<article class="shop-card" data-product="${esc(p.id)}"><div class="shop-cardtop">${toonProductFoto?toonProductFoto(p):`<span class="shop-icon" aria-hidden="true">${esc(p.emoji)}</span>`}<button data-op="fav" aria-label="${L("favorite")} · ${name(p)}" aria-pressed="${favorite}">${favorite?"★":"☆"}</button></div>
       <h3>${name(p)}</h3><small>${esc(fmtPak(p.eenheid,p.pakGrootte))}</small>
       ${price?`<p class="shop-price"><b>${fmtC(price.prijsCenten)}</b></p><small>${esc(info.winkel.naam)} · ${fmtEenh(eenheidsprijs(p,price.prijsCenten))}</small>
-      ${price.type==="aanbieding"?`<small>${L("offers")} · ${L("until")} ${esc(price.geldigTot)}</small>`:""}`:`<small>${L("none")}</small>`}
+      ${price.type==="aanbieding"?`<small>${L("offers")} · ${L("until")} ${esc(price.geldigTot)}</small>`:""}${prijsDatumHtml(price)}${prijsStatus(price.gecontroleerdOp)!=="fresh"?`<small class="oudtekst">${prijsLabel("indication")}</small>`:""}`:`<small>${L("none")}</small>`}
       <button class="shop-link" data-op="detail">${L("details")}</button><button class="shop-add" data-op="add">+ ${L("add")}</button></article>`;
   }
   function drawCart(){
@@ -108,7 +108,7 @@ export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,fi
         if(state.tab!=="offers"){cards.push(productCard(p,info));continue;}
         for(const w of ctx.winkels){
           if(state.store&&w.id!==state.store)continue;
-          const actions=ctx.aanbiedingen.filter(a=>a.productId===p.id&&a.winkelId===w.id&&geldigeAanbieding(a,ctx.vandaag)).sort((a,b)=>a.prijsCenten-b.prijsCenten);
+          const actions=ctx.aanbiedingen.filter(a=>a.productId===p.id&&a.winkelId===w.id&&geldigeAanbieding(a,ctx.vandaag)).sort((a,b)=>Number(prijsStatus(b.gecontroleerdOp,ctx.vandaag)==="fresh")-Number(prijsStatus(a.gecontroleerdOp,ctx.vandaag)==="fresh")||a.prijsCenten-b.prijsCenten);
           if(actions.length)cards.push(productCard(p,{winkel:w,prijs:{...actions[0],type:"aanbieding"}}));
         }
       }
