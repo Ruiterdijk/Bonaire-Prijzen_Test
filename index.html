@@ -436,6 +436,7 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <label for="av-pwinkel">Supermarkt</label><select id="av-pwinkel"></select>
 <label for="av-pbron">Bron van deze prijzen</label><select id="av-pbron"><option value="schap">Prijs in de winkel (schap)</option><option value="kassabon">Kassabon</option><option value="website supermarkt">Website van de supermarkt</option><option value="foto">Foto</option><option value="beheerder">Beheerder</option></select>
 <label for="av-pdatum">Datum van de waarneming</label><input id="av-pdatum" type="date" required><p class="klein">Vul prijzen in dollars in, bijvoorbeeld 3,50. Lege en ongewijzigde vakjes worden overgeslagen.</p>
+<label for="av-pcsv">Prijslijst inlezen (CSV, optioneel)</label><input id="av-pcsv" type="file" accept=".csv,text/csv"><p id="av-pcsvstatus" class="klein" role="status"></p>
 <div id="av-pgrid"></div>
 <div class="knoppen"><button class="knop hoofd" id="av-popslaan">Gewijzigde prijzen opslaan</button></div></div></section>
 <section class="beheer-panel" id="beheer-producten" hidden><div class="kaart"><h2>Producten</h2>
@@ -512,6 +513,7 @@ import {plannerPrices,addPlanToCart,repeatPlan,variedPlan,improveVariety} from "
 import {startDaghappen, specialUrl} from "./daghappen.js";
 import {startCatalogus} from "./boodschappen.js?v=mobile-1";
 import {validCode} from "./barcode.js";
+import {leesPrijslijst,koppelPrijzen} from "./prijsimport.js";
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lees=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -1674,6 +1676,26 @@ try{await F.updateDoc(F.doc(db,"producten",p.id),{actief:!p.actief})}catch(e){al
 });
 renderPrijsGrid();renderAanbodLijst();renderVoorstellenV2();
 }
+let prijslijst=null;
+// Zet de prijzen uit de ingelezen lijst in de vakjes. Opslaan blijft via de bestaande knop gaan.
+function vulPrijslijst(zetDatum){
+const status=$("av-pcsvstatus"),w=$("av-pwinkel").value;
+if(!prijslijst||!w)return;
+const winkel=bouwCtx().winkels.find(x=>x.id===w);
+const uit=koppelPrijzen(prijslijst,V.producten,winkel?.naam,prodNaam,fmtPak,parseCenten);
+if(!uit.kolom){status.textContent=`Geen kolom voor ${winkel?.naam||w} in deze lijst.`;return}
+const datums=[...new Set(uit.gevonden.map(x=>x.datum).filter(Boolean))];
+if(zetDatum&&datums.length===1&&datums[0]<=vandaag())$("av-pdatum").value=datums[0];
+const d=$("av-pdatum").value,vakjes=new Map([...document.querySelectorAll(".avpi")].map(i=>[i.dataset.id,i]));
+let n=0,andereDatum=0;
+uit.gevonden.forEach(x=>{
+if(x.datum&&x.datum!==d){andereDatum++;return}
+const i=vakjes.get(x.id);if(i){i.value=x.prijs;n++}
+});
+status.textContent=`${winkel.naam}: ${n} prijs(zen) ingevuld met datum ${d}. Controleer ze en sla op.`+
+(andereDatum?` ${andereDatum} met een andere datum: kies die datum om ze in te vullen.`:"")+
+(uit.overgeslagen.length?` Overgeslagen: ${uit.overgeslagen.join("; ")}.`:"");
+}
 function renderPrijsGrid(){
 const w=$("av-pwinkel").value;
 if(!w){$("av-pgrid").innerHTML="";return}
@@ -1681,6 +1703,7 @@ $("av-pgrid").innerHTML=V.producten.filter(p=>p.actief!==false).map(p=>{
 const r=V.prijzen[p.id+"|"+w];
 return`<div class="rij"><label for="avp-${esc(p.id)}"><span>${esc(p.emoji)} ${esc(prodNaam(p))}</span><br><small>${fmtPak(p.eenheid,p.pakGrootte)}${r?" · "+esc(r.gecontroleerdOp||""):""}</small></label><input class="avpi" id="avp-${esc(p.id)}" data-id="${esc(p.id)}" data-oorsprong="${r?r.prijsCenten:""}" type="text" inputmode="decimal" value="${r?fmtC(r.prijsCenten).slice(1):""}" placeholder="$"></div>`;
 }).join("");
+vulPrijslijst(false);
 }
 function renderAanbodLijst(){
 const v=vandaag(),ctx=bouwCtx();
@@ -1797,7 +1820,13 @@ await F.setDoc(F.doc(db,"producten",id),{barcode,...(foto?{foto}:{}),naam:naam.s
 wisProductForm();
 }catch(e){alert("Mislukt: "+e.message)}
 };
-$("av-pwinkel").onchange=renderPrijsGrid;
+$("av-pwinkel").onchange=()=>{if(prijslijst)$("av-pdatum").value=vandaag();renderPrijsGrid();vulPrijslijst(true)};
+$("av-pdatum").onchange=renderPrijsGrid;
+$("av-pcsv").onchange=async e=>{
+const f=e.target.files[0];prijslijst=null;$("av-pcsvstatus").textContent="";
+if(f){try{prijslijst=leesPrijslijst(await f.text())}catch(err){$("av-pcsvstatus").textContent=err.message}}
+renderPrijsGrid();vulPrijslijst(true);
+};
 $("av-pdatum").value=vandaag();$("av-pdatum").max=vandaag();
 $("av-popslaan").onclick=async()=>{
 if(!adminOk())return;
