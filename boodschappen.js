@@ -37,7 +37,7 @@ const labels = {
   shopping:["Bekijk alle producten","View all products","Wak tur produkto"], favorite:["Favorieten","Favorites","Favoritonan"]
 };
 
-export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,lang,go,showCart,toonProductFoto,prijsDatumHtml,prijsStatus,prijsLabel}) {
+export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,filterProducten,geldigeAanbieding,fmtC,fmtPak,prodNaam,eenheidsprijs,fmtEenh,esc,lees,bewaar,t,TEST,lang,go,showCart,toonProductFoto,prijsDatumHtml,prijsStatus,prijsLabel,catNaam}) {
   const el = id => document.getElementById(id);
   const langIndex = () => ({nl:0,en:1,pap:2}[lang()] ?? 0);
   const L = key => labels[key][langIndex()];
@@ -60,7 +60,7 @@ export function startCatalogus({bouwCtx,mand,voegToe,mandGewijzigd,openDetail,fi
     const ctx=bouwCtx();
     const groups=[...new Set(ctx.producten.map(p=>p.categorie))].sort();
     el("filter-body").innerHTML=`<label>${L("store")}<select id="filter-store">${opts([["",L("all")],...ctx.winkels.map(w=>[w.id,w.naam])])}</select></label>
-      <div ${state.tab==="stores"?"hidden":""}><label>${L("group")}<select id="filter-group">${opts([["",L("all")],...groups.map(g=>[g,g])])}</select></label>
+      <div ${state.tab==="stores"?"hidden":""}><label>${L("group")}<select id="filter-group">${opts([["",L("all")],...groups.map(g=>[g,catNaam(g)])])}</select></label>
       <label class="shop-check"><input type="checkbox" id="filter-fav">${L("favorite")}</label></div>
       <button id="filter-reset">${L("reset")}</button>`;
     el("filter-store").value=state.store; el("filter-group").value=state.group; el("filter-fav").checked=state.fav;
