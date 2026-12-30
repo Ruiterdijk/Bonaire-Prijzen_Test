@@ -288,6 +288,13 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
  .hb .logo-t b{font-size:1.08rem}
  .hb .tools select{max-width:7.6rem}
 }
+#av-pgrid .rij{display:grid;grid-template-columns:minmax(0,1fr) 7rem;gap:.75rem;align-items:center}
+#av-pgrid .rij[hidden]{display:none}
+#av-pgrid .avpi{width:100%;margin:0;font-size:1.15rem;text-align:right}
+.av-pkeuze{display:flex;gap:.5rem;align-items:center}
+.av-pkeuze input{width:auto;margin:0}
+.av-popbalk{position:sticky;bottom:calc(5rem + env(safe-area-inset-bottom));z-index:2}
+@media(min-width:820px){.av-popbalk{bottom:1rem}}
 </style>
 <link rel="stylesheet" href="boodschappen.css?v=mobile-1">
 <link rel="stylesheet" href="daghappen.css">
@@ -437,8 +444,10 @@ header{background:#fff9ed;color:#241a49;border-bottom:1px solid #e4d7e9}
 <label for="av-pbron">Bron van deze prijzen</label><select id="av-pbron"><option value="schap">Prijs in de winkel (schap)</option><option value="kassabon">Kassabon</option><option value="website supermarkt">Website van de supermarkt</option><option value="foto">Foto</option><option value="beheerder">Beheerder</option></select>
 <label for="av-pdatum">Datum van de waarneming</label><input id="av-pdatum" type="date" required><p class="klein">Vul prijzen in dollars in, bijvoorbeeld 3,50. Lege en ongewijzigde vakjes worden overgeslagen.</p>
 <label for="av-pcsv">Prijslijst inlezen (CSV, optioneel)</label><input id="av-pcsv" type="file" accept=".csv,text/csv"><p id="av-pcsvstatus" class="klein" role="status"></p>
+<label for="av-pzoek">Zoek in deze lijst</label><input id="av-pzoek" type="search" autocomplete="off">
+<label class="av-pkeuze"><input type="checkbox" id="av-pleeg"> Alleen producten zonder prijs bij deze supermarkt</label>
 <div id="av-pgrid"></div>
-<div class="knoppen"><button class="knop hoofd" id="av-popslaan">Gewijzigde prijzen opslaan</button></div></div></section>
+<div class="knoppen av-popbalk"><button class="knop hoofd" id="av-popslaan">Gewijzigde prijzen opslaan</button></div></div></section>
 <section class="beheer-panel" id="beheer-producten" hidden><div class="kaart"><h2>Producten</h2>
 <input id="av-pid" type="hidden">
 <label for="av-pnaam">Naam</label><input id="av-pnaam" type="text" maxlength="60">
@@ -746,7 +755,9 @@ return{prijs:s?s.schat:3,geschat:true,oud:false};
 }
 
 // ---------- Navigatie ----------
-window.toonPagina=n=>{
+const PAGINA_HASH={planner:"weekplanner",catalogus:"boodschappen",daghappen:"daghappen",admin:"admin",info:"info",ondernemers:"ondernemers",prijzen:"prijzen",mandje:"boodschappen",home:""};
+window.toonPagina=(n,vanTerug)=>{
+if(!vanTerug&&n!==history.state?.pagina)history.pushState({pagina:n},"",location.pathname+location.search+(PAGINA_HASH[n]?"#"+PAGINA_HASH[n]:""));
 document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("zichtbaar"));
 $("pagina-"+n).classList.add("zichtbaar");
 document.querySelectorAll("[data-p]").forEach(b=>{
@@ -760,6 +771,8 @@ if(n==="catalogus")catalogus.language();
 if(n==="daghappen")specials.render();
 $("hoofd").focus({preventScroll:true});
 };
+// De terugknop van de telefoon gaat naar de vorige pagina in plaats van de app uit.
+window.addEventListener("popstate",e=>toonPagina(e.state?.pagina||Object.keys(PAGINA_HASH).find(p=>PAGINA_HASH[p]===location.hash.slice(1))||"home",true));
 window.startWeek=()=>{stap=0;inResultaat=false;toonStap();toonPagina("planner")};
 const naarHome=()=>{inResultaat=false;stap=0;toonStap();toonPagina("home")};
 $("titel").onclick=naarHome;
@@ -1692,9 +1705,53 @@ uit.gevonden.forEach(x=>{
 if(x.datum&&x.datum!==d){andereDatum++;return}
 const i=vakjes.get(x.id);if(i){i.value=x.prijs;n++}
 });
+telPrijzen();
 status.textContent=`${winkel.naam}: ${n} prijs(zen) ingevuld met datum ${d}. Controleer ze en sla op.`+
 (andereDatum?` ${andereDatum} met een andere datum: kies die datum om ze in te vullen.`:"")+
 (uit.overgeslagen.length?` Overgeslagen: ${uit.overgeslagen.join("; ")}.`:"");
+}
+// Getypte, nog niet opgeslagen prijzen blijven per supermarkt op dit apparaat bewaard.
+const conceptSleutel=(TEST?"test-":"")+"bp-prijsconcept";
+function leesConcepten(){try{return JSON.parse(lees(conceptSleutel)||"{}")||{}}catch(e){return {}}}
+function onthoudVakje(i){
+const w=$("av-pwinkel").value,alle=leesConcepten(),c=alle[w]||{vakjes:{}};
+if(!w)return;
+c.datum=$("av-pdatum").value;
+const txt=i.value.trim(),oud=i.dataset.oorsprong;
+if(!txt||(oud!==""&&parseCenten(txt)===Number(oud)))delete c.vakjes[i.dataset.id];
+else c.vakjes[i.dataset.id]={waarde:i.value,oorsprong:oud};
+if(Object.keys(c.vakjes).length)alle[w]=c;else delete alle[w];
+bewaar(conceptSleutel,JSON.stringify(alle));
+telPrijzen();
+}
+function vergeetVakjes(w,ids){
+const alle=leesConcepten();
+if(!alle[w])return;
+ids.forEach(id=>delete alle[w].vakjes[id]);
+if(!Object.keys(alle[w].vakjes).length)delete alle[w];
+bewaar(conceptSleutel,JSON.stringify(alle));
+}
+function telPrijzen(){
+const n=[...document.querySelectorAll(".avpi")].filter(i=>{const c=parseCenten(i.value);return i.value.trim()&&(c===null||gewijzigdePrijs(c,i.dataset.oorsprong))}).length;
+$("av-popslaan").textContent=n?`Gewijzigde prijzen opslaan (${n})`:"Gewijzigde prijzen opslaan";
+}
+function filterPrijsGrid(){
+const q=norm($("av-pzoek").value.trim()),leeg=$("av-pleeg").checked;
+document.querySelectorAll("#av-pgrid .rij").forEach(r=>{
+const i=r.querySelector(".avpi");
+r.hidden=(q&&!norm(r.querySelector("label span").textContent).includes(q))||(leeg&&i.dataset.oorsprong!=="");
+});
+}
+function herstelConcept(){
+const w=$("av-pwinkel").value,c=leesConcepten()[w];
+if(!c)return;
+if(geldigeDatum(c.datum)&&c.datum<=vandaag())$("av-pdatum").value=c.datum;
+document.querySelectorAll(".avpi").forEach(i=>{
+const x=c.vakjes[i.dataset.id];
+if(!x)return;
+i.value=x.waarde;
+if(x.oorsprong!==i.dataset.oorsprong&&i.dataset.oorsprong!=="")i.closest(".rij").querySelector("small").append(` · nu ${fmtC(Number(i.dataset.oorsprong))}`);
+});
 }
 function renderPrijsGrid(){
 const w=$("av-pwinkel").value;
@@ -1704,6 +1761,9 @@ const r=V.prijzen[p.id+"|"+w];
 return`<div class="rij"><label for="avp-${esc(p.id)}"><span>${esc(p.emoji)} ${esc(prodNaam(p))}</span><br><small>${fmtPak(p.eenheid,p.pakGrootte)}${r?" · "+esc(r.gecontroleerdOp||""):""}</small></label><input class="avpi" id="avp-${esc(p.id)}" data-id="${esc(p.id)}" data-oorsprong="${r?r.prijsCenten:""}" type="text" inputmode="decimal" value="${r?fmtC(r.prijsCenten).slice(1):""}" placeholder="$"></div>`;
 }).join("");
 vulPrijslijst(false);
+herstelConcept();
+document.querySelectorAll(".avpi").forEach(i=>i.oninput=()=>onthoudVakje(i));
+filterPrijsGrid();telPrijzen();
 }
 function renderAanbodLijst(){
 const v=vandaag(),ctx=bouwCtx();
@@ -1820,8 +1880,13 @@ await F.setDoc(F.doc(db,"producten",id),{barcode,...(foto?{foto}:{}),naam:naam.s
 wisProductForm();
 }catch(e){alert("Mislukt: "+e.message)}
 };
-$("av-pwinkel").onchange=()=>{if(prijslijst)$("av-pdatum").value=vandaag();renderPrijsGrid();vulPrijslijst(true)};
-$("av-pdatum").onchange=renderPrijsGrid;
+$("av-pwinkel").onchange=()=>{$("av-pdatum").value=vandaag();renderPrijsGrid();vulPrijslijst(true)};
+$("av-pdatum").onchange=()=>{
+const alle=leesConcepten(),c=alle[$("av-pwinkel").value];
+if(c){c.datum=$("av-pdatum").value;bewaar(conceptSleutel,JSON.stringify(alle))}
+renderPrijsGrid();
+};
+$("av-pzoek").oninput=filterPrijsGrid;$("av-pleeg").onchange=filterPrijsGrid;
 $("av-pcsv").onchange=async e=>{
 const f=e.target.files[0];prijslijst=null;$("av-pcsvstatus").textContent="";
 if(f){try{prijslijst=leesPrijslijst(await f.text())}catch(err){$("av-pcsvstatus").textContent=err.message}}
@@ -1864,6 +1929,7 @@ tx.set(rij.historieRef,rij.waarneming);
 }
 return {actueel,historie};
 });
+vergeetVakjes(w,rijen.map(r=>r.waarneming.productId));
 alert("Actuele prijzen: "+uitkomst.actueel+". Alleen historie: "+uitkomst.historie+".");
 renderPrijsGrid();
 }catch(e){alert("Mislukt: "+e.message)}finally{$("av-popslaan").disabled=false}
@@ -1928,6 +1994,7 @@ document.querySelectorAll("[data-beheer-nav]").forEach(knop=>knop.addEventListen
   document.querySelectorAll("[data-beheer-nav]").forEach(k=>k.setAttribute("aria-pressed",String(k===knop)));
   document.querySelectorAll("#pagina-admin .beheer-panel").forEach(p=>p.hidden=p.id!=="beheer-"+knop.dataset.beheerNav);
 }));
+history.replaceState({pagina:Object.keys(PAGINA_HASH).find(p=>PAGINA_HASH[p]===location.hash.slice(1))||"home"},"");
 if(location.hash==="#admin")toonPagina("admin");
 if(location.hash==="#daghappen")toonPagina("daghappen");
 if(location.hash==="#weekplanner")startWeek();
